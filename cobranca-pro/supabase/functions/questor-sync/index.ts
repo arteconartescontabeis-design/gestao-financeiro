@@ -1,5 +1,13 @@
 // ============================================================
-// COBRANÇA PRO — Edge Function: questor-sync  (v1.5 · app v2.23.2)
+// COBRANÇA PRO — Edge Function: questor-sync  (v1.6 · app v2.23.2)
+// v1.6 (01/12, a pedido do usuário): SINCRONIZAÇÃO DE HORA EM HORA pela agenda
+// (08:00–20:00 de Brasília) — a agenda agora pode chamar 'sincronizar', mas ela SÓ
+// GRAVA com o modo 'fonte' ligado pelo diretor (desligado = só confere, nada grava).
+// Depois de sincronizar, a função CONFERE de novo e, quando as informações NÃO FECHAM
+// (liquidado no banco × aberto no app, divergência de valor, só na API, só no app),
+// manda um RELATÓRIO DETALHADO por e-mail, título a título (até 60 por categoria).
+// Trava de repetição: o quadro vira um hash em cob_automacao_config.questor_alerta_hash
+// e o e-mail só sai quando o quadro MUDA (senão seriam 13 e-mails iguais por dia).
 // v1.5 (21/11): horários do usuário — capturas às 10:00/16:00 SEM e-mail; ação nova
 // 'alertar' (agenda das 10:30) lê a última captura e só envia e-mail se houver risco.
 // v1.4 (21/11): captura AGENDADA (pg_cron manda o token interno 'questor_cron_token'
@@ -20,12 +28,14 @@
 // Ações (POST { acao, tenant_id, ... }):
 //   • testar      — autentica na API e lista os estabelecimentos da conta
 //   • capturar    — modo paralelo: compara títulos e baixas com o app e só registra
-//   • sincronizar — v2.23.0, FONTE ÚNICA (só diretor, e só com o modo 'fonte'
-//                   ligado em cob_automacao_config.questor_api_modo): grava títulos
-//                   novos (origem questor_api), adota o id da API em títulos já
-//                   existentes e aplica BAIXAS (parcela aberta liquidada na API →
-//                   cob_pagamentos forma 'boleto' + status 'paga'), pulando
-//                   parcelas com pagamento estornado (v2.18).
+//   • sincronizar — v2.23.0, FONTE ÚNICA (diretor pelo app, ou a agenda horária —
+//                   e só com o modo 'fonte' ligado em cob_automacao_config.
+//                   questor_api_modo; a agenda com o modo desligado só confere):
+//                   grava títulos novos (origem questor_api), adota o id da API em
+//                   títulos já existentes e aplica BAIXAS (parcela aberta liquidada
+//                   na API → cob_pagamentos forma 'boleto' + status 'paga'), pulando
+//                   parcelas com pagamento estornado (v2.18); v1.6: confere em
+//                   seguida e manda o relatório do que não fecha quando ele muda.
 //   • boleto_pdf  — 2ª via: ReimprimirBoletoParcela devolve o PDF em base64
 //                   ({ questor_ids: [id da parcela na API] }, até 5 por vez).
 //
@@ -126,6 +136,50 @@ async function alertarEmail(tenantId: string, assunto: string, html: string) {
   } catch (e) { console.warn("alerta não enviado:", String(e)); }
 }
 
+// ── v1.6: relatório detalhado do que NÃO FECHA + trava de repetição ──
+const fmtBRL = (v: unknown) => (Number(v) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const fmtData = (v: unknown) => { const s = String(v || "").slice(0, 10); const [a, m, d] = s.split("-"); return d ? `${d}/${m}/${a}` : s; };
+const esc = (v: unknown) => String(v ?? "").replace(/</g, "&lt;");
+function tabelaHtml(titulo: string, colunas: string[], linhas: unknown[][], total: number): string {
+  if (!total) return "";
+  const extra = total > linhas.length ? `<p style="font-size:12px;color:#777;">… e mais ${total - linhas.length} item(ns).</p>` : "";
+  return `<h4 style="margin:14px 0 4px;">${titulo} — ${total}</h4>` +
+    `<table border="1" cellpadding="5" cellspacing="0" style="border-collapse:collapse;font-size:13px;">` +
+    `<tr>${colunas.map((c) => `<th>${c}</th>`).join("")}</tr>` +
+    linhas.map((l) => `<tr>${l.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("") +
+    `</table>${extra}`;
+}
+// monta o corpo do relatório e uma "assinatura" do quadro (para o hash da trava de repetição)
+function relatorioNaoFecha(comp: Record<string, unknown>[]): { html: string; assinatura: string } {
+  let html = ""; const assin: unknown[] = [];
+  for (const r of comp) {
+    const det = (r.detalhes ?? {}) as Record<string, Record<string, unknown>[]>;
+    const liq = det.liquidada_app_aberta || [], div = det.divergencia_valor || [];
+    const sapi = det.so_api || [], sapp = det.so_app || [];
+    if (!Number(r.api_liquidada_app_aberta) && !Number(r.divergencia_valor) && !Number(r.so_api) && !Number(r.so_app)) continue;
+    assin.push([r.empresa, r.api_liquidada_app_aberta, r.divergencia_valor, r.so_api, r.so_app,
+      liq.map((x) => x.titulo), div.map((x) => [x.titulo, x.restante_api]), sapi.map((x) => x.titulo), sapp.map((x) => x.titulo)]);
+    html += `<h3 style="margin:18px 0 2px;">${esc(r.empresa)}</h3>` +
+      tabelaHtml("🔴 Liquidado no banco × aberto no app (risco de cobrar quem já pagou)",
+        ["Título", "Cliente", "Vencimento", "Valor"],
+        liq.map((x) => [x.titulo, x.cliente, fmtData(x.vencimento), fmtBRL(x.valor)]), Number(r.api_liquidada_app_aberta) || 0) +
+      tabelaHtml("🟠 Divergência de valor (valor no app × restante na API)",
+        ["Título", "Cliente", "Vencimento", "Valor no app", "Restante na API"],
+        div.map((x) => [x.titulo, x.cliente, fmtData(x.vencimento), fmtBRL(x.valor_app), fmtBRL(x.restante_api)]), Number(r.divergencia_valor) || 0) +
+      tabelaHtml("🟡 Só na API (aberto no Questor, não entrou no app)",
+        ["Título", "Cliente", "Vencimento", "Valor"],
+        sapi.map((x) => [x.titulo, x.cliente, fmtData(x.vencimento), fmtBRL(x.valor)]), Number(r.so_api) || 0) +
+      tabelaHtml("🔵 Só no app (aberto no app, a API não conhece — fora da janela de " + JANELA_VENC_DIAS + " dias ou sem boleto no Questor Negócio)",
+        ["Título", "Cliente", "Vencimento", "Valor"],
+        sapp.map((x) => [x.titulo, x.cliente, fmtData(x.vencimento), fmtBRL(x.valor)]), Number(r.so_app) || 0);
+  }
+  return { html, assinatura: JSON.stringify(assin) };
+}
+async function hashTexto(s: string): Promise<string> {
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(d)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 // ── API do Questor Negócio ──
 type QN = { base: string; token: string };
 async function qnEntrar(): Promise<QN> {
@@ -197,9 +251,9 @@ async function compararEmpresa(qn: QN, tenantId: string, emp: { id: string; apel
     `/api/v1/ContaReceber/ConsultarBaixaContasReceber?EstabelecimentosInscricaoFederal=${cnpjQ}&DataLancamentoInicial=${bIni}&DataLancamentoFinal=${soData(hoje)}`,
     (d) => (d.BaixaContasReceber as unknown[]) || []) as Record<string, unknown>[];
 
-  // 3) parcelas do app desta empresa (sem as canceladas)
+  // 3) parcelas do app desta empresa (sem as canceladas) — v1.6: traz a razão social do cliente
   const parcelas = await restServicoTudo(
-    `cob_parcelas?select=id,nosso_numero,documento,status,valor_original,data_vencimento` +
+    `cob_parcelas?select=id,nosso_numero,documento,status,valor_original,data_vencimento,cob_clientes(razao_social)` +
     `&tenant_id=eq.${tenantId}&empresa_id=eq.${emp.id}&status=neq.cancelada`) as Record<string, unknown>[];   // v1.3: paginado
   const porChave = new Map<string, Record<string, unknown>>();
   for (const p of parcelas) {
@@ -212,14 +266,22 @@ async function compararEmpresa(qn: QN, tenantId: string, emp: { id: string; apel
     `cob_pagamentos?select=id&tenant_id=eq.${tenantId}&empresa_id=eq.${emp.id}` +
     `&data_recebimento=gte.${bIni}&estornado_em=is.null`) as unknown[];   // v1.3: paginado
 
-  // 5) cruzamento
+  // 5) cruzamento — v1.6: além dos contadores, guarda a lista título a título do que
+  //    NÃO FECHA (até 60 itens por categoria) para o relatório detalhado por e-mail
+  const DET_MAX = 60;
+  const det = {
+    liquidada_app_aberta: [] as Record<string, unknown>[], divergencia_valor: [] as Record<string, unknown>[],
+    so_api: [] as Record<string, unknown>[], so_app: [] as Record<string, unknown>[],
+  };
+  const anota = (lista: Record<string, unknown>[], item: Record<string, unknown>) => { if (lista.length < DET_MAX) lista.push(item); };
   let apiAbertos = 0, soApi = 0, liquidadaAppAberta = 0, divergenciaValor = 0, casados = 0;
-  const exSoApi: string[] = [], exLiquidada: string[] = [];
   const casadasIds = new Set<string>();   // v1.2: para contar o "só no app"
   for (const t of titulos) {
     const restante = Number(t.ValorRestante) || 0;
     const situacao = Number(t.SituacaoBoleto);
+    const pes = (t.Pessoa ?? {}) as Record<string, unknown>;
     const rotulo = String(t.NossoNumeroRetorno || t.NossoNumeroGeracao || t.DocumentoFiscal || t.Id || "?");
+    const venc = String(t.DataVencimento || "").slice(0, 10);
     const chaves = [...nucleos(t.NossoNumeroRetorno), ...nucleos(t.NossoNumeroGeracao),
       chaveNum(t.DocumentoFiscal), "U" + chaveNum(t.DocumentoFiscal)].filter(Boolean);   // v1.2
     const par = chaves.map((k) => porChave.get(k)).find(Boolean);
@@ -229,23 +291,37 @@ async function compararEmpresa(qn: QN, tenantId: string, emp: { id: string; apel
       casadasIds.add(String(par.id));   // v1.2
       const aberta = par.status === "aberta";
       if (aberta && (restante <= 0.004 || situacao === 5 || situacao === 6)) {
-        liquidadaAppAberta++; if (exLiquidada.length < 5) exLiquidada.push(rotulo);
+        liquidadaAppAberta++;
+        anota(det.liquidada_app_aberta, { titulo: rotulo, cliente: String(pes.RazaoSocial || ""), vencimento: venc, valor: Number(t.Valor) || 0 });
       } else if (aberta && restante > 0.004 && Math.abs(restante - (Number(par.valor_original) || 0)) > 0.01) {
         divergenciaValor++;
+        anota(det.divergencia_valor, { titulo: rotulo, cliente: String(pes.RazaoSocial || ""), vencimento: venc,
+          valor_app: Number(par.valor_original) || 0, restante_api: restante });
       }
     } else if (restante > 0.004) {
-      soApi++; if (exSoApi.length < 5) exSoApi.push(rotulo);
+      soApi++;
+      anota(det.so_api, { titulo: rotulo, cliente: String(pes.RazaoSocial || ""), vencimento: venc, valor: Number(t.Valor) || 0 });
     }
+  }
+  // v1.6: "só no app" agora também lista os títulos e soma o valor (é o que mais pesa no saldo)
+  const soAppLista = parcelas.filter((p) => p.status === "aberta" && !casadasIds.has(String(p.id)));
+  let soAppValor = 0;
+  for (const p of soAppLista) {
+    soAppValor += Number(p.valor_original) || 0;
+    anota(det.so_app, { titulo: String(p.nosso_numero || p.documento || p.id),
+      cliente: String((p.cob_clientes as Record<string, unknown> | null)?.razao_social || ""),
+      vencimento: String(p.data_vencimento || ""), valor: Number(p.valor_original) || 0 });
   }
 
   return {
     empresa: emp.apelido, questor_cnpj: emp.questor_cnpj,
     janela: { vencimento: [vIni, vFim], baixas: [bIni, soData(hoje)] },
     api_titulos: titulos.length, api_abertos: apiAbertos, app_abertas: appAbertas, casados,
-    so_api: soApi, so_app: parcelas.filter((p) => p.status === "aberta" && !casadasIds.has(String(p.id))).length,   // v1.2: abertas no app que a API não conhece (fora da janela ou numeração antiga)
+    so_api: soApi, so_app: soAppLista.length,   // v1.2: abertas no app que a API não conhece (fora da janela ou numeração antiga)
+    so_app_valor: Math.round(soAppValor * 100) / 100,
     api_liquidada_app_aberta: liquidadaAppAberta, divergencia_valor: divergenciaValor,
     baixas_api: baixas.length, pagamentos_app: (pags || []).length,
-    exemplos: { so_api: exSoApi, liquidada_app_aberta: exLiquidada },
+    detalhes: det,   // v1.6: itens do que não fecha (até 60 por categoria)
   };
 }
 
@@ -342,7 +418,8 @@ Deno.serve(async (req) => {
   let tenantId = "", emailUsuario = "";
   try {
     // 1) quem chama: um usuário logado com vínculo no tenant, OU a agenda do banco
-    //    (v1.4: header x-cron-token = segredo 'questor_cron_token'; a agenda SÓ captura)
+    //    (v1.4: header x-cron-token = segredo 'questor_cron_token'; v1.6: a agenda captura,
+    //    alerta e sincroniza — e a sincronização só grava com o modo 'fonte' do diretor)
     const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
     if (!token) return resposta({ ok: false, erro: "sem token" }, 401);
     const p = await req.json().catch(() => ({}));
@@ -355,7 +432,11 @@ Deno.serve(async (req) => {
     if (cronToken) {   // v1.4: chamada da agenda do banco
       const esperado = await segredo("questor_cron_token");
       if (!esperado || cronToken !== esperado) return resposta({ ok: false, erro: "token da agenda inválido" }, 401);
-      if (acao !== "capturar" && acao !== "alertar") return resposta({ ok: false, erro: "a agenda só executa a captura e o alerta — nada de gravação" }, 403);
+      // v1.6: a agenda também pode sincronizar (pedido do usuário em 01/12) — mas a gravação
+      // continua atrás do interruptor: com o modo 'paralelo', a ação sincronizar só confere.
+      if (acao !== "capturar" && acao !== "alertar" && acao !== "sincronizar") {
+        return resposta({ ok: false, erro: "a agenda só executa capturar, alertar e sincronizar" }, 403);
+      }
       emailUsuario = "agenda";
     } else {
       const u = await fetch(`${SB_URL}/auth/v1/user`, { headers: { apikey: SB_ANON, Authorization: `Bearer ${token}` } });
@@ -372,7 +453,8 @@ Deno.serve(async (req) => {
       const ult = await restServico(`cob_automacao_execucoes?select=iniciado_em,status,resumo&tenant_id=eq.${tenantId}&etapa=eq.questor_api&order=iniciado_em.desc&limit=1`) as Record<string, unknown>[];
       const ex = ult[0];
       if (!ex) return resposta({ ok: true, aviso: "sem capturas registradas" });
-      const pe = (((ex.resumo ?? {}) as Record<string, unknown>).por_empresa as Record<string, unknown>[]) || [];
+      const rz = (ex.resumo ?? {}) as Record<string, unknown>;
+      const pe = ((rz.conferencia ?? rz.por_empresa) as Record<string, unknown>[]) || [];   // v1.6: a execução horária guarda a conferência à parte
       const comRisco = pe.filter((r) => Number(r.api_liquidada_app_aberta) > 0 || Number(r.divergencia_valor) > 0);
       if (String(ex.status) !== "erro" && !comRisco.length) return resposta({ ok: true, aviso: "sem pontos de atenção" });
       const linhas = comRisco.map((r) =>
@@ -430,10 +512,11 @@ Deno.serve(async (req) => {
     }
 
     if (acao === "sincronizar") {   // v2.23.0 — FONTE ÚNICA: grava títulos e aplica baixas
-      if (perfil !== "diretor") return resposta({ ok: false, erro: "sincronizar (fonte única) é permitido só ao diretor" }, 403);
+      const daAgenda = emailUsuario === "agenda";   // v1.6: agenda horária (08–20h)
+      if (!daAgenda && perfil !== "diretor") return resposta({ ok: false, erro: "sincronizar (fonte única) é permitido só ao diretor" }, 403);
       const cfg = await restServico(`cob_automacao_config?select=questor_api_modo&tenant_id=eq.${tenantId}&limit=1`) as Record<string, unknown>[];
       const modo = String(cfg[0]?.questor_api_modo || "paralelo");
-      if (modo !== "fonte") {
+      if (modo !== "fonte" && !daAgenda) {
         return resposta({ ok: false, erro: "o modo fonte única está desligado — ligue em Sistema → Empresas (enquanto isso, use Capturar agora, que é só leitura)" }, 400);
       }
       const empresas = await restServico(
@@ -443,14 +526,50 @@ Deno.serve(async (req) => {
         await registrarExecucao(tenantId, "atencao", resumo, null, emailUsuario, iniciadoEm);
         return resposta({ ok: true, resumo });
       }
+      // grava (só com o modo 'fonte'; a agenda com o modo desligado pula esta parte)
       const porEmpresa = [];
+      if (modo === "fonte") {
+        for (const e of empresas) {
+          porEmpresa.push(await sincronizarEmpresa(qn, tenantId, {
+            id: String(e.id), apelido: String(e.apelido || e.nome || "—"), questor_cnpj: String(e.questor_cnpj) }));
+        }
+      }
+      // v1.6: conferência pós-sincronização — compara de novo e monta o quadro do que não fecha
+      const conferencia = [];
       for (const e of empresas) {
-        porEmpresa.push(await sincronizarEmpresa(qn, tenantId, {
+        conferencia.push(await compararEmpresa(qn, tenantId, {
           id: String(e.id), apelido: String(e.apelido || e.nome || "—"), questor_cnpj: String(e.questor_cnpj) }));
       }
       const comErro = porEmpresa.some((r) => r.erros.length > 0);
-      const resumo = { modo: "fonte (gravou títulos e baixas)", por_empresa: porEmpresa };
-      await registrarExecucao(tenantId, comErro ? "atencao" : "ok", resumo, null, emailUsuario, iniciadoEm);
+      const naoFecha = conferencia.some((r) =>
+        r.api_liquidada_app_aberta > 0 || r.divergencia_valor > 0 || r.so_api > 0 || r.so_app > 0);
+      const resumo = {
+        modo: modo === "fonte" ? "fonte (gravou títulos e baixas; conferido em seguida)"
+          : "paralelo (agenda — só conferiu, nada foi gravado)",
+        por_empresa: porEmpresa.length ? porEmpresa : conferencia,
+        conferencia,
+      };
+      await registrarExecucao(tenantId, (comErro || naoFecha) ? "atencao" : "ok", resumo, null, emailUsuario, iniciadoEm);
+      // v1.6: relatório detalhado por e-mail SÓ quando o quadro do "não fecha" muda
+      if (naoFecha || comErro) {
+        const rel = relatorioNaoFecha(conferencia as unknown as Record<string, unknown>[]);
+        const errosSinc = porEmpresa.flatMap((r) => (r.erros || []).map((x) => `${r.empresa}: ${x}`));
+        const h = await hashTexto(rel.assinatura + "|" + errosSinc.join(";"));
+        const cfgH = await restServico(`cob_automacao_config?select=questor_alerta_hash&tenant_id=eq.${tenantId}&limit=1`) as Record<string, unknown>[];
+        if (String(cfgH[0]?.questor_alerta_hash || "") !== h) {
+          await alertarEmail(tenantId, "Cobrança Pro · Questor Negócio: relatório — informações que não fecham",
+            `<p>Conferência de ${new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })} ` +
+            `(${daAgenda ? "agenda horária" : "sincronização do diretor"}) — o que não fecha entre o app e o Questor Negócio:</p>` +
+            rel.html +
+            (errosSinc.length ? `<h4>⚠️ Erros na sincronização</h4><ul>${errosSinc.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "") +
+            `<p style="font-size:12px;color:#777;">Este relatório sai só quando o quadro muda (a conferência roda de hora em hora, 08:00–20:00). ` +
+            `Detalhes no app: Sistema → Empresas → Integração Questor Negócio.</p>`);
+          await restServicoEscrever("PATCH", `cob_automacao_config?tenant_id=eq.${tenantId}`, { questor_alerta_hash: h }).catch(() => {});
+        }
+      } else {
+        // tudo fechou: solta a trava para avisar de novo se voltar a divergir
+        await restServicoEscrever("PATCH", `cob_automacao_config?tenant_id=eq.${tenantId}`, { questor_alerta_hash: "" }).catch(() => {});
+      }
       return resposta({ ok: true, resumo });
     }
 

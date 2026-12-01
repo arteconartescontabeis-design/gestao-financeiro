@@ -14,6 +14,17 @@
 > (o duplo aviso automático 5+1 dia é a v2.24, a fazer); robô do ARTEAPP01 "desativado até segunda ordem" —
 > pelo app ficou 1×/dia às 03:00, e a desativação total é no servidor (Agendador de Tarefas → desabilitar
 > "Artecon Robo Cobranca" + fechar o vigia). Obs.: todas as empresas do grupo usam o mesmo banco (Sicredi).
+>
+> **01/12 (v2.23.3 + questor-sync v1.6, pedido do usuário — "saldo não bate"):** a agenda passou a
+> SINCRONIZAR de hora em hora (08:00–20:00 de Brasília; `questor-sincronizacao-horaria`, que substituiu a
+> captura 10:00/16:00) — ela grava SÓ com o modo 'fonte' ligado pelo diretor (em 'paralelo' só confere); após
+> cada sincronização a função confere de novo e manda por e-mail o RELATÓRIO DETALHADO do que não fecha
+> (liquidado×aberto, divergência de valor, só na API, só no app — título a título, até 60 por categoria),
+> com trava de repetição (`cob_automacao_config.questor_alerta_hash`: e-mail só quando o quadro muda).
+> O alerta diário das 10:30 continua. Causa do "saldo não bate" de 01/12: 10 dias sem sincronizar (resolvido
+> pela agenda horária) + ~157 títulos abertos só no app que a API não conhece (21 vencidos antes da janela de
+> 400 dias; o restante é histórico sem boleto no Questor Negócio) + divergências de valor (encargos no
+> ValorRestante da API) — tudo agora listado no relatório.
 
 **Status (20/11/2026, madrugada): v2.19.0 → v2.21.0 CONCLUÍDAS E PUBLICADAS.** v2.20.0 (PR #17) e
 v2.21.0 (PR #18) mescladas na main; GitHub Pages conferido servindo a v2.21.0. Todas as migrations aplicadas
