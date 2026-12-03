@@ -1,5 +1,8 @@
 // ============================================================
-// COBRANÇA PRO — Edge Function: questor-sync  (v1.6 · app v2.23.2)
+// COBRANÇA PRO — Edge Function: questor-sync  (v1.7 · app v2.24.0)
+// v1.7 (03/12): a conferência passa a devolver, por empresa, `bloquear_clientes` — os ids dos
+//   clientes que têm título liquidado no banco e aberto no app, ou divergência de valor. O disparo
+//   automático (Edge Function cobranca-disparo) NÃO cobra esses clientes até o quadro fechar.
 // v1.6 (01/12, a pedido do usuário): SINCRONIZAÇÃO DE HORA EM HORA pela agenda
 // (08:00–20:00 de Brasília) — a agenda agora pode chamar 'sincronizar', mas ela SÓ
 // GRAVA com o modo 'fonte' ligado pelo diretor (desligado = só confere, nada grava).
@@ -253,7 +256,7 @@ async function compararEmpresa(qn: QN, tenantId: string, emp: { id: string; apel
 
   // 3) parcelas do app desta empresa (sem as canceladas) — v1.6: traz a razão social do cliente
   const parcelas = await restServicoTudo(
-    `cob_parcelas?select=id,nosso_numero,documento,status,valor_original,data_vencimento,cob_clientes(razao_social)` +
+    `cob_parcelas?select=id,cliente_id,nosso_numero,documento,status,valor_original,data_vencimento,cob_clientes(razao_social)` +
     `&tenant_id=eq.${tenantId}&empresa_id=eq.${emp.id}&status=neq.cancelada`) as Record<string, unknown>[];   // v1.3: paginado
   const porChave = new Map<string, Record<string, unknown>>();
   for (const p of parcelas) {
@@ -276,6 +279,7 @@ async function compararEmpresa(qn: QN, tenantId: string, emp: { id: string; apel
   const anota = (lista: Record<string, unknown>[], item: Record<string, unknown>) => { if (lista.length < DET_MAX) lista.push(item); };
   let apiAbertos = 0, soApi = 0, liquidadaAppAberta = 0, divergenciaValor = 0, casados = 0;
   const casadasIds = new Set<string>();   // v1.2: para contar o "só no app"
+  const bloquear = new Set<string>();     // v1.7: clientes que não fecham (retidos do disparo automático)
   for (const t of titulos) {
     const restante = Number(t.ValorRestante) || 0;
     const situacao = Number(t.SituacaoBoleto);
@@ -292,9 +296,11 @@ async function compararEmpresa(qn: QN, tenantId: string, emp: { id: string; apel
       const aberta = par.status === "aberta";
       if (aberta && (restante <= 0.004 || situacao === 5 || situacao === 6)) {
         liquidadaAppAberta++;
+        if (par.cliente_id) bloquear.add(String(par.cliente_id));   // v1.7
         anota(det.liquidada_app_aberta, { titulo: rotulo, cliente: String(pes.RazaoSocial || ""), vencimento: venc, valor: Number(t.Valor) || 0 });
       } else if (aberta && restante > 0.004 && Math.abs(restante - (Number(par.valor_original) || 0)) > 0.01) {
         divergenciaValor++;
+        if (par.cliente_id) bloquear.add(String(par.cliente_id));   // v1.7
         anota(det.divergencia_valor, { titulo: rotulo, cliente: String(pes.RazaoSocial || ""), vencimento: venc,
           valor_app: Number(par.valor_original) || 0, restante_api: restante });
       }
@@ -322,6 +328,7 @@ async function compararEmpresa(qn: QN, tenantId: string, emp: { id: string; apel
     api_liquidada_app_aberta: liquidadaAppAberta, divergencia_valor: divergenciaValor,
     baixas_api: baixas.length, pagamentos_app: (pags || []).length,
     detalhes: det,   // v1.6: itens do que não fecha (até 60 por categoria)
+    bloquear_clientes: [...bloquear],   // v1.7: ids dos clientes com título que não fecha (sem limite de 60)
   };
 }
 
