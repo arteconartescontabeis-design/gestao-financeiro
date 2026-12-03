@@ -107,6 +107,39 @@ O app faz `upsert` com `onConflict: 'tenant_id,nosso_numero'` em `cob_parcelas`
   são da Artecon; a troca entra na v2.21.0, quando os disparos saem separados por empresa.
 - Empresa do disparo: resolvida em `v297Titulos` (parcelas do cliente); carteira mista = assinatura da padrão.
 
+## v2.24.0 (03/12/2026) — disparo automático das cobranças
+Pedido do usuário: "envio automático às 10h, depois de ter conferido com o Questor, de hora em hora inclusive às 10h".
+- **Fluxo**: a sincronização horária (`questor-sincronizacao-horaria`, 08–20h) conferiu com o Questor às 10:00 →
+  `questor-sync` v1.7 grava em `resumo.conferencia[]` a lista `bloquear_clientes` (clientes cujo título está liquidado no
+  banco mas aberto no app, ou com valor divergente) → a agenda `cobranca-disparo-automatico` (`5,20,35,50 13-14 * * 1-5`
+  UTC = 10:05–11:50 Brasília, dias úteis) chama a Edge Function `cobranca-disparo` (`acao:'disparar'`).
+- **Travas** (em dúvida, não envia): G0 interruptor `cob_automacao_config.disparo_auto_ativo` (nasce **false**; só o
+  diretor liga — RPC `cob_disparo_auto_set`, botão em Sistema → Empresas); G1 dia útil + janela de envio das
+  Configurações; G2 `questor_api_modo='fonte'`; G3 conferência ≤ 75 min, sem erro, com `bloquear_clientes` de todas as
+  empresas ativas; G4 clientes retidos não são cobrados; G5 falha ao ler políticas → não envia; G6 trava de concorrência
+  (`disparo_lock_ate`) + orçamento de 100 s por execução + limite de 30 clientes por rodada (máx. 200); G7 (v1.1) a central
+  de e-mail precisa responder à verificação antes de qualquer envio; 3 falhas de envio seguidas interrompem a rodada.
+- **Regras do Passo 3 portadas**: `nao_notificar`, vencidos em aberto, já cobrado hoje, `disparo_ignorado`, promessa em
+  aberto pausa, `forma_envio` (email/whatsapp/ambos), todos os e-mails ativos, nomes de contato, níveis 1/2/3 (2/3 só se
+  liberados), valor atualizado (view `cob_parcelas_abertas_com_encargos`), Pix copia e cola (só empresa padrão; **sem QR**),
+  emissora por empresa. Intervalo mínimo entre cobranças: `disparo_intervalo_dias` (1–30; RPC `cob_disparo_intervalo_set`).
+- **WhatsApp**: só entra na fila `cob_whatsapp_fila` com a sessão `conectado` e sinal ≤ 5 min; texto apenas (sem o cartão
+  em imagem). Cliente só-WhatsApp com a sessão fora do ar fica "adiado" (não é dado como cobrado). 'Ambos' sai só por e-mail.
+- **Falhas**: eventos `disparo_auto_falha`; ≥ 2 falhas ou qualquer falha ambígua (timeout/queda) no dia → cliente fica
+  "falhou" (sem reenvio automático — conferir). Falha registrada em teste leva `detalhe.teste=true` e não conta no real.
+  Se o e-mail sair e o registro em `cob_eventos` falhar → o interruptor se desliga sozinho e avisa por e-mail.
+- **Relatório**: cada rodada real registra `cob_automacao_execucoes` (etapa/origem `disparo_auto`, `resumo.envios[]` com
+  data/hora de cada envio) e manda e-mail a `questor_alerta_email` (só @artecon.cnt.br). Rodada bloqueada registra UMA
+  execução `atencao` por dia.
+- **Validação**: `acao:'simular'` (qualquer hora, não envia) e `acao:'disparar', modo:'teste', limite:N` (só para o e-mail/
+  WhatsApp de teste); o diretor logado pode ambos pelo botão **🔎 Simular**; o disparo real só pela agenda.
+- **Pendências**: (1) em 03/12 a central de e-mail `tjnqloycikukvvnconqn.supabase.co` **não resolve no DNS** (projeto
+  pausado/removido/fora da conta?) — afeta TODOS os e-mails do app (mail-proxy, alertas, disparo); o teste ponta a ponta
+  do layout do e-mail ficou pendente; (2) reconectar a sessão do WhatsApp (QR) no artecon-whats; (3) decidir intervalo
+  (1 = diário, como no manual); (4) feriados não são tratados (só seg–sex); (5) aviso automático de boleto a vencer
+  (5 e 1 dia) = próxima versão; (6) anexo do PDF (2ª via) no e-mail/WhatsApp; (7) nota: o arquivo local usa o regex
+  `/[\u0300-\u036f]/g` e a cópia publicada traz os caracteres literais (equivalentes).
+
 ## Pendências (do usuário)
 - Nome, CNPJ e apelido das outras 3+ empresas (cadastro será feito na tela da v2.20.0).
 - Convênio bancário de cada empresa (para a detecção na transição).
