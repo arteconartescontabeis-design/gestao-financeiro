@@ -1,5 +1,7 @@
 // ============================================================
-// COBRANÇA PRO — Edge Function: questor-sync  (v1.8 · app v2.25.0)
+// COBRANÇA PRO — Edge Function: questor-sync  (v1.9 · app v2.25.0)
+// v1.9 (03/12): a sincronização COMPLETA o nome do cliente cortado em 30 caracteres (limite da remessa) com a razão social inteira que vem da API —
+//   só quando o nome do app tem exatamente 30 caracteres e é o início do nome da API (nada mais é alterado).
 // v1.8 (03/12): cliente casado pelo documento SEM zeros à esquerda (a API manda "00959061932", cadastros antigos têm "959061932") — antes criava
 //   um cliente duplicado, sem contatos, para cada título em aberto desses clientes; em duplicidade prefere o cadastro mais antigo.
 // v1.7 (03/12): a conferência passa a devolver, por empresa, `bloquear_clientes` — os ids dos
@@ -358,14 +360,17 @@ async function sincronizarEmpresa(qn: QN, tenantId: string, emp: { id: string; a
   const estornadas = new Set(((await restServicoTudo(
     `cob_pagamentos?select=parcela_id&tenant_id=eq.${tenantId}&empresa_id=eq.${emp.id}&estornado_em=not.is.null`)) as Record<string, unknown>[])
     .map((x) => String(x.parcela_id)));   // v1.3: paginado
-  const clientes = await restServicoTudo(`cob_clientes?select=id,cnpj&tenant_id=eq.${tenantId}&order=criado_em.asc,id.asc`) as Record<string, unknown>[];   // v1.3: paginado · v1.8: o mais antigo (o que tem contatos) vence se houver dois
+  const clientes = await restServicoTudo(`cob_clientes?select=id,cnpj,razao_social&tenant_id=eq.${tenantId}&order=criado_em.asc,id.asc`) as Record<string, unknown>[];   // v1.3: paginado · v1.8: o mais antigo (o que tem contatos) vence se houver dois
   const porCnpj = new Map<string, string>();
   // v1.8: chave do documento SEM zeros à esquerda — cadastros antigos (CSV/Excel) guardam "959061932" e a API devolve "00959061932";
   // comparar a string inteira criava um cliente duplicado (sem contatos) para cada um deles (49 casos até 03/12/2026)
   const chaveDoc = (v: unknown) => digitos(v).replace(/^0+/, "");
   for (const c of clientes) { const d = chaveDoc(c.cnpj); if (d && !porCnpj.has(d)) porCnpj.set(d, String(c.id)); }
+  // v1.9: clientes com o nome cortado em 30 caracteres (a remessa trunca) — id → nome atual
+  const nomesCortados = new Map<string, string>();
+  for (const c of clientes) { const n = String(c.razao_social ?? ""); if (n.length === 30) nomesCortados.set(String(c.id), n); }
 
-  let adotadas = 0, novas = 0, clientesNovos = 0, baixas = 0, puladasEstorno = 0, semCliente = 0;
+  let adotadas = 0, novas = 0, clientesNovos = 0, baixas = 0, puladasEstorno = 0, semCliente = 0, nomesCompletados = 0;
   const erros: string[] = [];
   for (const t of titulos) {
     try {
@@ -373,6 +378,18 @@ async function sincronizarEmpresa(qn: QN, tenantId: string, emp: { id: string; a
       const situacao = Number(t.SituacaoBoleto);
       const liquidada = restante <= 0.004 || situacao === 5 || situacao === 6;
       const qid = String(t.Id ?? "") || null;
+      // v1.9: completa o nome cortado em 30 caracteres com o nome inteiro da API (só se for o início dele)
+      const pesNome = (t.Pessoa ?? {}) as Record<string, unknown>;
+      const docNome = chaveDoc(pesNome.InscricaoFederal);
+      const cidNome = docNome ? porCnpj.get(docNome) : undefined;
+      if (cidNome && nomesCortados.has(cidNome)) {
+        const atual = nomesCortados.get(cidNome)!, cheio = String(pesNome.RazaoSocial || "").trim();
+        nomesCortados.delete(cidNome);
+        if (cheio.length > atual.length && cheio.toUpperCase().startsWith(atual.toUpperCase())) {
+          await restServicoEscrever("PATCH", `cob_clientes?id=eq.${cidNome}&tenant_id=eq.${tenantId}&razao_social=eq.${encodeURIComponent(atual)}`, { razao_social: cheio });
+          nomesCompletados++;
+        }
+      }
       const chaves = [...nucleos(t.NossoNumeroRetorno), ...nucleos(t.NossoNumeroGeracao),
         chaveNum(t.DocumentoFiscal), "U" + chaveNum(t.DocumentoFiscal)].filter(Boolean);   // v1.2
       let par = (qid && porQid.get(qid)) || chaves.map((k) => porChave.get(k)).find(Boolean) || null;
@@ -420,7 +437,7 @@ async function sincronizarEmpresa(qn: QN, tenantId: string, emp: { id: string; a
     } catch (e) { if (erros.length < 8) erros.push(String((e as Error)?.message || e).slice(0, 160)); }
   }
   return { empresa: emp.apelido, titulos: titulos.length, adotadas, titulos_novos: novas, clientes_novos: clientesNovos,
-    baixas_aplicadas: baixas, baixas_puladas_estorno: puladasEstorno, sem_cliente: semCliente, erros };
+    baixas_aplicadas: baixas, baixas_puladas_estorno: puladasEstorno, sem_cliente: semCliente, nomes_completados: nomesCompletados, erros };
 }
 
 Deno.serve(async (req) => {
