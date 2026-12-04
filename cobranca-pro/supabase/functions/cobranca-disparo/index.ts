@@ -1,5 +1,5 @@
 // ============================================================
-// COBRANÇA PRO — Edge Function: cobranca-disparo  (v1.1 · app v2.24.0)
+// COBRANÇA PRO — Edge Function: cobranca-disparo  (v1.2 · app v2.25.0)
 // Disparo AUTOMÁTICO das cobranças (pedido do usuário em 02/12/2026): todo dia útil, a partir
 // das 10:00 (Brasília) e DEPOIS da conferência com o Questor Negócio (sincronização das 10:00).
 //
@@ -27,6 +27,8 @@
 //   G6 trava de concorrência (disparo_lock_ate) e orçamento de tempo por execução;
 //   G7 (v1.1) central de e-mail (Artecon Mail) precisa responder à verificação ANTES de qualquer envio
 //      (e 3 falhas de envio seguidas interrompem a execução — disjuntor); falha registrada em teste não conta no real.
+//   v1.2: WhatsApp espaçado — mensagens entram 'agendado' (o banco libera uma por vez, v2.25.0) e contam como já cobradas hoje;
+//         pausa manual do WhatsApp (cob_politicas.whats_pausado_ate) = canal WhatsApp fora do ar (só-WhatsApp aguarda, 'ambos' sai por e-mail)
 // WhatsApp: só entra na fila com a sessão do artecon-whats 'conectado' e sinal vivo (< 5 min);
 // cliente só-WhatsApp com a sessão fora do ar NÃO é dado como cobrado — tenta de novo na próxima.
 // Segredos: nenhum novo (chave do hub = segredo 'mail_hub_key_cobranca' do cofre).
@@ -460,7 +462,7 @@ async function montarFila(tenantId: string, ctx: Contexto): Promise<Candidato[]>
     restServicoTudo(`cob_eventos?select=cliente_id,tipo,criado_em,detalhe&tenant_id=eq.${tenantId}` +
       `&tipo=in.(email_enviado,email_simulado,email_teste,whatsapp_enviado,whatsapp_teste,disparo_auto_falha)&criado_em=gte.${desdeEv}`),
     restServicoTudo(`cob_atividades?select=cliente_id&tenant_id=eq.${tenantId}&tipo=eq.disparo_ignorado&criado_em=gte.${meia}`),
-    restServicoTudo(`cob_whatsapp_fila?select=cliente_id,status,teste,criado_em&tenant_id=eq.${tenantId}&criado_em=gte.${desdeEv}&status=in.(pendente,enviando,enviado)`),
+    restServicoTudo(`cob_whatsapp_fila?select=cliente_id,status,teste,criado_em&tenant_id=eq.${tenantId}&criado_em=gte.${desdeEv}&status=in.(agendado,pendente,enviando,enviado)`),   // v1.2: 'agendado' = na espera do espaçamento (v2.25.0) — já conta como cobrado hoje
   ]);
 
   const mails = new Map<string, string[]>(), zaps = new Map<string, string[]>(), nomes = new Map<string, Map<string, string>>();
@@ -678,7 +680,7 @@ async function executar(p: Pedido): Promise<Linha> {
   // políticas e configuração — sem elas, não envia
   let pol: Linha, cfgDb: Linha, empresas: Empresa[];
   try {
-    pol = (await restServico(`cob_politicas?select=teste_ativo,teste_email,teste_whatsapp,nivel2_liberado,nivel3_liberado,janela_envio_inicio,janela_envio_fim&tenant_id=eq.${p.tenantId}&limit=1`))[0];
+    pol = (await restServico(`cob_politicas?select=teste_ativo,teste_email,teste_whatsapp,nivel2_liberado,nivel3_liberado,janela_envio_inicio,janela_envio_fim,whats_pausado_ate&tenant_id=eq.${p.tenantId}&limit=1`))[0];
     cfgDb = (await restServico(`cob_automacao_config?select=disparo_auto_ativo,disparo_lock_ate,disparo_intervalo_dias,questor_api_modo&tenant_id=eq.${p.tenantId}&limit=1`))[0];
     empresas = (await restServico(`cob_empresas?select=id,nome,apelido,assinatura,cnpj,padrao&tenant_id=eq.${p.tenantId}&ativo=is.true`))
       .map((e) => ({ id: String(e.id), nome: String(e.nome || ""), apelido: String(e.apelido || ""), assinatura: String(e.assinatura || ""), cnpj: String(e.cnpj || ""), padrao: !!e.padrao }));
@@ -738,6 +740,12 @@ async function executar(p: Pedido): Promise<Linha> {
       zapOk = s.status === "conectado" && idade <= SESSAO_ZAP_MAX_MIN;
     }
   } catch { zapStatus = "não foi possível ler a sessão"; }
+  // v1.2: pausa manual do WhatsApp (ex.: conta suspensa) — não enfileira nada enquanto durar; só-WhatsApp aguarda
+  const pausaAte = pol.whats_pausado_ate ? Date.parse(String(pol.whats_pausado_ate)) : 0;
+  if (pausaAte > Date.now()) {
+    zapOk = false;
+    zapStatus += " — PAUSADO até " + new Date(pausaAte).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  }
 
   // v1.1: central de e-mail (Artecon Mail) — sem ela nada sai; confere antes de montar a fila, sem enviar nada
   const chaveHub = await segredo("mail_hub_key_cobranca");

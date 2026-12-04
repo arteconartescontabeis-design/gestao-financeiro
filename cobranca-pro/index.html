@@ -456,6 +456,18 @@ tr:hover td{background:rgba(255,255,255,.025)}
 .v2130-per .lb{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
 .v2130-per select,.v2130-per input{width:auto;padding:7px 10px}
 .v2130-per .rot{font-size:12.5px;color:var(--muted)}
+.v2250-chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.v2250-chips button{background:none;border:1px solid var(--border2);color:var(--muted);border-radius:20px;padding:5px 13px;font:600 12.5px var(--body,inherit);cursor:pointer}
+.v2250-chips button:hover{color:var(--text)}
+.v2250-chips button.on{color:var(--text);border-color:#E3262E;background:rgba(227,38,46,.12)}
+.v2250-cli{border:1px solid var(--border);border-radius:10px;margin:0 0 8px}
+.v2250-cli>summary{cursor:pointer;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;padding:10px 14px;list-style:none}
+.v2250-cli>summary::-webkit-details-marker{display:none}
+.v2250-cli>summary:before{content:'▸';color:var(--muted)}
+.v2250-cli[open]>summary:before{content:'▾'}
+.v2250-cli>summary .nm{font-weight:700;flex:1;min-width:200px}
+.v2250-cli .corpo{padding:0 14px 12px;overflow:auto}
+.v2250-fut{display:flex;gap:2px;height:14px;border-radius:7px;overflow:hidden;margin:10px 0 6px}
 .v2140-ver{margin-left:auto;font-size:12px;font-weight:700;color:var(--muted);border:1px solid var(--border2);border-radius:20px;padding:5px 12px;white-space:nowrap}
 .v22-emp{width:auto;max-width:220px;font-size:12.5px;font-weight:600;border:1.5px solid var(--primary-light);border-radius:10px;padding:7px 10px;background:#fff;color:var(--text)}   /* v2.20.0: seletor de empresa */
 .v2130-graf{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 16px}
@@ -610,7 +622,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
     <div class="logo">
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADZCAMAAAA5QZbuAAAA/1BMVEViXFjk3+GwaGnw5CerPELcmp2YMDMMlNFweoGjmpvEWVzIfILkvcGIcTszeJfjw729wMG9vsAuhKt3ho54NziVjzmhm1zLgX5+fDy4e4Tr4UgAAAA6X2nDOUTEvz/7/v5gYGJYWVteXmCyKi3t5+jU1dfGyMmzMzSTlJaIiYthXmJ2dnhdYGO0tbfBLTGmp6ixR0rBMTPtycry1te0VVfIdXfNh4rSlZe5Zmjnt7jYpqjbtLXEZ2qSRkmWKCvlqqwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADADA5KAAAAQHRSTlP/////////////////////////////////////////////////////////////////////////////////////73leyQAAIslJREFUeNrtnYl6o7iygG2f2DdbT3dPz1nvEiTEZowhxnu8vP9bXW2AVowdk63RN2fOJI5Bql8qVZVKUu+pKx+q9DoRfBYgyFNK+5VBHY8aIL96QC5+2zjS2OuA2IHcAkcqLQPphw5w+h0QKxAUq0CSFqvhhRDASQekBkjfgc4YF44DOiBtrRJ+BAB9RzeJ2IF4FIg4QsKWpo4kBoBD74DYgfiSxoIYSNTSTM5wQNgBqQXyU5lCHBC3MXU45ejoRkg9kIQKajLh4sJziHP9uWNCcOCJCr9l3AGpB3KnjZDri+sHZLjHdIB0QGqBhCoQ6FzdbfOh8oYOiB1IpAJxHL8D8o5AYg0I7IC8IxCkjY8WXPUOyBlAdI11fVe9A9IciAcKc7dFV70D0hwIdtQlGh2QdwaC/UIIFSBRB+T9gKSgcNZajJ10QJoDwX4h+OUAGQjqgLwbEOwXgjAGUJJXvwPybkCwXwhSxVsHXgfkfYEo8ayrr6p3QBoDQXj6AEnaAfkoQMgCLvAT0G7spAPSGIg/HuMpwwftxk46II2B/CAo+h5o11XvgDQGgpUVcFAftOuqd0AaA8HTOXbMlZDv1V31DkhjIMRRv8W2FpRX1Tsg7wWEOOqRmk56dYF1QBoDuaVAnn4pQPqtAJng0uv1nHEHxAaEDA1iU6mZDt61gYzHmATngYF0ydY2INzraDl28gOPCkIEj73eGMP50EAQ8n4mKS6J76G3BkLsXeKXp+266j96vXFVPvL+EC8JY2HvkhOl/psCIR4hyfpJ23XVfeCIQHofFUjyywE8B5mn1uIf47T/dkBoprVXJPi25qr7GEKPPZpN6h8SSIJpwCIjvEo0wITC/lsBoQu4SN2TcJGrjnCxT+q4q0HyL64J+mc99jJNfuY3/ZhvJoLCgjYsHLP06boSsQG5I0BIbZyTQFC/3yf/EwrqsxcirHjZF+Mw6Ru+lvS+/f1bUf717dvge/Uka52Rn0b8seS5Z0ywyCsr5MR4FmjyzRTqCWqsjKnqipBJIuQfqfDmVBWwvr9n9QtJnMRTXHVD7OQOmmrrkX1qRPHi/g8nkM6DvhIKcHr/+M/fpPKfQbVly7yAjxL+1EKTY10eNptffTYt02/SGuEqJSeYoAhApwYIGSSewULVS8j3JgGIn8iVghN6TYFwv1CLnRikhAfThG6Aqgp+pYeiaicOJH8xATBECpC//00p33BliZs4wd8wyAqlmMakYsEnWOf2NBL/ttgaJH4T65w6JCi2DY+iTDAR5eV9h0iEdJlKImT2ZTv3qKwm1SyEmgHhfqFaI2DwDMOqgYJLf+cA0txCCHQDyAQI+9BD0ANAA/IvwbJEptmVKXLMIArDMC7UCQBRvcvqRRwkfkKMvxmRJ0Emk6SWh5otqO3R0Ij0HSaQsazsQyIQ/FbyGWRb+Ghn8hoBKTfdxidd9YSIJpJy6iB7beoh5EsPEGZt8rXoHwqP//tHWJRI6ztUfUDmr3BV44WFxOrkSkmSXoG/CbiWQEmR4mScBkrF7SiCNSFRhIpo/WlNq0L+ChvKnoc8PwJMbRhxmoH0SyC3zVx1T+1GE1AI9FbM7VImoe+gJ5caK8sr0YqKM8Edn8vVbpLjzsl2eE9gha0fFxUDlohQyrbbnQBimVqVoBOcCBZZ6d1Bwz4oIxC6ov7T8Fzwo0nYlnTaRIRrcy19yB2t09Fe3wHGnVxhOetabfKIDY+x4kdVBgswbkXy+ddOA3HA3Skgjqiu5YiUMjH3bPJlgyFsFjtR4ujS30lVk6WpuDk1QPzKDZCHAoKnvCSueMZj9fkRKHqpcYzEzYE40DsBRJa654j+jCxUIxDioLOsuFSWpi12oi1sePLDLEOk8XqIRzQ+/+OJb245NAcSwkIzjVViRXeA0ESEVBuymafBEIlOAQlVK5arEvpydAoIddT7ujStsRN1hIjtkzMlJH3bGAjX99CwGbjsMhPjAE6A4FjL3QlNuM1GWMbGAdK06Btio9oYR6V4oDpEeuZZsBhjP5vFThTJSh3OU2wS/3wg4jhVRZcA0QJFhtnQapIwC42baak+g8CmOAyDs36EpECKwESngEQlEDWYdXu+yuorzmV6NhDJhlOBSDWsl4sKJJZe3zdrumZFc5nrgShqXGy3FUhksmeh83og8dlAZKnWAVFnV/kFarJ4DMZWkZ3yCDUi3uVApJ7Ssy3gRqoRw/Q0OhuIEn4RmTYD4tVuG5KBKA0PgTgp60DKuBRUEga8wndrVIjLmbwGSHoCiAPKJ8i1msD+a4GI80szIKkUh6gH4kiPQLKVZAACnTK0I4k0AeMzxshYV5bNgUD5057NL0yNxgb0XgkET4D+mUCwjThuNEJoWMWX2y06EjUjZKwYxXdnzOkMSHzxCIHSq3uWBdyivzSLnTQGMpYe0QjIiSUAv6blYf2Go9g+uMJzjF42wl6jsuJ6INTk+6E/GFpd9eZAJG3bCIhigJ4CEtslXgsESh+fB2Q8hq0CIVuiC5GGCpD0zYGowYI6IFCyP5G60b5+hFjjPU1cEfAaIGLDezZH3TOIw+qqtwnk7gwgUoRfVXYngaSXA3mdyjoFJATVn0j2ALS56m0CCc9TWcKrzwIie9vnApm0CoT4hY6YECSorPhdgNiXVFSVJYbRfMVSqgOiGJ82IPrqKM9OfgUQObzYsyzgxlV74ektIq0DaTxCoAzkLJUV1kdOyNJxlKYxcFQXBU7aHSGiZewJ74bW0xy+DBCP5+ZEBj+kcM4MFpgABF0fCBL1qaiHoXVHwpsBgS0DSeMwTLzipdAx6usY6J85DksZS2P/6kBER52GUWB93slXGiGJ/+QnaZTGwKCxCqGYhg8WTBKmiY9S7+pAfDippIaqgA8dIWZX/euorJSlOKZRXCTV6XaxOuOTfNg4SlkOZXR9lZUAcRmJZo2weBC0rqp/XiBi7JEIrcw+IhmrpVHFc63jskFQNLvEhFY/vT6QFIh15zkb9TsSvg4QX2wfGSm0/4v5FYjmVUGaBQicOEqkp4YtTOpEAqAvAoGvAdL/XGbvnfJHfKQUKVwk6ZHN8GxkqJ35RwtmbwTEvwir9D1ojZ2csWL4sa0s8j7dbEHeHbNtElyZlG4NIGmIhmTX9KkdIIK7kSojJHpXIG/gGCJjNj0zbvwnhJhKN/bLNG3FMRQddf7d1wBR0/M/EBDLqaupCQmx/9naWgrMG2US8WtXBCKsqJPyg6aNj+t2JNQD8ZTL3nrpRwHiKBUrG91P8Vzte/JGp1QAIi2cIoQ8PNHIFK8IxJMDn74jjRDLIlLdCEnlcud9FCCJUjNBomGPWFBxFAnbjBxYABH6a4r/JI7JtobWYlneRLKlaOxENA77ZwKpKe88qdcUIs8QydsRU1AC8cXhgZ68qM31ENJCAQjVnTWpG18WiLZxxAPsfoi0p1TBi0necWtAEiD74yoQ/z2BOG84QrRtChF7QNKTfbEE0kzw1oBQq863+7PJbwMEzwzY2eh7nu/z5zEgEDGP0fPwvO+FfJ9da0DoLk6v0crzVwdCBolD9iTyraE8vZYJ10vDkOzPBnxdojUgIZBXPZRgs9El+qJAaIREeCDS1XsREW4RiOyo6wKJfhcrq3ii/Q5rv1qfahGI7KjriUDxbzVCnGqHr1A5Nomk1ZkbLQKhC7i39i8bD178snMIz22IwzSMnMIM9mMnStOwnD1aBgIUteT/vkCEZaher9oRQBYT8c+9t0mU89RYZpOtsl92hEC61xQ4ES5FX/SqnyFsH4jiqKubNs3C/qKTOmWB/48lLvjc4Er4nnNPzntuC4jqqD/11fQL//exsui+5fJCzRjw0Emo2zvtAVEddT2HPPmN5hAx4R/FrOlhCUQQe3tAQqDUXDoRaGJ21QXJTr6YlVVZnFgQKQMS6Ytv7QEhTwLqERTskEp64rHRVfdpptBkMmaHXY3fHsi4rUmdjAovDlncO2WfUSBxxCsH23UMY6CeMB0BKuZJcZhraJcsofI+I6QlIKxOEY37hvzEoYh6iikgeHzQ+gghxlysSoQdP82BGGInhSVGo8LkdKgvAoTZEB7ZnhEXC6l0iTvmm7XKCbY1IHRL9K0qEQyCnQfeGxtPc8BVnkzYblZ2XFebQDyppO2OEJrwS/QSiSKyYw9J/gk59RGSlfUYtBzL8hxtm1TKNxcTHpMxHj/IAIRPHmMKpU0gJ7eWXR9IeTIJP4ey/NGv9rq3BsSfmL5dnFdH9JZJbB6cOOzItgnb9P1WQCb6r64MJOKbYCEsgYjsY9DypJ4AzbD1SdSmBDIxSduH7C/4OGl1hEBQX67sqcdldrUABEL+k+eAlueQFGiun8/ndNz9J+RAcGAG4kx4adfKgk5YW+7Q9a2slBm3kBoUqGTlv4WVRYH8UKYVbmbRqyXGpjQHUq8em/MpuTe0suoe/3ori+/SuWVE6MIdAkKWc9g6EM1Rx2UiF6ifhOlTVgQIJfJ1gPBUTX4sNP1vj+c/hE/8cLZ2J3WSkDSO0rsq0fDu7vaPP//8Axfyrz/xf/7S6v/YG9DCx8iXAVIdFpfSLQkcCNmK4MsJIK0BoUk/8iz5P3/+l1x0IC+HgJV9D0/sztcBUgkTJTHbT+71inPsUdR+tFfcUlhu+VWB/KkDcacuLlP3KwJxihRGLyX7o7ziCH8vfoP1ENPR/o2APFMgrY8Q+B5AHNOZ/ahYU28XCF3Ajb1+GZkgV3n8+uN20sPzxy0rf9z+XkBYdlYoXAWGvIQe5y/t4W8HiA8MmVchEGws8t/vB+RdVBazcntOzMYJCmPQk855bRFIYgJyBypHHTuGkwn6zYCQgCseIsXWBDZAHEe8EqItIMb9cwlgofceCVgRd937vYD0qnm90u2xPEbaAhICwxot+TrTV9Tz6038326EUKWBBwYWTRhSKwvF8C3ysiJgyGIg1w2ysCKJv48dmPx2Vhb31olcyQx/91ScBdn2CImBYUuOV97/OKFA9DSHLz5CSIPpMgiRa1ysVCn3cLQDxAGOfq8ROd6arTzREdLTV9W/NBB2XinbUxWyNW6KKAFvYGXRG9X0i+CKGzicnmNcVf/aI4TUqw+LUwBZMmOsHS7YCpA+1YqaWGL7Qcy/AxAyhfjlCpUDhF+1DcSnJzJq1ft1SiZfe1KHkEqfzx1shJSMWgZCzi6LTxqBWprDV7eyfL6My4Gw/0jfQGUZHXXteGtdcF/dyipST7BsWNKJmHDSJhDLQTepCsT7OEC8SCn9xkBC5ZuJ3Q/xSAAJMCB8k1siHYXZEhCjo65tM3Sg/3GA+L2Ls06Uw2esBynzxXQ/hnyEkIte6cVxrQMxOuraQcy66/ieQMDFeVm245kM0V62R8cPQ+yw0+07Px15t3ibQMxJJRKQ5ONM6u2cbK2shxAtJZ7959Gkh/bNXroVxJZ2JQol/ZBA2G2eVwfC0+SYpqLPLa4mb31SpxbERBemfLy14da+j6GyLgGinkpq9kP4GpVyhUf76yGeRSrIAaeATAsgJHNx/LWACIfEevSf6qzxlid1uoBrSG4Xd7VB0/Eawggha1mfZEtbU5VVfh1Ft7hzhuU9ua3PIT6wnGUSn7hF5MUNXFr2PTj5NHsMzwMCIo87hpGnX5TbDpDEBiSSV5A1yTEgUzJC4KTN7QjwvYDgmoYOgGSEQBBHbwTEeiKtagWC9wLyfiME8t5Az4IxbRRqA4jFUZcunIGmpuE5ZFpmLn7JOYSfscGAsP0hbwAksgFJlStMVOcRj5ApIULMXpoA3xgIbAIENr0UTF5eOwMIdBrdQYVf3nfUlCxuAbcBJAaWMxWVB2h/JACZ0PytDzJC4DWtLPZyz3wlaztAqJNhPnVUaVpqUFkBM3vhGXOIepE0qleXZ07q3uVAwvOAwHaAsEWYBufyOuBO/nzLjF4yQrC+6jUFgpoAuTsTiHSxJGyssuSAkHWnKUqMM3o7QDzoSFfqSZ9Accerahs/7nnpEX3V6zUEovRRM5BECnOfcxfuGVevqpcH2YCAKDZ/AuMWgFC/0GnQlR3wS12U6LEsoR6dQZpaWbTa4xNA/LPmEKmrnHE5MZQ/Tm0jBADzHKJ20asAoX6heYW0vIfKsmwH2LZomr7V3FOnF547Y5O6ETNhnHPuU1eu7y6uU6fH5tTcp07ELHSHBLK9+eat8Gp51QX3NUBSm6POj6Spkcpl52WxPd+Ci9O3DCMxBHhihPjyZyeAVIfmyC0XriBoCCRpAUhovTpG0S3aTHMpEH7zMKxTWYr6qAciz62oGtgngPBzmJRIsNMQCP5L1dC/ChCrX6gBUSV+MRD/tGMo3Zl0yspSqi/PzXYg+ssrV7gJEP1EnqsAubX5haxlos5SvJWLgSgHmXvWlzcDor7YkxVtHRBFZJ5l8rYBSdsAQh31n082tSG17eeVgCBnUhGxJE4hYSXVDoTY5ZrClS5jNyU5QJu6jBoTMWaqXQMIioHlehBmDo3tsZPLgZAL26EtRGaqvwpE+kyTC3KEKJz6+GLRD0LzppimOEyK/hpAqGVhvNGI2yv2IfoKIMQTtwUATM1ThZ5W+QbQljADjZVGE8jjgvBUumYdD7M3fR0gNDZgAyKrrPBqQMqWQ4tX+lScZwBNWXq3wK7IBWCGwwkTIKxzoJPOcM0IMej5awBhjroZiAfbAyISSS1/IuQJyq/2qnCVxWLnV5WOtbvHo/IwOPOl5D6ADXmET60AqXHUy1UAS6TAexUQ3IshP5cNJjVEeJH2nAoH7IZ1vKmDqJxpPxFTd086QHYe0VM7QGocdfk0ZX1HgjZC/LOAPPlM3BNyNZqHbDWYsEtggXDDSlrdhJPW8mZToHQdILnaiaymme/KLG3LMXQcg/aCRVzF/PWotgMn1QXD6rzIgNA8cHbAJs0DlwbHLb0KQO0ZRaZ5Qj6OVTOQXMkY/2hOBIUQlNG7X/TZd3pP5xMZcNjp+MgvtQ6o7QK+U2gfEPm07V5a7PwH1pHFUY6VDCwx/kW+/0vhgWjt1RVFKq/ysnYthk+/41VAWB44s1SAcmulR9PLJ7JfiPsVzzQPQXELvBwUle5YbVA8ckn2hEmXFl15+jF90ZjIP47Z/ZrswhUnRCd4UyT0DnT+VX57Dj/4yhr9dICRBiUyIa/WcPapaKDyJSYlGxDWZL8CQs/WhPTXkETPZZ91Qs/kBFAu5NwTj60fTeQP8UNIQilIz9NbHr24nHYMCI3HA+PhSJ495g1kd4oTHKenLC8sIueQy4t8E8TJqe/FAJiJQKe6DUmZbrEIiRCkQm2HCogoLtIEZwIlIPK74poJW039T62xHngmENIYPw0L/WeezfzQkbd1OHHSb/bsJJZPNHWcsMlUlzoWa2sMQOSZJjuruMrZJjF+7Gtr6p+jeEkY3RK9gyeq9Ac645voR0quEsblNgoTr/H85ug6mRxuHfkttO4TAmFSQghd/tVzv5FEbM6EhWLHyi71WmnYZwXy5h3gZ3hb6CI8NBOvrRd1QM6hwg7ZQ22+owPywUoHpAPymXVWB+Qjldl60AH5OGUzCEbrDsgHUVWz4TxwA3fXAfkQZbU/uO70OXC7EfJBtNV2swwwkQ7IRxol7nTaAflAJc/cDsiHmtfX7vMrJ/XtEnVALizfh8NhLv9q575yDlm67qIDcqELeBMEh8F1gWyDIHA3HZCLyoKc3TLUf/caIAMX282DDshFE/gNFv7y6dpAsN286IBcpu0NonstEGymuVneAbmg9LHo1k/XBvL0uJ+f5tEBMfqAwQAZgexeFX9vtJb/aiDb/NMKPt+a5TZ35+ipBSBv4hhuR7PPa0uZbR60Nzpwi1c7hm8BJM+CTwvk6K4ted1WU/jDh07Q2r35rECw1XOWfD8FkKUbfFYgeKb4BEDsSX2zu1wfz9gcsZvW1medlTlY98c1n+XLl3rbBu3sU4L5udKkXt8G24ezZX7yXRWQfLje77NsPjjmhvbdjKhJsp1n603Fw52695ucldn6sXrNFj/rZr9eqcMHbQb499l8cWxgnOXbwTzDZb3cIP2jwWC/3w/0j2h1s8MDe90io01Cuq59Dtz7Ga/7tjRz8xWXgmY9lkDQbLUmT10PTW1AW1IvQ9OfZg83rvRLdMR/eqMIowCClsEhu8/oaa/ZSvFoljd4KGxpM0hZlvqKHCPHL+7GY6Vs9TbLlsPVP7F/FSykSm/mh/niYZeRo7WWp3AMRocs4wdxzaWoXH95ky2225fhck5qixTmi4BXcjPnX3cz2cLtk1h6UFa9jDExKcyNUiiAvAwOB/7UG90cI01fDZeGptNazWRh3C8WVBg3SxVIPj8sczx88uOcxNUWwijbEUpY8luidp+fSc8iX0cLeupl4JZlWfa+A6soWuFPM6EOw9F+w7oGrsWofoysgv02R/38uMaCe3bnUqNHBQT6JJHWdn5D6kVDUcuDe5NlN7T2UmgqJ6ACdho3K5t6KVRzSH+9X283m+0io4+dy+MALQ4Loenfy98vM9KKqQhkO8ro6CZNCIJcBoJrsiifiTt+Vf3tfJ25z1MKZEcPjeP9Kc/mpO1BgP8f/4NVGX9mf34o+9aRDJyyEpugtJGxSLI6awA9HHbFto8NGZcCkH+6wUYWblB15u1guQtIgsjyaT1aHLFOelwNXCJegch2P58THgGtOa77sniUIIXpVI4v0hFy3A/yUosT7tIUijXIsmosrlfZ3MEuo5Kr2mwTBgOyE9s4wG++yYVpZ0UGt3tcYXVDdETA/hbliAThshnZGYD6RQoyGoi2yBH/ReH2ork48m7cxzqT5iA6y0uMVRBMcJTYDVy5/xNdioEsqt67ouP4RZpKMyzwXU6rXsyra0EKWLZTWdoESBAIMflHImPJqV+P7qufaGfsix3nWVBZKBNMitnNzaMEZCtpliNBudVauMtoZY5ZVamVWmn2t9+lZgSFtDaS3JaHl1pzeqP8XLT0wVUD4zM+w1W/CPDkFohe35aMBzkeMsdAZJ2EpSDY8EesYg5bqSXTwF0pnkwghumVWj/gaj2IbZgKKuslENdbloejBGQtjC4ML6iEKAy/os39mWD2PqtANsoiDB6ZxXDD/VyQQP7XS40PrVr86xEq5aQZ2iuiDWZStHYqjvEnFlB3pYE1x38jh07wABGeMsuUNZGF3tgZOYi1VP+46XP500AkvJWAyOu5+WgrAiGTtdjFSHukzjOzZFzoQIj+WCq9qGjXQl4PeLFa8lidBMpaZ74qPgr0lQpcfymHrT/X1jNoNR5kIErXUaSAVCksBO1bWilk1BTtxXp/oT2weudLIAIhwhAetulLI2QYSLy0zkOBrJoA2eDfyBYqkQR79ZLkYjbZoIk14Q2y6rJga/hCMbFVklD0GpaWLE4NCJlpRpIUnjUgmic5IE9BZdOPChBxoL4QtVkCuSN9CFk99dlqIMj7XgOCDQp32wTIjriKw9VwSP83HC7vg+nz82jDFRGeco4n3XTcN60+NG6jIZqZB9II7t/rQFaypcLkvVOH4XpVD0TTEptKLS1p04uyWuGmB8/CmJNHyBabsm42RI1iWSYgbiMgWJZ4sB2kgr/KNCRRArgW8+EJJ30WTG1rz49uII30Sv2LFTGNkI3UP81A5NJohNBXvRTdKFBaTv4lAgkkK4sKY5U3AvKsAQkaAcGznPu/2+8vjy9F2bxsj9vHYlrDky/pGItZvcbSMwzEFxo12bOgs6iuUE0xAmSjTOqLeiDT00BojbZFpw22ZbuJBI7b7XYjGK+u6IdgYWCDQBdGsxGSybO+FQg2L917VCNqXKdnYrLtvtslsVaNPNGSNAPZkrPnt3UjZEbEcTwPSAOV9TTDv10VyiurmyFfSF+cScIgjg0RxqwGSH5cLoKLgWiaWlW5Gbv3BdfiAdklYQVCpmYTkI1byOU6QGZUCk2A5AF3To7E88/rgchKkwgjoIpLFEZPgjEYzOeD3c0rgEyntUuIiITd6MUWri0FA81da/7S2jKHPGJxH64DBJFAMpFC0GQOoVPHVnczmgB56tMYpEv9/VwDgra7IFjToPP8YiBDUqv6dMl8lfGo5NpuSdmm24EhNMB9MMHzfQUQKoUBl4IBiNYZ0D0HcsTmpGz2ngSCkaxImJMEnhcqECymw0Nu90MaziFaSM64YkC3h7nBxj6bZrZ17enU9LWZFO25HIgshUYjBCvYFz6HBLWTkgkIFQZVXGWrekUoTQjZXT6pU1tmftr1O1LFtbTppWfb4F+R+P/KpLICQVVeCkSWQrNJHassJgHaJ7KzgWjC6JV2/LHWD2kGBH1zrT2/f4cUxBaddRdY59sNjXKagl/ioLoUyBp31G2t2Wua1PkvEY2vHxsCQaIwSJCybBUPnUjNvHyEkCUT217Vl9FGctSs+5GIdC1L9bkeNiwr8vB0JhBVvkO56nM3aKCyHkuP+YF0lvuGQB4P35WA070IRAkuXj6HEPszcM1z24ssI3vSB7rRl+ukGPbKMLeIgdoLRwixqU+ETvSMxmU5Mjd0DXLbDMjmsFIsA3GE0H53HSBkjjNkoiAK5F4ZS/+2roZM8dxtpJqTII72eJIdvXh65QjJs6kYoTSqLM2kR9XyKBqQzqJlRSEzkNFc6VDiHKLEDpEWbLfNIVtivs4UfUPndVlkd0taoeBRdils9nFO1bHStJwF4sjahzZ6hjKkRkB2aq/Lv7niHKBZ3wuyYrvS1Gs1aDbU5VV6y/LfZiBy6xeuZGXl8lqMbirh3zyPDMbNdxIv26jagwQExAXz2ZzOHhvZ85jbTFsmdTJXSHPOzbpSLMFQtXSk5tGQ/8JgGB/lQL5cgzwLAlUK4h8QguoA6EuZtA/Ux8uEbjdbVytPWxHITFLYWGWVXHul5Z9XfZc8+Luk/iyh0Wwq/B7lfOQ+kyyDJXs32ixGo2Mxja/EUFuNRfLAIgplXlm+HA2qNftnZVV9oPxM+o86vc7UZVCynlf5kjkiRm8gS+FZij3taIaNlJqB1pKhQp/wXDV9tggqHqSXVWtFM8nqP7pVt+6VDjbPGsnX62OmOKWrw/PUNYVEViRUyPKP0Gq/LSRG1rTdYPewXA7wdMW7DIkEl+kheFaq8x8R7mzPNBS6nc0220VwqKqDSPKLkGeCFm62UWO/WHmsFK2GPZjsuxKyD1g6UT7Yz2hjpu59IYXBRpHCzl08zqU1jHw+etEcGXKxfLAbLJeL+2AkVowCLXrvd1cShjDFF34I6R3/PG6G6wGuI108yBb8NCJ0vGHJZsNZjvQVM/zF3WIxD0ZlXtaCZKk8q8lk6I4koM03OerPlkGwqncdVzcMCU1jG8l5bjT4MmApi33ce+RlyNmuSK5bbkoNsWJNCBbDMtORKGqsW3Hds2D/wqc13JgllsJuvqI6Fv+42HE/Y471Fw3FzYc00Wa2GM21GfxBaPpBTJXLF7xSw80MkZjeANfo/pj3iTDE6YB76ssRfcRhz7QEVvvuYbSm1ZztD0FGy83Nfv+iBgtZptxh/yBUbrPj+XNBthTrPFtmh8NNlo1G6++nnPnZoshaDAYrJaydLzHbQ7ZeDNb7/UIeHrN9Nlivd7v1ej3Y73M+aPfZfI5/PZ/vb8oW5LsRreZhztPueGMOo0oKQSGFpxmTGm3CCD9tP5qvkKnaN0WypNh0/6/RN5oDlu1Hf22fhCdlo8P60RB+z4eL3WI1K5OJvx83RXb1hmTA9nHJ89lMq0N+XCwWy01fj+IvFiv11/hhq8V6sWqUMZ9vlrhOy+PM0G5EAuQ7XGM9tZceIEtTrapEZlSWvlij2WohP2I2pLVG1VsKKTz1y2TJzZC+eWaxSVjTlxvZHSAyZDXISzVjFEa3x/CDlQ5IB6QrHZBPUlDYAflQJfzvDkg3QrrSzSEdkK5cXv4fIGelD/qHqc8AAAAASUVORK5CYII=" alt="Artecon">
     </div>
-    <div class="sub">Mesa de Trabalho · Cobrança Pro <span style="font-size:11px;opacity:.7;">v2.24.0</span></div>
+    <div class="sub">Mesa de Trabalho · Cobrança Pro <span style="font-size:11px;opacity:.7;">v2.25.0</span></div>
     <div class="field">
       <label>E-mail</label>
       <input type="email" id="emailInput" placeholder="seu@email.com" autocomplete="email">
@@ -748,7 +760,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
       <div style="margin-top:6px;">
         <button class="sair" onclick="fazerLogout()"><span class="sair-label">Sair</span> ↩</button>
       </div>
-      <div style="margin-top:8px;font-size:10px;opacity:.5;letter-spacing:.04em;">v2.24.0 · 03/12/2026</div>
+      <div style="margin-top:8px;font-size:10px;opacity:.5;letter-spacing:.04em;">v2.25.0 · 03/12/2026</div>
     </div>
   </aside>
 
@@ -872,6 +884,24 @@ tr:hover td{background:rgba(255,255,255,.025)}
           <div>
             <label class="v25-chk"><input type="checkbox" id="cfgNivel3" onchange="v2160PreviaNiveis()"> Liberar o <b>3º nível</b> — serviços suspensos (60 dias ou mais)</label>
             <div id="cfgNivel3Previa" class="alert" style="margin-top:8px;font-size:12px;"></div>
+          </div>
+        </div>
+
+        <!-- v2.25.0: espaçamento anti-spam do WhatsApp -->
+        <div class="section-title" style="margin-top:22px;"><span class="dot warn"></span>WhatsApp — espaçamento anti-spam — v2.25.0</div>
+        <div style="font-size:12px;color:var(--muted);margin:-4px 0 10px;">As mensagens de WhatsApp não saem todas de uma vez: entram em espera e o sistema libera <b>uma por vez</b>, com um intervalo sorteado entre o mínimo e o máximo abaixo, só dentro da janela de envio e com o serviço conectado. O que não sair até o fim do dia vence. (A pausa de emergência fica na tela Robô → WhatsApp.)</div>
+        <div class="grid c3">
+          <div>
+            <label>Espaçamento</label>
+            <label class="v25-chk" style="margin-top:6px;"><input type="checkbox" id="cfgZapEsp"> Ligado (recomendado)</label>
+          </div>
+          <div>
+            <label>Intervalo entre mensagens (min — máx)</label>
+            <div style="display:flex;gap:6px;align-items:center;"><input type="number" id="cfgZapMin" min="1" max="30" step="1" style="width:80px;"> a <input type="number" id="cfgZapMax" min="1" max="60" step="1" style="width:80px;"> min</div>
+          </div>
+          <div>
+            <label>Limite de mensagens por dia</label>
+            <input type="number" id="cfgZapLim" min="1" max="1000" step="1">
           </div>
         </div>
 
@@ -1424,7 +1454,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
         </div>
         <div class="section-title" style="margin-top:18px;"><span class="dot ok"></span>WhatsApp (piloto) — v2.6.0
           <button class="btn sm" style="margin-left:auto;" onclick="v26WhatsCarregar()">↻ Atualizar</button>
-          <button class="btn sm danger" onclick="v26WhatsCancelarPendentes()" title="Cancela as mensagens ainda não enviadas (só diretor)">Cancelar pendentes</button></div>
+          <button class="btn sm danger" onclick="v26WhatsCancelarPendentes()" title="Cancela as mensagens ainda não enviadas, inclusive as agendadas (só diretor)">Cancelar pendentes</button></div>
         <div id="autoWhats"><div class="v24-vazio">Carregando…</div></div>
         <div class="section-title" style="margin-top:18px;"><span class="dot ok"></span>Recebimentos no caixa / PIX (Questor) — v2.9.0
           <button class="btn sm" style="margin-left:auto;" onclick="v29RecebimentosCarregar()">↻ Atualizar</button></div>
@@ -1453,6 +1483,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
       <!-- v2.13.0: relatórios separados em abas -->
       <nav class="v2130-tabs" role="tablist" aria-label="Relatórios">
         <button type="button" role="tab" data-aba="abertos" onclick="v2130RelAba('abertos')">Boletos em aberto</button>
+        <button type="button" role="tab" data-aba="porcliente" onclick="v2130RelAba('porcliente')">Por cliente</button>
         <button type="button" role="tab" data-aba="envios" onclick="v2130RelAba('envios')">Envios de cobrança</button>
         <button type="button" role="tab" data-aba="recebimentos" onclick="v2130RelAba('recebimentos')">Recebimentos</button>
         <button type="button" role="tab" data-aba="geral" onclick="v2130RelAba('geral')">Visão geral e gráficos</button>
@@ -1482,7 +1513,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
           </div>
           <div class="page-actions" style="flex-wrap:wrap;">
             <select id="v211Situacao" onchange="v211Carregar()" style="width:auto;padding:8px 10px;" aria-label="Situação">
-              <option value="todos" selected>Todos em aberto</option><option value="atraso">Em atraso</option><option value="avencer">A vencer</option></select>
+              <option value="todos" selected>Todos em aberto</option><option value="atraso">Vencidos (em atraso)</option><option value="avencer">A vencer (a partir de hoje)</option><option value="hoje">Vencem hoje</option><option value="prox7">Vencem em até 7 dias</option></select>
             <select id="v211Periodo" onchange="v211Preset()" style="width:auto;padding:8px 10px;" aria-label="Período de vencimento">
               <option value="tudo" selected>Qualquer vencimento</option><option value="mes">Vencimento neste mês</option><option value="mesant">Mês passado</option>
               <option value="prox30">Próximos 30 dias</option><option value="ult30">Últimos 30 dias</option><option value="ult90">Últimos 90 dias</option><option value="ano">Este ano</option><option value="custom">Escolher datas…</option></select>
@@ -1492,6 +1523,14 @@ tr:hover td{background:rgba(255,255,255,.025)}
               <input type="date" id="v211Ate" onchange="v211Carregar()" style="width:auto;padding:7px 8px;" aria-label="Vencimento até"></span>
             <button class="btn sm" onclick="v211Csv()">⬇ Exportar CSV</button>
           </div>
+        </div>
+        <!-- v2.25.0: atalhos vencidos / a vencer -->
+        <div class="v2250-chips" id="v2250AbChips" role="group" aria-label="Vencidos ou a vencer">
+          <button type="button" data-sit="todos" onclick="v2250AbSit('todos')">Todos em aberto</button>
+          <button type="button" data-sit="atraso" onclick="v2250AbSit('atraso')">Vencidos</button>
+          <button type="button" data-sit="avencer" onclick="v2250AbSit('avencer')">A vencer</button>
+          <button type="button" data-sit="hoje" onclick="v2250AbSit('hoje')">Vencem hoje</button>
+          <button type="button" data-sit="prox7" onclick="v2250AbSit('prox7')">Vencem em 7 dias</button>
         </div>
         <!-- v2.13.0: busca por título, cliente e valor -->
         <div class="toolbar" style="flex-wrap:wrap;margin:-4px 0 14px;">
@@ -1505,6 +1544,33 @@ tr:hover td{background:rgba(255,255,255,.025)}
           <button type="button" class="btn sm" onclick="v2130AbLimpar()">Limpar busca</button>
         </div>
         <div id="v211Corpo"><div class="sub">Carregando…</div></div>
+      </div>
+      </div>
+      <!-- v2.25.0: boletos em aberto detalhados por cliente -->
+      <div class="v2130-aba" data-aba="porcliente" style="display:none;">
+      <div class="card" style="margin-bottom:18px;">
+        <div class="card-header" style="margin:0 0 12px;">
+          <div>
+            <h3 style="margin:0;">Boletos em aberto por cliente</h3>
+            <div class="card-sub" id="v2250CliSub" style="margin:0;">Cada cliente com todos os seus boletos: vencidos (com multa e juros) e a vencer, com subtotal.</div>
+          </div>
+          <div class="page-actions" style="flex-wrap:wrap;">
+            <button class="btn sm" type="button" onclick="v2250CliCarregar()">↻ Atualizar</button>
+            <button class="btn sm" type="button" onclick="v2250CliAbrir(true)">Expandir todos</button>
+            <button class="btn sm" type="button" onclick="v2250CliAbrir(false)">Recolher</button>
+            <button class="btn sm solid" type="button" onclick="v2250CliCsv()">⬇ Exportar CSV</button>
+          </div>
+        </div>
+        <div class="toolbar" style="flex-wrap:wrap;margin:-4px 0 14px;">
+          <select id="v2250CliSit" onchange="v2250CliDesenhar()" style="width:auto;padding:7px 10px;" aria-label="Situação">
+            <option value="todos" selected>Vencidos e a vencer</option><option value="atraso">Só vencidos</option><option value="avencer">Só a vencer</option><option value="hoje">Vencem hoje</option><option value="prox7">Vencem em até 7 dias</option></select>
+          <input type="search" id="v2250CliBusca" oninput="v2250CliDesenhar()" placeholder="Cliente, CNPJ, título ou nosso número" style="max-width:280px;padding:7px 10px;" aria-label="Buscar">
+          <span style="display:inline-flex;align-items:center;gap:4px;"><span class="sub">Total do cliente ≥</span>
+            <input type="number" id="v2250CliVmin" oninput="v2250CliDesenhar()" placeholder="R$" min="0" step="0.01" style="width:100px;padding:7px 8px;" aria-label="Total mínimo do cliente"></span>
+          <select id="v2250CliOrdem" onchange="v2250CliDesenhar()" style="width:auto;padding:7px 10px;" aria-label="Ordenar">
+            <option value="total">Maior total</option><option value="vencido">Maior valor vencido</option><option value="atraso">Maior atraso</option><option value="proximo">Próximo vencimento</option><option value="cliente">Cliente (A–Z)</option></select>
+        </div>
+        <div id="v2250CliCorpo"><div class="sub">Abra a aba para carregar.</div></div>
       </div>
       </div>
       <div class="v2130-aba" data-aba="envios" style="display:none;">
@@ -1621,6 +1687,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
         <table>
           <thead><tr><th style="white-space:nowrap;">Versão</th><th style="white-space:nowrap;">Data</th><th>O que mudou</th></tr></thead>
           <tbody>
+            <tr><td><b>v2.25.0</b></td><td>03/12/2026</td><td><b>WhatsApp espaçado (anti-spam) + boletos em aberto por cliente + boletos futuros.</b> <b>1)</b> As mensagens de WhatsApp não saem mais todas de uma vez: entram como <i>agendadas</i> e o banco libera <b>uma por vez</b> (agenda de 1 em 1 min, <code>cob_whats_gotejar</code>), com intervalo sorteado entre o mínimo e o máximo (padrão 1 a 3 min), só dentro da janela de envio, com limite por dia (padrão 200) e só com o serviço conectado; o que não sai até o fim do dia vence. Configurações → "WhatsApp — espaçamento anti-spam". <b>Pausa de emergência</b> (Robô → WhatsApp → "Pausar envios…", RPC <code>cob_whats_pausar</code>, só diretor): segura tudo por X horas — para WhatsApp suspenso/restrito; o disparo automático também respeita (cobranca-disparo v1.2). Mensagens de Propostas seguem no gotejador próprio. <b>2)</b> Relatórios → nova aba <b>Por cliente</b>: todos os boletos em aberto de cada cliente (vencidos com multa e juros, a vencer), com subtotal, busca, ordenação, expandir/recolher e CSV detalhado. <b>3)</b> Painel: opção <b>Ver boletos futuros</b> (a vencer, com horizonte de 7 a 90 dias ou todos), com faixas de vencimento e maiores clientes; lembra a escolha. <b>4)</b> Relatórios → Boletos em aberto: atalhos <b>Vencidos / A vencer / Vencem hoje / Vencem em 7 dias</b> (e o filtro agora segue o seletor de empresa). Migration <code>migration_v2_25_0_whatsapp_espacado.sql</code> (aplicada em 03/12).</td></tr>
             <tr><td><b>v2.24.0</b></td><td>03/12/2026</td><td><b>Disparo automático das cobranças (a partir das 10:05, depois da conferência com o Questor).</b> Nova Edge Function <code>cobranca-disparo</code> + agenda no banco (<code>cobranca-disparo-automatico</code>: dias úteis, 10:05 e a cada 15 min até 11:50 de Brasília). Ela só envia se: o <b>interruptor</b> estiver ligado (só o diretor liga, em Sistema → Empresas → Disparo automático; nasce <b>desligado</b>), for dia útil dentro da janela de envio, a integração estiver em <b>fonte única</b>, a <b>conferência com o Questor</b> tiver menos de 75 min e sem erro, e a <b>central de e-mail</b> responder à verificação. Cliente que <b>não fecha</b> com o Questor (título liquidado no banco × aberto no app, valor divergente) fica <b>retido</b> e vai listado no relatório; promessa de pagamento pausa; quem já foi cobrado hoje não repete; níveis 2 e 3 só se liberados; valor com multa e juros; Pix copia e cola (sem QR) só da empresa padrão; WhatsApp só com a sessão conectada (senão o cliente só-WhatsApp fica para a próxima). Intervalo mínimo entre cobranças ao mesmo cliente ajustável (1 a 30 dias). Falha de envio → o cliente não é reenviado sozinho; 3 falhas seguidas interrompem; se o e-mail sair e o registro falhar, o interruptor se desliga sozinho. Botão <b>🔎 Simular</b> mostra a fila e as travas sem enviar nada. questor-sync <b>v1.7</b> passa a informar os clientes retidos. <b>Rodar <code>migration_v2_24_0_disparo_automatico.sql</code></b> (já aplicada no banco do escritório em 03/12/2026).</td></tr>
             <tr><td><b>v2.23.0</b></td><td>20/11/2026</td><td><b>Fonte única pelo Questor Negócio (com interruptor) e 2ª via em PDF.</b> A integração ganha o modo <b>fonte única</b>: só o diretor liga (em Sistema → Empresas, confirmação digitando FONTE; RPC <code>cob_questor_modo_set</code>) e o padrão continua <b>paralelo</b> (só leitura) — recomendado ligar apenas depois do paralelo rodar sem divergências. Com o modo ligado, <b>⚡ Sincronizar agora</b> grava os títulos novos da API (origem <code>questor_api</code>, criando o cliente pelo CNPJ quando preciso), adota o id da API nos títulos que vieram do CSV/remessa e <b>aplica as baixas</b> (parcela aberta liquidada na API vira <b>Paga</b> com pagamento na forma boleto; parcela com pagamento <b>estornado</b> é pulada — regra da v2.18). Em Conferir → Parcelas, novo botão <b>📄 2ª via (PDF)</b> baixa o boleto direto da API (boletos sincronizados). <b>Rodar <code>migration_v2_23_0_questor_fonte.sql</code></b>. O relatório do Questor instalado e o .CRT viram contingência quando a fonte única estiver ligada.</td></tr>
             <tr><td><b>v2.22.0</b></td><td>20/11/2026</td><td><b>Integração Questor Negócio — modo paralelo (só leitura).</b> Em <b>Sistema → Empresas</b>, nova seção com <b>Testar conexão</b>, <b>Importar estabelecimentos</b> (vincula o CNPJ do Questor às empresas) e <b>Capturar agora</b>: a função <code>questor-sync</code> (Edge Function, publicada) entra na API com a chave do <b>cofre do Supabase</b> (segredo <code>questor_api_key</code>; endereço padrão arteconartes.questornegocio.com.br, ou segredo <code>questor_api_url</code>), lê títulos e baixas por empresa e <b>compara com o app sem gravar nada</b> em parcelas ou pagamentos: o resumo (só na API, API liquidada × app aberta, divergência de valor, baixas 7d) aparece na tela e fica nas execuções (origem <code>questor_api</code>, painel do robô). Só diretor aciona. <b>Rodar <code>migration_v2_22_0_questor_api.sql</code></b> (origem questor_api nas execuções + chaves novas na lista do cofre) e cadastrar o segredo <code>questor_api_key</code> no Vault. O corte (captura oficial, baixas automáticas e 2ª via em PDF) é a v2.23, depois do paralelo conferir.</td></tr>
@@ -1700,8 +1767,11 @@ tr:hover td{background:rgba(255,255,255,.025)}
         <span id="v2130DashDatas" style="display:none;align-items:center;gap:6px;">
           <input type="date" id="v2130DashDe" onchange="carregarDashboard()" aria-label="De"><span class="sub">a</span>
           <input type="date" id="v2130DashAte" onchange="carregarDashboard()" aria-label="Até"></span>
+        <label class="v25-chk" style="margin-left:10px;" title="Mostra também os boletos que ainda vão vencer (não entram na carteira em atraso)"><input type="checkbox" id="v2250FutChk" onchange="v2250FutAlternar()"> Ver boletos futuros</label>
+        <select id="v2250FutHor" onchange="v2250FutCarregar()" style="display:none;" aria-label="Horizonte dos boletos futuros">
+          <option value="7">Próximos 7 dias</option><option value="15">Próximos 15 dias</option><option value="30" selected>Próximos 30 dias</option><option value="60">Próximos 60 dias</option><option value="90">Próximos 90 dias</option><option value="0">Todos os futuros</option></select>
         <span class="rot" id="v2130DashRot"></span>
-        <span class="v2140-ver" title="Versão do Cobrança Pro em uso">Cobrança Pro v2.24.0 · 03/12/2026</span>
+        <span class="v2140-ver" title="Versão do Cobrança Pro em uso">Cobrança Pro v2.25.0 · 03/12/2026</span>
       </div>
       <div class="v23-hero">
         <div class="card v23-cart">
@@ -1723,6 +1793,16 @@ tr:hover td{background:rgba(255,255,255,.025)}
             <svg class="ring" width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="22" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="6"/><circle id="v23Ring" cx="27" cy="27" r="22" fill="none" stroke="#18B7F0" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 138.2" transform="rotate(-90 27 27)" style="filter:drop-shadow(0 0 6px #18B7F0)"/></svg></div>
           <div class="card v23-kpi" title="Média de dias entre o vencimento e o pagamento, nos pagamentos em atraso dos últimos 90 dias."><div class="lb">Atraso médio dos pagamentos</div><div class="vl" id="v23Medio">—</div><div class="ft" id="v23MedioFt">últimos 90 dias</div></div>
         </div>
+      </div>
+
+      <!-- v2.25.0: boletos futuros (a vencer) — opcional, lembra a escolha neste navegador -->
+      <div class="card" id="v2250FutCard" style="display:none;margin-bottom:18px;">
+        <div class="card-header" style="margin:0 0 8px;">
+          <div><h3 style="margin:0;">Boletos futuros <span style="font-weight:500;color:var(--muted);">· a vencer, fora da carteira em atraso</span></h3>
+            <div class="card-sub" style="margin:0;">Valor original dos boletos que ainda não venceram (ainda sem multa e juros).</div></div>
+          <button class="btn sm" type="button" onclick="v2250VerFuturos()">Ver detalhado por cliente →</button>
+        </div>
+        <div id="v2250FutCorpo"><div class="sub">Carregando…</div></div>
       </div>
 
       <div class="card v23-rot">
@@ -5762,7 +5842,7 @@ async function dataFetchFilaDisparosReal() {
       .eq('tenant_id', tenantIdAtual).eq('tipo', 'telefone').eq('ativo', true))),
     // v2.6.0: WhatsApp já colocado na fila hoje conta como enviado (ou "em teste")
     v254Seguro(() => v23Paginar(() => supabaseClient.from('cob_whatsapp_fila').select('cliente_id, status, teste')
-      .eq('tenant_id', tenantIdAtual).gte('criado_em', meia).in('status', ['pendente', 'enviando', 'enviado']))),
+      .eq('tenant_id', tenantIdAtual).gte('criado_em', meia).in('status', ['agendado', 'pendente', 'enviando', 'enviado']))),   // v2.25.0: 'agendado' = na espera do espaçamento
   ]);
   const setEnviado = new Set((enviadosHoje || []).filter(e => !/_teste$/.test(e.tipo)).map(e => e.cliente_id));
   const setTeste = new Set((enviadosHoje || []).filter(e => /_teste$/.test(e.tipo)).map(e => e.cliente_id));   // v2.6.0
@@ -6055,6 +6135,11 @@ async function carregarConfig() {
   document.getElementById('cfgNivel2').checked = v2160Niveis.n2;
   document.getElementById('cfgNivel3').checked = v2160Niveis.n3;
   v2160PreviaNiveis();
+  // v2.25.0: espaçamento do WhatsApp
+  document.getElementById('cfgZapEsp').checked = p.whats_espaco_ativo !== false;
+  document.getElementById('cfgZapMin').value = p.whats_intervalo_min || 1;
+  document.getElementById('cfgZapMax').value = p.whats_intervalo_max || 3;
+  document.getElementById('cfgZapLim').value = p.whats_limite_dia || 200;
 }
 
 async function salvarConfig() {
@@ -6092,6 +6177,10 @@ async function salvarConfig() {
   const libNovos = [niv2 && !v2160Niveis.n2 ? '2º nível (aviso de suspensão)' : '', niv3 && !v2160Niveis.n3 ? '3º nível (serviços suspensos)' : ''].filter(Boolean);
   if (libNovos.length && !confirm('LIBERAR ' + libNovos.join(' e ') + '?\n\nA partir de agora os clientes desse nível recebem o aviso de suspensão no e-mail e no WhatsApp. Confira se o texto foi aprovado.')) return;
   if (testeAtivo && !confirm('LIGAR o modo de teste?\n\nEnquanto estiver ligado, NENHUM cliente recebe cobrança: tudo vai para ' + [testeEmail, testeZap ? v25FmtTel(testeZap) : ''].filter(Boolean).join(' e ') + '.')) return;
+  // v2.25.0: espaçamento do WhatsApp
+  const zapEsp = document.getElementById('cfgZapEsp').checked, zapMin = parseInt(document.getElementById('cfgZapMin').value, 10), zapMax = parseInt(document.getElementById('cfgZapMax').value, 10), zapLim = parseInt(document.getElementById('cfgZapLim').value, 10);
+  if (!(zapMin >= 1 && zapMin <= 30) || !(zapMax >= zapMin && zapMax <= 60) || !(zapLim >= 1 && zapLim <= 1000)) { mostrarToast('WhatsApp: intervalo de 1 a 30 min (máximo ≥ mínimo, até 60) e limite de 1 a 1000 por dia.'); return; }
+  if (!zapEsp && !confirm('DESLIGAR o espaçamento anti-spam do WhatsApp?\n\nAs mensagens passam a ir direto para o serviço, todas de uma vez — risco maior de o WhatsApp restringir o número. Salvar mesmo assim?')) return;
 
   if (MODO_TESTE) { mostrarToast('Configurações salvas (teste).'); return; }
 
@@ -6120,6 +6209,9 @@ async function salvarConfig() {
     return;
   }
   v2160Niveis = { n2: niv2, n3: niv3 }; v2160PreviaNiveis();
+  // v2.25.0: espaçamento do WhatsApp em gravação separada (sem a migration, o resto continua salvando)
+  const rz = await supabaseClient.from('cob_politicas').update({ whats_espaco_ativo: zapEsp, whats_intervalo_min: zapMin, whats_intervalo_max: zapMax, whats_limite_dia: zapLim }).eq('tenant_id', tenantIdAtual).select('tenant_id');
+  if (rz.error || !rz.data || !rz.data.length) { mostrarToast('Configurações salvas, mas o espaçamento do WhatsApp não: ' + (rz.error ? (/whats_/.test(rz.error.message || '') ? 'rode a migration_v2_25_0_whatsapp_espacado.sql.' : rz.error.message) : 'o banco não gravou.')); return; }
   mostrarToast(testeAtivo ? '✅ Configurações salvas — MODO DE TESTE LIGADO: nenhum cliente recebe cobrança.' : '✅ Configurações salvas — valem a partir de agora para cálculo e régua.');
 }
 
@@ -7067,6 +7159,7 @@ async function v2200Iniciar() {   // chamada no login; sem a migration v2.19.0 o
 function v2200Trocar(v) {
   v2200EmpresaId = v || null;
   try { if (v) localStorage.setItem(v2200LS(), v); else localStorage.removeItem(v2200LS()); } catch (e) {}
+  v2250Cli = null;   // v2.25.0: o relatório "Por cliente" é relido com a empresa nova
   const t = V22_TELAS[v22AtivoId()];
   if (t) t.ir(); else abrirDashboard();   // recarrega a tela atual com o filtro novo
 }
@@ -8318,6 +8411,7 @@ async function carregarDashboard() {
   try { d = MODO_TESTE ? v23Simulado() : await v23Dados(); }
   catch (e) { at.textContent = 'Não foi possível carregar: ' + (e.message || e); return; }
   v23Desenhar(d);
+  v2250FutCarregar().catch(() => {});   // v2.25.0: boletos futuros (só se a opção estiver marcada)
   // v2.20.0: lembrete do filtro — robô e filas de envio/ligação ainda mostram todas as empresas
   if (v2200EmpresaId) { const e = v2200PorId(v2200EmpresaId); if (e) at.textContent += ' · Empresa: ' + (e.apelido || e.nome) + ' (robô e filas: todas)'; }
 }
@@ -10891,10 +10985,13 @@ async function v26EnfileirarWhats({ clienteId, telefone, mensagem, teste, origin
 async function v26WhatsCarregar() {
   const el = document.getElementById('autoWhats'); if (!el || MODO_TESTE) return;
   const meia = v254MeiaNoite().toISOString();
-  const [sess, fila] = await Promise.all([
+  const [sess, fila, pol] = await Promise.all([
     v254Seguro(async () => { const r = await supabaseClient.from('cob_whatsapp_sessao').select('*').eq('tenant_id', tenantIdAtual).maybeSingle(); if (r.error) throw r.error; return r.data; }),
     v254Seguro(async () => { const r = await supabaseClient.from('cob_whatsapp_fila').select('id, cliente_id, telefone, status, teste, erro, criado_em, enviado_em, tentativas, cob_clientes(razao_social)')
-      .eq('tenant_id', tenantIdAtual).gte('criado_em', meia).order('criado_em', { ascending: false }).limit(60); if (r.error) throw r.error; return r.data; })
+      .eq('tenant_id', tenantIdAtual).gte('criado_em', meia).order('criado_em', { ascending: false }).limit(60); if (r.error) throw r.error; return r.data; }),
+    // v2.25.0: espaçamento anti-spam e pausa manual (cob_politicas.whats_*)
+    v254Seguro(async () => { const r = await supabaseClient.from('cob_politicas').select('whats_espaco_ativo, whats_intervalo_min, whats_intervalo_max, whats_limite_dia, whats_pausado_ate, whats_pausa_motivo')
+      .eq('tenant_id', tenantIdAtual).maybeSingle(); if (r.error) throw r.error; return r.data; })
   ]);
   if (fila === null && sess === null) { el.innerHTML = '<div class="alert warn" style="display:flex;">⚠️ <div>Tabelas do WhatsApp ainda não existem — rode a <code>migration_v2_6_0_whatsapp_modo_teste.sql</code>.</div></div>'; return; }
   let pill = '<span class="v26-pill"><i></i>Serviço não instalado</span>', det = 'O serviço artecon-whats (piloto Baileys) ainda não foi instalado no servidor. As mensagens ficam na fila até o fim do dia e depois expiram.';
@@ -10913,18 +11010,55 @@ async function v26WhatsCarregar() {
       window.v295TimerQr = setTimeout(() => { v26WhatsCarregar().catch(() => {}); }, 4000);
   }
   const f = fila || [], cont = st => f.filter(x => x.status === st).length;
-  const resumo = `<div class="v26-fx"><span>Hoje na fila: <b>${f.length}</b></span><span>pendentes <b>${cont('pendente') + cont('enviando')}</b></span><span>enviadas <b>${cont('enviado')}</b></span><span>erro <b>${cont('erro')}</b></span><span>expiradas/canceladas <b>${cont('expirado') + cont('cancelado')}</b></span><span>em teste <b>${f.filter(x => x.teste).length}</b></span></div>`;
-  const ROT = { pendente: 'Pendente', enviando: 'Enviando…', enviado: '✓ Enviada', erro: '✗ Erro', cancelado: 'Cancelada', expirado: 'Expirada' };
+  const resumo = `<div class="v26-fx"><span>Hoje na fila: <b>${f.length}</b></span><span>agendadas <b>${cont('agendado')}</b></span><span>pendentes <b>${cont('pendente') + cont('enviando')}</b></span><span>enviadas <b>${cont('enviado')}</b></span><span>erro <b>${cont('erro')}</b></span><span>expiradas/canceladas <b>${cont('expirado') + cont('cancelado')}</b></span><span>em teste <b>${f.filter(x => x.teste).length}</b></span></div>`;
+  const ROT = { agendado: '⏳ Agendada', pendente: 'Pendente', enviando: 'Enviando…', enviado: '✓ Enviada', erro: '✗ Erro', cancelado: 'Cancelada', expirado: 'Expirada' };
   const linhas = f.slice(0, 30).map(x => `<tr><td>${v23Hora(x.criado_em)}</td><td>${autoEsc((x.cob_clientes && x.cob_clientes.razao_social) || '—')}</td><td>${v25FmtTel(x.telefone)}${x.teste ? ' <span class="badge grey">teste</span>' : ''}</td>
     <td>${ROT[x.status] || autoEsc(x.status)}${x.enviado_em ? ' ' + v23Hora(x.enviado_em) : ''}</td><td style="color:var(--err);font-size:12px;">${autoEsc(x.erro || '')}</td></tr>`).join('');
-  el.innerHTML = `<div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;"><div>${pill}</div><div class="sub" style="flex:1;min-width:240px;">${det}</div></div>${resumo}` +
+  el.innerHTML = `<div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;"><div>${pill}</div><div class="sub" style="flex:1;min-width:240px;">${det}</div></div>${v2250Painel(pol)}${resumo}` +
     (f.length ? `<div style="overflow:auto;margin-top:10px;"><table class="v26-tab"><thead><tr><th>Hora</th><th>Cliente</th><th>Telefone</th><th>Situação</th><th>Erro</th></tr></thead><tbody>${linhas}</tbody></table></div>` : '<div class="v24-vazio">Nenhuma mensagem na fila hoje.</div>');
 }
+/* ============================================================
+   v2.25.0 — WhatsApp espaçado (anti-spam) e pausa manual
+   O serviço artecon-whats só lê a fila 'pendente'. As mensagens novas entram 'agendado' e o banco (pg_cron, 1/min) libera UMA por vez,
+   com intervalo aleatório, dentro da janela de envio, do limite do dia e só com o serviço conectado (cob_whats_gotejar).
+   ============================================================ */
+function v2250Painel(pol) {
+  if (!pol) return '';
+  const ate = pol.whats_pausado_ate ? new Date(pol.whats_pausado_ate) : null, pausado = ate && ate.getTime() > Date.now();
+  const quando = d => d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  const esp = pol.whats_espaco_ativo
+    ? `Espaçamento anti-spam: <b>${Number(pol.whats_intervalo_min)}–${Number(pol.whats_intervalo_max)} min</b> entre mensagens · até <b>${Number(pol.whats_limite_dia)}</b> por dia · só na janela de envio e com o serviço conectado.`
+    : 'Espaçamento anti-spam <b>desligado</b> — as mensagens vão direto para o serviço (ligue em Configurações).';
+  const pausa = pausado
+    ? `<div class="alert err" style="display:flex;gap:8px;align-items:center;margin-top:8px;">⏸ <div style="flex:1;"><b>WhatsApp PAUSADO até ${quando(ate)}</b>${pol.whats_pausa_motivo ? ' — ' + autoEsc(pol.whats_pausa_motivo) : ''}. Nada sai enquanto durar; as mensagens ficam em espera e vencem no fim do dia.</div>
+        <button class="btn sm" onclick="v2250Retomar()">▶ Retomar agora</button></div>`
+    : `<div style="margin-top:8px;"><button class="btn sm" onclick="v2250Pausar()" title="Segura todos os envios de WhatsApp (ex.: conta suspensa ou restrita pelo WhatsApp)">⏸ Pausar envios…</button></div>`;
+  return `<div class="sub" style="margin-top:8px;">${esp}</div>${pausa}`;
+}
+async function v2250Pausar() {
+  if (!v259SoDiretor('Pausar o WhatsApp')) return;
+  const r = prompt('Pausar TODOS os envios de WhatsApp por quantas horas?\n\nEnquanto durar, nada sai: o que está na fila volta para a espera e vence no fim do dia. Use quando o WhatsApp estiver suspenso ou restrito.', '8');
+  if (r === null) return;
+  const h = parseFloat(String(r).replace(',', '.'));
+  if (!(h > 0 && h <= 168)) { mostrarToast('Informe de 0,5 a 168 horas.'); return; }
+  const { data, error } = await supabaseClient.rpc('cob_whats_pausar', { p_tenant_id: tenantIdAtual, p_horas: h, p_motivo: 'pausa manual no app' });
+  if (error) { mostrarToast('Erro: ' + (/cob_whats_pausar/.test(error.message || '') ? 'rode a migration v2.25.0 (função de pausa não existe).' : error.message)); return; }
+  mostrarToast(`⏸ WhatsApp pausado por ${h} h${data && data.devolvidas_a_espera ? ' — ' + data.devolvidas_a_espera + ' mensagem(ns) voltaram para a espera' : ''}.`);
+  v26WhatsCarregar();
+}
+async function v2250Retomar() {
+  if (!v259SoDiretor('Retomar o WhatsApp')) return;
+  if (!confirm('Retomar os envios de WhatsApp agora?\n\nConfirme que o WhatsApp já não está suspenso/restrito — mensagens em espera passam a sair, uma de cada vez.')) return;
+  const { error } = await supabaseClient.rpc('cob_whats_pausar', { p_tenant_id: tenantIdAtual, p_horas: 0, p_motivo: null });
+  if (error) { mostrarToast('Erro: ' + error.message); return; }
+  mostrarToast('▶ Envios de WhatsApp retomados.'); v26WhatsCarregar();
+}
+
 async function v26WhatsCancelarPendentes() {
   if (!v259SoDiretor('Cancelar mensagens pendentes')) return;
   if (!confirm('Cancelar todas as mensagens de WhatsApp ainda não enviadas?')) return;
   const { data, error } = await supabaseClient.from('cob_whatsapp_fila').update({ status: 'cancelado', erro: 'cancelada no app' })
-    .eq('tenant_id', tenantIdAtual).eq('status', 'pendente').select('id');
+    .eq('tenant_id', tenantIdAtual).in('status', ['agendado', 'pendente']).select('id');   // v2.25.0: inclui as agendadas
   if (error) { mostrarToast('Erro: ' + error.message); return; }
   mostrarToast(`${(data || []).length} mensagem(ns) cancelada(s).`); v26WhatsCarregar(); v22AtualizarFila();
 }
@@ -11120,11 +11254,12 @@ async function abrirRelatorios() {
 }
 // v2.13.0: abas dos relatórios (lembra a última aba usada neste navegador)
 function v2130RelAba(aba) {
-  const abas = ['abertos', 'envios', 'recebimentos', 'geral'];
+  const abas = ['abertos', 'porcliente', 'envios', 'recebimentos', 'geral'];   // v2.25.0: + por cliente
   if (!abas.includes(aba)) aba = 'abertos';
   document.querySelectorAll('#cardRelatorios .v2130-aba').forEach(d => { d.style.display = d.dataset.aba === aba ? '' : 'none'; });
   document.querySelectorAll('#cardRelatorios .v2130-tabs button').forEach(b => { const on = b.dataset.aba === aba; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
   try { localStorage.setItem('cobpro.relAba', aba); } catch (e) { /* sem armazenamento: segue sem lembrar */ }
+  if (aba === 'porcliente') { if (!v2250Cli || Date.now() - v2250Cli.geradoEm.getTime() > 180000) v2250CliCarregar(); else v2250CliDesenhar(); }   // v2.25.0
 }
 // v2.12.0: a parte de erros saiu de Relatórios e virou a aba Erros
 async function abrirErros() {
@@ -11398,23 +11533,26 @@ async function v211Carregar() {
   if (!corpo) return;
   if (MODO_TESTE) { corpo.innerHTML = '<div class="sub">Indisponível no modo de teste local.</div>'; return; }
   const sit = document.getElementById('v211Situacao').value, de = document.getElementById('v211De').value, ate = document.getElementById('v211Ate').value;
+  v2250AbChips(sit);
   if (de && ate && de > ate) { corpo.innerHTML = '<div class="sub" style="color:var(--err)">A data inicial é maior que a final.</div>'; return; }
   const hoje = hojeLocal();
   corpo.innerHTML = '<div class="sub">Carregando…</div>';
   try {
     const [abertas, enc] = await Promise.all([
       v23Paginar(() => {
-        let q = supabaseClient.from('cob_parcelas').select('id, cliente_id, documento, nosso_numero, valor_original, data_vencimento, cob_clientes(razao_social, cnpj)')
-          .eq('tenant_id', tenantIdAtual).eq('status', 'aberta');
+        let q = v2200F(supabaseClient.from('cob_parcelas').select('id, cliente_id, documento, nosso_numero, valor_original, data_vencimento, cob_clientes(razao_social, cnpj)')
+          .eq('tenant_id', tenantIdAtual).eq('status', 'aberta'));   // v2.25.0: segue o seletor de empresa
         if (de) q = q.gte('data_vencimento', de);
         if (ate) q = q.lte('data_vencimento', ate);
         if (sit === 'atraso') q = q.lt('data_vencimento', hoje);
         if (sit === 'avencer') q = q.gte('data_vencimento', hoje);
+        if (sit === 'hoje') q = q.eq('data_vencimento', hoje);                                  // v2.25.0
+        if (sit === 'prox7') q = q.gte('data_vencimento', hoje).lte('data_vencimento', v2250Mais(7));   // v2.25.0
         return q.order('data_vencimento').order('id');
       }),
       // valor atualizado (multa + juros) só existe para as vencidas; sem a view, fica o valor original
-      sit === 'avencer' ? Promise.resolve([]) : v23Seguro(() => v23Paginar(() => supabaseClient.from('cob_parcelas_abertas_com_encargos')
-        .select('id, dias_atraso, valor_atualizado').eq('tenant_id', tenantIdAtual).order('id')))
+      ['avencer', 'hoje', 'prox7'].includes(sit) ? Promise.resolve([]) : v23Seguro(() => v23Paginar(() => v2200F(supabaseClient.from('cob_parcelas_abertas_com_encargos')
+        .select('id, dias_atraso, valor_atualizado').eq('tenant_id', tenantIdAtual)).order('id')))
     ]);
     const encPor = new Map((enc || []).map(e => [e.id, e])), h0 = v254MeiaNoite();
     const linhas = (abertas || []).map(p => {
@@ -11424,7 +11562,7 @@ async function v211Carregar() {
         atraso, dias: atraso ? (e && e.dias_atraso != null ? Number(e.dias_atraso) : -dias) : dias,
         original: Number(p.valor_original) || 0, atualizado: atraso && e && e.valor_atualizado != null ? Number(e.valor_atualizado) : Number(p.valor_original) || 0 };
     });
-    const rotSit = { todos: 'Todos em aberto', atraso: 'Em atraso', avencer: 'A vencer' }[sit];
+    const rotSit = V2250_SIT[sit] || sit;
     const rotPer = de || ate ? `vencimento ${de ? autoFmtData(de) : 'início'} a ${ate ? autoFmtData(ate) : 'sem limite'}` : 'qualquer vencimento';
     v2130AbBase = { sit, rotSit, rotPer, linhas };   // v2.13.0: título, cliente e valor filtram sem nova leitura do banco
     v2130AbDesenhar();
@@ -11503,11 +11641,162 @@ function v211Csv() {
   icDownload('cobranca-pro-boletos-em-aberto-' + v211.sit + '-' + hojeLocal() + '.csv', L.join('\r\n'));
 }
 
+/* ============================================================
+   v2.25.0 — boletos em aberto por cliente (aba "Por cliente") · filtro vencidos / a vencer · boletos futuros no Painel
+   Vencido = vencimento antes de hoje (valor atualizado com multa e juros, pela view cob_parcelas_abertas_com_encargos);
+   a vencer = vencimento de hoje em diante (valor original — ainda sem encargos).
+   ============================================================ */
+const V2250_SIT = { todos: 'Todos em aberto', atraso: 'Vencidos (em atraso)', avencer: 'A vencer (a partir de hoje)', hoje: 'Vencem hoje', prox7: 'Vencem em até 7 dias' };
+function v2250Mais(n) { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return v23DataLocal(d); }
+function v2250SitOk(l, sit, hoje, h7) {
+  return sit === 'atraso' ? l.atraso : sit === 'avencer' ? !l.atraso : sit === 'hoje' ? l.venc === hoje : sit === 'prox7' ? (l.venc >= hoje && l.venc <= h7) : true;
+}
+function v2250AbChips(sit) { document.querySelectorAll('#v2250AbChips button').forEach(b => b.classList.toggle('on', b.dataset.sit === sit)); }
+function v2250AbSit(sit) { const s = document.getElementById('v211Situacao'); if (s) { s.value = sit; v211Carregar(); } }
+function v2250EmpresaNome(id) { const e = id ? v2200PorId(id) : null; return e ? (e.apelido || e.nome || '') : ''; }
+
+/* ---- aba "Por cliente" ---- */
+var v2250Cli = null, v2250CliVisao = null;
+async function v2250CliCarregar() {
+  const corpo = document.getElementById('v2250CliCorpo'); if (!corpo) return;
+  if (MODO_TESTE) { corpo.innerHTML = '<div class="sub">Indisponível no modo de teste local.</div>'; return; }
+  corpo.innerHTML = '<div class="sub">Carregando…</div>';
+  try {
+    const hoje = hojeLocal(), h0 = v254MeiaNoite();
+    const [abertas, enc] = await Promise.all([
+      v23Paginar(() => v2200F(supabaseClient.from('cob_parcelas').select('id, cliente_id, empresa_id, documento, nosso_numero, valor_original, data_vencimento, cob_clientes(razao_social, cnpj, email, telefone)')
+        .eq('tenant_id', tenantIdAtual).eq('status', 'aberta'))),
+      v23Seguro(() => v23Paginar(() => v2200F(supabaseClient.from('cob_parcelas_abertas_com_encargos').select('id, dias_atraso, valor_atualizado').eq('tenant_id', tenantIdAtual))))
+    ]);
+    const encPor = new Map((enc || []).map(e => [e.id, e]));
+    const linhas = (abertas || []).map(p => {
+      const e = encPor.get(p.id), c = p.cob_clientes || {}, atraso = p.data_vencimento < hoje, dias = Math.round((new Date(p.data_vencimento + 'T00:00:00') - h0) / 86400000);
+      const original = Number(p.valor_original) || 0;
+      return { id: p.id, clienteId: p.cliente_id, empresaId: p.empresa_id || null, cliente: c.razao_social || '—', cnpj: c.cnpj || '', email: c.email || '', tel: c.telefone || '',
+        numero: p.documento || p.nosso_numero || '', nosso: p.nosso_numero || '', venc: p.data_vencimento, atraso,
+        dias: atraso ? (e && e.dias_atraso != null ? Number(e.dias_atraso) : -dias) : dias, original, atualizado: atraso && e && e.valor_atualizado != null ? Number(e.valor_atualizado) : original };
+    });
+    v2250Cli = { linhas, semEnc: enc === null, geradoEm: new Date(), hoje };
+    v2250CliDesenhar();
+  } catch (e) { corpo.innerHTML = '<div class="sub" style="color:var(--err)">Erro ao montar o relatório: ' + autoEsc(e.message || e) + '</div>'; console.error('[relatório v2.25.0]', e); }
+}
+function v2250CliDesenhar() {
+  const corpo = document.getElementById('v2250CliCorpo'), sub = document.getElementById('v2250CliSub'), base = v2250Cli; if (!corpo || !base) return;
+  const el = id => document.getElementById(id), E = autoEsc, soma = (a, k) => a.reduce((s, x) => s + x[k], 0);
+  const sit = el('v2250CliSit').value, q = el('v2250CliBusca').value.trim().toLowerCase(), qd = q.replace(/\D/g, ''), ordem = el('v2250CliOrdem').value, vmin = parseFloat(el('v2250CliVmin').value);
+  const h7 = v2250Mais(7), grupos = new Map();
+  for (const l of base.linhas) {
+    if (!v2250SitOk(l, sit, base.hoje, h7)) continue;
+    if (q && !(l.cliente.toLowerCase().includes(q) || (qd.length >= 4 && String(l.cnpj).replace(/\D/g, '').includes(qd)) || String(l.numero).toLowerCase().includes(q) || String(l.nosso).toLowerCase().includes(q))) continue;
+    let g = grupos.get(l.clienteId);
+    if (!g) { g = { id: l.clienteId, nome: l.cliente, cnpj: l.cnpj, email: l.email, tel: l.tel, itens: [], v: 0, vq: 0, vOrig: 0, a: 0, aq: 0, orig: 0, maxAtraso: 0, prox: '' }; grupos.set(l.clienteId, g); }
+    g.itens.push(l); g.orig += l.original;
+    if (l.atraso) { g.v += l.atualizado; g.vOrig += l.original; g.vq++; g.maxAtraso = Math.max(g.maxAtraso, l.dias); }
+    else { g.a += l.atualizado; g.aq++; if (!g.prox || l.venc < g.prox) g.prox = l.venc; }
+  }
+  const ORD = { total: (a, b) => (b.v + b.a) - (a.v + a.a), vencido: (a, b) => b.v - a.v, atraso: (a, b) => b.maxAtraso - a.maxAtraso,
+    proximo: (a, b) => (a.prox || '9') < (b.prox || '9') ? -1 : (a.prox || '9') > (b.prox || '9') ? 1 : 0, cliente: (a, b) => a.nome.localeCompare(b.nome, 'pt-BR') };
+  const L = [...grupos.values()].filter(g => isNaN(vmin) || (g.v + g.a) >= vmin - 0.005).sort(ORD[ordem] || ORD.total);
+  const itens = L.flatMap(g => g.itens), venc = itens.filter(l => l.atraso), av = itens.filter(l => !l.atraso);
+  const kpi = (lb, vl, ft, cor) => `<div class="card"><div class="lb">${lb}</div><div class="vl"${cor ? ` style="color:${cor}"` : ''}>${vl}</div><div class="ft">${ft}</div></div>`;
+  const kpis = `<div class="v26-kpi" style="margin-bottom:14px;">
+    ${kpi('Clientes', String(L.length), `${itens.length} boleto(s) em aberto`)}
+    ${kpi('Vencidos', autoFmt(soma(venc, 'atualizado')), `${venc.length} boleto(s) · original ${autoFmt(soma(venc, 'original'))}`, '#FF6A70')}
+    ${kpi('A vencer', autoFmt(soma(av, 'atualizado')), `${av.length} boleto(s) · valor original`, '#7FD6F7')}
+    ${kpi('Total em aberto', autoFmt(soma(itens, 'atualizado')), 'vencidos com multa e juros')}</div>`;
+  const MAX = 300, abrir = L.length <= 3;
+  const bloco = g => {
+    g.itens.sort((a, b) => (a.venc < b.venc ? -1 : a.venc > b.venc ? 1 : 0));
+    const tel = String(g.tel || '').replace(/\D/g, ''), contato = [g.email ? E(g.email) : '', tel.length >= 10 ? v25FmtTel(tel.replace(/^55(?=\d{10,11}$)/, '')) : ''].filter(Boolean).join(' · ');
+    const linhas = g.itens.map(l => `<tr><td>${E(l.numero)}${l.nosso && l.nosso !== l.numero ? `<div class="sub">${E(l.nosso)}</div>` : ''}${v2200Tag(l.empresaId)}</td><td>${autoFmtData(l.venc)}</td>
+        <td>${l.atraso ? `<span class="badge err">${l.dias} dia(s) em atraso</span>` : l.dias === 0 ? '<span class="badge warn">vence hoje</span>' : `<span class="badge info">vence em ${l.dias} dia(s)</span>`}</td>
+        <td class="num">${autoFmt(l.original)}</td><td class="num">${l.atraso ? autoFmt(l.atualizado - l.original) : '—'}</td><td class="num"><b>${autoFmt(l.atualizado)}</b></td></tr>`).join('');
+    return `<details class="v2250-cli"${abrir ? ' open' : ''}><summary><span class="nm">${E(g.nome)}${g.cnpj ? ` <span class="sub">· ${E(g.cnpj)}</span>` : ''}</span>
+        ${g.vq ? `<span class="badge err">vencido ${autoFmt(g.v)} (${g.vq})</span>` : ''}${g.aq ? `<span class="badge info">a vencer ${autoFmt(g.a)} (${g.aq})</span>` : ''}<b>${autoFmt(g.v + g.a)}</b></summary>
+      <div class="corpo">${contato ? `<div class="sub" style="margin:0 0 6px;">${contato}</div>` : ''}
+        <table class="v26-tab"><thead><tr><th>Título</th><th>Vencimento</th><th>Situação</th><th class="num">Valor original</th><th class="num">Multa + juros</th><th class="num">Valor atualizado</th></tr></thead><tbody>${linhas}</tbody>
+        <tfoot><tr><td colspan="3"><b>Subtotal · ${g.itens.length} boleto(s)</b></td><td class="num"><b>${autoFmt(g.orig)}</b></td><td class="num"><b>${autoFmt(g.v + g.a - g.orig)}</b></td><td class="num"><b>${autoFmt(g.v + g.a)}</b></td></tr></tfoot></table></div></details>`;
+  };
+  corpo.innerHTML = kpis + (base.semEnc ? '<div class="alert warn" style="display:flex;margin-bottom:10px;">⚠️ <div>Multa e juros indisponíveis agora (view do banco não respondeu): os vencidos aparecem pelo valor original.</div></div>' : '')
+    + (L.length ? L.slice(0, MAX).map(bloco).join('') + (L.length > MAX ? `<div class="sub" style="margin-top:6px;">Mostrando os ${MAX} primeiros clientes. O CSV traz todos os ${L.length}.</div>` : '') : '<div class="sub" style="padding:6px 0 4px;">Nenhum boleto em aberto com esse filtro.</div>');
+  v2250CliVisao = { grupos: L, rotSit: V2250_SIT[sit] || sit, geradoEm: new Date(), sit };
+  sub.textContent = `${V2250_SIT[sit] || sit} · ${L.length} cliente(s) · ${itens.length} boleto(s) · gerado em ${base.geradoEm.toLocaleString('pt-BR')}`;
+}
+function v2250CliAbrir(abrir) { document.querySelectorAll('#v2250CliCorpo details').forEach(d => { d.open = abrir; }); }
+function v2250CliCsv() {
+  const V = v2250CliVisao; if (!V || !V.grupos.length) { mostrarToast('Carregue o relatório (com pelo menos um cliente) primeiro.'); return; }
+  const c = v => icCsvCampo(v), num = v => String(Number(v || 0).toFixed(2)).replace('.', ',');
+  const L = ['﻿COBRANÇA PRO — BOLETOS EM ABERTO POR CLIENTE;' + V.rotSit + ';' + V.geradoEm.toLocaleString('pt-BR'), '',
+    'Cliente;CNPJ;Empresa;Título;Nosso número;Vencimento;Situação;Dias;Valor original (R$);Multa e juros (R$);Valor atualizado (R$)'];
+  let tO = 0, tA = 0, tQ = 0;
+  for (const g of V.grupos) {
+    for (const l of g.itens) L.push([c(g.nome), c(g.cnpj), c(v2250EmpresaNome(l.empresaId)), c(l.numero), c(l.nosso), autoFmtData(l.venc), l.atraso ? 'vencido' : l.dias === 0 ? 'vence hoje' : 'a vencer',
+      l.dias, num(l.original), num(l.atraso ? l.atualizado - l.original : 0), num(l.atualizado)].join(';'));
+    L.push([c('SUBTOTAL — ' + g.nome), '', '', g.itens.length + ' boleto(s)', '', '', '', '', num(g.orig), num(g.v + g.a - g.orig), num(g.v + g.a)].join(';'), '');
+    tO += g.orig; tA += g.v + g.a; tQ += g.itens.length;
+  }
+  L.push(['TOTAL', V.grupos.length + ' cliente(s)', '', tQ + ' boleto(s)', '', '', '', '', num(tO), num(tA - tO), num(tA)].join(';'));
+  icDownload('cobranca-pro-boletos-por-cliente-' + V.sit + '-' + hojeLocal() + '.csv', L.join('\r\n'));
+}
+
+/* ---- Painel: boletos futuros (a vencer) ---- */
+var v2250FutIni = false;
+function v2250FutAlternar() {
+  const on = document.getElementById('v2250FutChk').checked;
+  try { localStorage.setItem('cobpro.dashFut', on ? '1' : '0'); } catch (e) { /* sem armazenamento */ }
+  v2250FutCarregar();
+}
+async function v2250FutCarregar() {
+  const chk = document.getElementById('v2250FutChk'), hor = document.getElementById('v2250FutHor'), card = document.getElementById('v2250FutCard'), corpo = document.getElementById('v2250FutCorpo');
+  if (!chk || !hor || !card || !corpo) return;
+  if (!v2250FutIni) {
+    v2250FutIni = true;
+    try { chk.checked = localStorage.getItem('cobpro.dashFut') === '1'; const h = localStorage.getItem('cobpro.dashFutHor'); if (h && [...hor.options].some(o => o.value === h)) hor.value = h; } catch (e) { /* padrão */ }
+  } else { try { localStorage.setItem('cobpro.dashFutHor', hor.value); } catch (e) { /* sem armazenamento */ } }
+  hor.style.display = chk.checked ? '' : 'none'; card.style.display = chk.checked ? '' : 'none';
+  if (!chk.checked) return;
+  if (MODO_TESTE) { corpo.innerHTML = '<div class="sub">Indisponível no modo de teste local.</div>'; return; }
+  corpo.innerHTML = '<div class="sub">Carregando…</div>';
+  try {
+    const hoje = hojeLocal(), h0 = v254MeiaNoite(), dias = parseInt(hor.value, 10) || 0;
+    const ps = await v23Paginar(() => { let q = v2200F(supabaseClient.from('cob_parcelas').select('id, cliente_id, empresa_id, valor_original, data_vencimento, cob_clientes(razao_social)')
+      .eq('tenant_id', tenantIdAtual).eq('status', 'aberta')).gte('data_vencimento', hoje);
+      if (dias) q = q.lte('data_vencimento', v2250Mais(dias));
+      return q.order('data_vencimento'); });
+    const FX = [['Vence hoje', 0, 0, '#FFE45A'], ['1 a 7 dias', 1, 7, '#18B7F0'], ['8 a 15 dias', 8, 15, '#3FA7D6'], ['16 a 30 dias', 16, 30, '#6C8EBF'], ['31 a 60 dias', 31, 60, '#8A7FD1'], ['Mais de 60 dias', 61, 1e9, '#A78BFA']]
+      .map(([n, de, ate, cor]) => ({ n, de, ate, cor, v: 0, q: 0 }));
+    const cli = new Map(); let total = 0;
+    for (const p of ps) {
+      const v = Number(p.valor_original) || 0, d = Math.round((new Date(p.data_vencimento + 'T00:00:00') - h0) / 86400000);
+      const f = FX.find(x => d >= x.de && d <= x.ate) || FX[FX.length - 1]; f.v += v; f.q++; total += v;
+      const c = cli.get(p.cliente_id) || { nome: (p.cob_clientes && p.cob_clientes.razao_social) || '—', v: 0, q: 0, prox: p.data_vencimento };
+      c.v += v; c.q++; if (p.data_vencimento < c.prox) c.prox = p.data_vencimento; cli.set(p.cliente_id, c);
+    }
+    const top = [...cli.values()].sort((a, b) => b.v - a.v).slice(0, 8), rot = dias ? 'nos próximos ' + dias + ' dias' : 'todos os futuros';
+    const barra = FX.filter(f => f.v > 0).map(f => `<span style="flex:${f.v / (total || 1)};background:${f.cor}" title="${f.n}: ${autoFmt(f.v)} (${f.q})"></span>`).join('');
+    corpo.innerHTML = ps.length ? `<div class="v26-kpi" style="margin-bottom:6px;">
+        <div class="card"><div class="lb">A vencer ${rot}</div><div class="vl" style="color:#7FD6F7">${autoFmt(total)}</div><div class="ft">${ps.length} boleto(s) · ${cli.size} cliente(s)</div></div>
+        <div class="card"><div class="lb">Vence hoje</div><div class="vl">${autoFmt(FX[0].v)}</div><div class="ft">${FX[0].q} boleto(s)</div></div>
+        <div class="card"><div class="lb">Próximos 7 dias</div><div class="vl">${autoFmt(FX[1].v)}</div><div class="ft">${FX[1].q} boleto(s)</div></div>
+        <div class="card"><div class="lb">8 a 30 dias</div><div class="vl">${autoFmt(FX[2].v + FX[3].v)}</div><div class="ft">${FX[2].q + FX[3].q} boleto(s)</div></div></div>
+      <div class="v2250-fut">${barra}</div>
+      <div class="v24-leg">${FX.map(f => `<span><i style="background:${f.cor}"></i>${f.n} · ${f.q} · ${autoFmt(f.v)}</span>`).join('')}</div>
+      <table class="v23-top" style="margin-top:10px;"><thead><tr><th>Cliente</th><th class="num">Boletos</th><th>Próximo vencimento</th><th class="num">A vencer</th></tr></thead><tbody>
+      ${top.map(c => `<tr><td><b>${autoEsc(c.nome)}</b></td><td class="num">${c.q}</td><td>${autoFmtData(c.prox)}</td><td class="num"><span class="vv">${autoFmt(c.v)}</span></td></tr>`).join('')}</tbody></table>`
+      : '<div class="v24-vazio">Nenhum boleto a vencer ' + rot + '.</div>';
+  } catch (e) { corpo.innerHTML = '<div class="sub" style="color:var(--err)">Não foi possível carregar os boletos futuros: ' + autoEsc(e.message || e) + '</div>'; console.error('[painel futuros v2.25.0]', e); }
+}
+async function v2250VerFuturos() {   // do Painel para Relatórios → Por cliente, só a vencer
+  await abrirRelatorios();
+  const s = document.getElementById('v2250CliSit'); if (s) s.value = 'avencer';
+  v2250Cli = null; v2130RelAba('porcliente');
+}
+
 /* ── v2.12.0: relatórios de envios de cobrança e de recebimentos ── */
 const V212_EV = { email_enviado: ['email', 'real'], email_teste: ['email', 'teste'], email_simulado: ['email', 'teste'],
   whatsapp_enviado: ['whatsapp', 'real'], whatsapp_teste: ['whatsapp', 'teste'] };
 const V212_SIT = { real: 'Enviado', teste: 'Teste', falha: 'Não entregue' };
-const V212_FILA = { pendente: 'na fila', enviando: 'enviando', erro: 'erro', cancelado: 'cancelada', expirado: 'expirada' };
+const V212_FILA = { agendado: 'agendada (espaçamento anti-spam)', pendente: 'na fila', enviando: 'enviando', erro: 'erro', cancelado: 'cancelada', expirado: 'expirada' };
 let v212Env = null, v212Rec = null;
 
 // período dos filtros (padrão: últimos N dias); devolve datas locais e o intervalo em ISO
