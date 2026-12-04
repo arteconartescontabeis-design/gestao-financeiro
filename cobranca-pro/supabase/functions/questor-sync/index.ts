@@ -1,5 +1,7 @@
 // ============================================================
-// COBRANÇA PRO — Edge Function: questor-sync  (v1.7 · app v2.24.0)
+// COBRANÇA PRO — Edge Function: questor-sync  (v1.8 · app v2.25.0)
+// v1.8 (03/12): cliente casado pelo documento SEM zeros à esquerda (a API manda "00959061932", cadastros antigos têm "959061932") — antes criava
+//   um cliente duplicado, sem contatos, para cada título em aberto desses clientes; em duplicidade prefere o cadastro mais antigo.
 // v1.7 (03/12): a conferência passa a devolver, por empresa, `bloquear_clientes` — os ids dos
 //   clientes que têm título liquidado no banco e aberto no app, ou divergência de valor. O disparo
 //   automático (Edge Function cobranca-disparo) NÃO cobra esses clientes até o quadro fechar.
@@ -356,9 +358,12 @@ async function sincronizarEmpresa(qn: QN, tenantId: string, emp: { id: string; a
   const estornadas = new Set(((await restServicoTudo(
     `cob_pagamentos?select=parcela_id&tenant_id=eq.${tenantId}&empresa_id=eq.${emp.id}&estornado_em=not.is.null`)) as Record<string, unknown>[])
     .map((x) => String(x.parcela_id)));   // v1.3: paginado
-  const clientes = await restServicoTudo(`cob_clientes?select=id,cnpj&tenant_id=eq.${tenantId}`) as Record<string, unknown>[];   // v1.3: paginado
+  const clientes = await restServicoTudo(`cob_clientes?select=id,cnpj&tenant_id=eq.${tenantId}&order=criado_em.asc,id.asc`) as Record<string, unknown>[];   // v1.3: paginado · v1.8: o mais antigo (o que tem contatos) vence se houver dois
   const porCnpj = new Map<string, string>();
-  for (const c of clientes) { const d = digitos(c.cnpj); if (d && !porCnpj.has(d)) porCnpj.set(d, String(c.id)); }
+  // v1.8: chave do documento SEM zeros à esquerda — cadastros antigos (CSV/Excel) guardam "959061932" e a API devolve "00959061932";
+  // comparar a string inteira criava um cliente duplicado (sem contatos) para cada um deles (49 casos até 03/12/2026)
+  const chaveDoc = (v: unknown) => digitos(v).replace(/^0+/, "");
+  for (const c of clientes) { const d = chaveDoc(c.cnpj); if (d && !porCnpj.has(d)) porCnpj.set(d, String(c.id)); }
 
   let adotadas = 0, novas = 0, clientesNovos = 0, baixas = 0, puladasEstorno = 0, semCliente = 0;
   const erros: string[] = [];
@@ -379,7 +384,7 @@ async function sincronizarEmpresa(qn: QN, tenantId: string, emp: { id: string; a
         }
       } else if (restante > 0.004) {    // título em aberto que o app ainda não tem
         const pes = (t.Pessoa ?? {}) as Record<string, unknown>;
-        const insc = digitos(pes.InscricaoFederal);
+        const insc = chaveDoc(pes.InscricaoFederal);
         let clienteId = insc ? porCnpj.get(insc) : undefined;
         if (!clienteId && insc) {
           const ins = await restServicoEscrever("POST", "cob_clientes?select=id",
@@ -581,7 +586,7 @@ Deno.serve(async (req) => {
     }
 
     if (acao === "boleto_pdf") {   // v2.23.0 — 2ª via em PDF (base64) pela API
-      const ids = (Array.isArray(p.questor_ids) ? p.questor_ids : []).map(Number).filter((n) => Number.isFinite(n) && n > 0).slice(0, 5);
+      const ids = (Array.isArray(p.questor_ids) ? p.questor_ids : []).map(Number).filter((n: number) => Number.isFinite(n) && n > 0).slice(0, 5);
       if (!ids.length) return resposta({ ok: false, erro: "informe o id do título na API (boleto sincronizado com o Questor)" }, 400);
       const r = await fetch(`${qn.base}/api/v1/Boleto/ReimprimirBoletoParcela`, {
         method: "POST", signal: AbortSignal.timeout(40000),

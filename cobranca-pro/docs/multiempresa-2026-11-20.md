@@ -163,3 +163,8 @@ sem encargos). Em 03/12: 204 boletos vencidos (R$ 235,8 mil original) e 253 a ve
 - Nome, CNPJ e apelido das outras 3+ empresas (cadastro será feito na tela da v2.20.0).
 - Convênio bancário de cada empresa (para a detecção na transição).
 - Chave x-api-key → direto no Vault quando a v2.22.0 for começar (nunca em texto aberto).
+
+## Varredura de bugs — 03/12/2026
+- **Corrigido (banco):** a falha de envio do WhatsApp voltava direto para `pendente` (furava o espaçamento) → agora volta para `agendado`; `prop_whats_cancelar` e `prop_assinatura_fecha_canais` não cancelavam mensagem `agendado`; mensagens da Agenda (`contexto.origem='agenda'`) ficavam presas à janela de envio → isentas, como as de Propostas (exceto durante a pausa manual). Detalhes na seção 6 de `migration_v2_25_0_whatsapp_espacado.sql`.
+- **Corrigido (Edge Function `questor-sync` v1.8, publicada como versão 9):** o casamento do cliente pelo documento comparava a string inteira; a API manda o CPF/CNPJ com zeros à esquerda (`00959061932`) e os cadastros antigos (CSV/Excel) guardam sem eles (`959061932`) → cada título em aberto desses clientes criava um **cliente duplicado**, sem contatos. Agora compara sem zeros à esquerda e, havendo dois, prefere o cadastro mais antigo.
+- **Ainda aberto (decisão do usuário):** 49 pares de clientes duplicados criados antes da correção. Plano de unificação: mover as parcelas/eventos do cadastro novo para o antigo (que tem contatos, códigos legados e histórico), padronizar o CNPJ e inativar/remover o cadastro vazio. A trava `cob_trava_parcela_campos` só deixa diretor/robô trocar o cliente da parcela. Também: 106 clientes com razão social truncada em 30 caracteres (limite da remessa) e 5 clientes com boleto vencido e sem nenhum contato.
