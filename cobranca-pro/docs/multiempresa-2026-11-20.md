@@ -140,6 +140,25 @@ Pedido do usuário: "envio automático às 10h, depois de ter conferido com o Qu
   (5 e 1 dia) = próxima versão; (6) anexo do PDF (2ª via) no e-mail/WhatsApp; (7) nota: o arquivo local usa o regex
   `/[\u0300-\u036f]/g` e a cópia publicada traz os caracteres literais (equivalentes).
 
+## v2.25.0 (04/12/2026) — WhatsApp espaçado, boletos por cliente e boletos futuros
+
+**WhatsApp anti-spam.** O serviço `artecon-whats` (ARTEAPP01) manda sozinho o que está `pendente` em `cob_whatsapp_fila`; em 02/12 ele
+espaçava só 25–60 s entre mensagens (medido nas linhas enviadas) e o app/disparo enfileirava tudo de uma vez. Como o serviço não é
+alterável daqui, o espaçamento ficou no banco: gatilho `cob_whats_agendar` (toda mensagem nova nasce `agendado`) + `cob_whats_gotejar()`
+no pg_cron (`cobranca-whats-gotejar`, `* * * * *`), que libera uma por vez. Regras: intervalo sorteado (padrão 1–3 min, em minutos
+inteiros porque o cron roda por minuto), janela `janela_envio_inicio/fim`, limite diário (200; só mensagens reais), sessão `conectado`
+com sinal < 5 min, uma de cada vez (pendente/enviando há < 10 min conta como "com o serviço"), vencimento no fim do dia (`expirado`).
+Propostas fica fora (tem `prop_whats_gotejar` próprio) — exceto em pausa. **Pausa manual** `whats_pausado_ate` (RPC `cob_whats_pausar`,
+só diretor): para conta suspensa/restrita pelo WhatsApp; o disparo automático também a respeita (`cobranca-disparo` v1.2: canal fora do ar).
+Efeito colateral intencional: as 27 mensagens `pendente` de 02/12 (venceram no fim do dia) viraram `expirado` na primeira rodada.
+Ao ligar o disparo automático com muitos clientes, o envio de WhatsApp leva horas (≈ 2 min por mensagem em média) — ajuste o
+intervalo em Configurações se precisar de mais vazão (e lembre: ritmo maior = mais risco de restrição).
+
+**Relatórios.** Nova aba *Por cliente* (cada cliente com todos os boletos, vencidos e a vencer, subtotal e CSV) e atalhos
+Vencidos / A vencer / Vencem hoje / Vencem em 7 dias em *Boletos em aberto*. **Painel:** *Ver boletos futuros* (horizonte 7–90 dias ou
+todos). A view `cob_parcelas_abertas_com_encargos` só traz parcelas vencidas; os futuros vêm direto de `cob_parcelas` (valor original,
+sem encargos). Em 04/12: 204 boletos vencidos (R$ 235,8 mil original) e 253 a vencer (R$ 545,8 mil).
+
 ## Pendências (do usuário)
 - Nome, CNPJ e apelido das outras 3+ empresas (cadastro será feito na tela da v2.20.0).
 - Convênio bancário de cada empresa (para a detecção na transição).
