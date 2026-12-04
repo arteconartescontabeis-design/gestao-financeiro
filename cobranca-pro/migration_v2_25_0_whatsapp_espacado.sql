@@ -59,7 +59,7 @@ begin
   if new.status is distinct from 'pendente' then return new; end if;
   select p.whats_espaco_ativo, p.whats_pausado_ate into v_ativo, v_pausa from public.cob_politicas p where p.tenant_id = new.tenant_id;
   if v_pausa is not null and v_pausa > now() then new.status := 'agendado'; return new; end if;   -- pausa manual: segura tudo, inclusive Propostas
-  if coalesce(new.contexto ->> 'origem', '') = 'propostas' then return new; end if;               -- Propostas já espaça sozinho
+  if coalesce(new.contexto ->> 'origem', '') in ('propostas', 'agenda') then return new; end if;   -- Propostas e Agenda têm controle/limite próprios
   if coalesce(v_ativo, false) then new.status := 'agendado'; end if;                              -- sem política = envio direto (nada fica preso)
   return new;
 end $$;
@@ -158,3 +158,10 @@ do $$ begin
   if exists (select 1 from cron.job where jobname = 'cobranca-whats-gotejar') then perform cron.unschedule('cobranca-whats-gotejar'); end if;
   perform cron.schedule('cobranca-whats-gotejar', '* * * * *', 'select public.cob_whats_gotejar()');
 end $$;
+
+-- 6) ajustes da varredura de 03/12/2026 ------------------------------------------------------------------------
+-- · cob_whatsapp_resultado (usada pelo serviço): falha de envio volta para 'agendado' (re-espaçado), não direto para 'pendente'
+--   (`then 'pendente' else 'erro'` → `then 'agendado' else 'erro'`);
+-- · prop_whats_cancelar e prop_assinatura_fecha_canais: cancelam a mensagem da fila também quando está 'agendado'
+--   (`status = 'pendente'` → `status in ('agendado','pendente')` nas linhas `where id = r.cob_fila_id`).
+-- Aplicados com pg_get_functiondef + replace (execute_sql); reaplicar da mesma forma se as funções forem recriadas.
