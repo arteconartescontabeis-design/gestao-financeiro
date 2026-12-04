@@ -19,7 +19,7 @@
 -- nada é liberado, o que estava 'pendente' volta para 'agendado' e tudo que chega (inclusive Propostas) entra 'agendado'.
 -- Desliga por escritório em cob_politicas.whats_espaco_ativo = false (volta ao envio direto).
 -- Idempotente. Não apaga dados.
--- Aplicada em 04/12/2026 em partes pelo execute_sql (o apply_migration pede confirmação para DROP CONSTRAINT/TRIGGER);
+-- Aplicada em 03/12/2026 em partes pelo execute_sql (o apply_migration pede confirmação para DROP CONSTRAINT/TRIGGER);
 -- a troca da regra de status é UM comando (drop + add juntos), por isso não deixa a tabela sem regra.
 -- ============================================================================
 
