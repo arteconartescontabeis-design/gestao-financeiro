@@ -612,6 +612,34 @@ tr:hover td{background:rgba(255,255,255,.025)}
 @media(max-width:1280px){.v24-low{grid-template-columns:1fr 1fr}.v24-low .v24-pri{grid-column:1 / 3}}
 @media(max-width:760px){.v24-low{grid-template-columns:1fr}.v24-low .v24-pri{grid-column:auto}.v24-it{grid-template-columns:1fr auto}.v24-it .v24-tag{grid-column:1 / 3}}
 @media(max-width:760px){.v22-top{flex-wrap:wrap;gap:10px}.v22-top .v22-btn:not(.pri){display:none}.v22-top .v22-btn{height:40px;padding:0 12px}.v22-pill{height:32px}.v23-top thead th:nth-child(2),.v23-top td:nth-child(2),.v23-top thead th:nth-child(4),.v23-top td:nth-child(4){display:none}.v23-top td,.v23-top th{padding:8px 6px}.v23-top{table-layout:fixed}.v23-top td:first-child,.v23-top th:first-child{width:46%;word-break:break-word}.card{padding:16px 14px}.v23-top .vv{font-size:16px}.v23-kpis{grid-template-columns:1fr}.v23-leg{grid-template-columns:1fr 1fr}.v23-track{grid-template-columns:1fr;gap:12px}.v23-track::before,.v23-track .fio{display:none}}
+/* ── v2.28.0: descrições mais visíveis (menu, títulos, subitens e notas) · seletor de empresas legível ── */
+:root{--desc:#E2DBDD}
+.card-sub{color:var(--desc);font-size:14px;line-height:1.55}
+.section-title{color:var(--desc);font-size:13px}
+.v22-fly{width:310px}
+.v22-fly p{font-size:13.5px;color:var(--desc);line-height:1.4;margin:0 10px 12px}
+.v22-fi small{font-size:12.5px;color:var(--desc);font-weight:500;line-height:1.35;margin-top:2px}
+.v22-fi svg{color:var(--desc)}
+.v22-tt small{color:var(--desc);font-size:13px}
+[style*="color:var(--muted)"]{color:var(--desc) !important}
+[style*="font-size:11px"][style*="color:var(--muted)"],[style*="font-size:11.5px"][style*="color:var(--muted)"]{font-size:13px !important}
+[style*="font-size:12px"][style*="color:var(--muted)"],[style*="font-size:12.5px"][style*="color:var(--muted)"]{font-size:13.5px !important}
+.v2280-ajuda{background:rgba(24,183,240,.10);border:1px solid rgba(24,183,240,.35);border-radius:12px;padding:12px 14px;margin:0 0 16px;font-size:14px;line-height:1.55;color:var(--text)}
+.v2280-ajuda b{color:#fff}
+.v2280-ajuda ol,.v2280-ajuda ul{margin:6px 0 0 20px;padding:0}
+.v2280-ajuda li{margin:3px 0}
+.v2280-nota{font-size:13.5px;color:var(--desc);line-height:1.55;margin:-4px 0 12px}
+.v22-emp{color:#000 !important;background:#fff !important}   /* o texto era claro sobre fundo branco (ilegível) */
+.v22-emp option{color:#000;background:#fff}
+.v2280-dica{font-size:13px;color:var(--desc);margin:6px 0 10px;}
+.v26-chart svg .clicavel{cursor:pointer;transition:opacity .12s;}
+.v26-chart svg rect.bar.clicavel:hover{opacity:.75;stroke:#fff;stroke-width:1;}
+.v2280-det{border:1px solid var(--border);border-left:4px solid #18B7F0;border-radius:12px;padding:14px 16px;background:rgba(24,183,240,.06);}
+.v2280-det-h{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:14px;}
+.v2280-hb{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:8px;align-items:center;margin:4px 0;font-size:13px;cursor:pointer;padding:4px 6px;border-radius:8px;}
+.v2280-hb:hover,.v2280-hb:focus{background:rgba(255,255,255,.08);outline:none;}
+.v2280-lnk{cursor:pointer;}
+.v2280-lnk:hover td{background:rgba(255,255,255,.07);}
 </style>
 </head>
 <body>
@@ -622,7 +650,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
     <div class="logo">
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADZCAMAAAA5QZbuAAAA/1BMVEViXFjk3+GwaGnw5CerPELcmp2YMDMMlNFweoGjmpvEWVzIfILkvcGIcTszeJfjw729wMG9vsAuhKt3ho54NziVjzmhm1zLgX5+fDy4e4Tr4UgAAAA6X2nDOUTEvz/7/v5gYGJYWVteXmCyKi3t5+jU1dfGyMmzMzSTlJaIiYthXmJ2dnhdYGO0tbfBLTGmp6ixR0rBMTPtycry1te0VVfIdXfNh4rSlZe5Zmjnt7jYpqjbtLXEZ2qSRkmWKCvlqqwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADADA5KAAAAQHRSTlP/////////////////////////////////////////////////////////////////////////////////////73leyQAAIslJREFUeNrtnYl6o7iygG2f2DdbT3dPz1nvEiTEZowhxnu8vP9bXW2AVowdk63RN2fOJI5Bql8qVZVKUu+pKx+q9DoRfBYgyFNK+5VBHY8aIL96QC5+2zjS2OuA2IHcAkcqLQPphw5w+h0QKxAUq0CSFqvhhRDASQekBkjfgc4YF44DOiBtrRJ+BAB9RzeJ2IF4FIg4QsKWpo4kBoBD74DYgfiSxoIYSNTSTM5wQNgBqQXyU5lCHBC3MXU45ejoRkg9kIQKajLh4sJziHP9uWNCcOCJCr9l3AGpB3KnjZDri+sHZLjHdIB0QGqBhCoQ6FzdbfOh8oYOiB1IpAJxHL8D8o5AYg0I7IC8IxCkjY8WXPUOyBlAdI11fVe9A9IciAcKc7dFV70D0hwIdtQlGh2QdwaC/UIIFSBRB+T9gKSgcNZajJ10QJoDwX4h+OUAGQjqgLwbEOwXgjAGUJJXvwPybkCwXwhSxVsHXgfkfYEo8ayrr6p3QBoDQXj6AEnaAfkoQMgCLvAT0G7spAPSGIg/HuMpwwftxk46II2B/CAo+h5o11XvgDQGgpUVcFAftOuqd0AaA8HTOXbMlZDv1V31DkhjIMRRv8W2FpRX1Tsg7wWEOOqRmk56dYF1QBoDuaVAnn4pQPqtAJng0uv1nHEHxAaEDA1iU6mZDt61gYzHmATngYF0ydY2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" alt="Artecon">
     </div>
-    <div class="sub">Mesa de Trabalho · Cobrança Pro <span style="font-size:11px;opacity:.7;">v2.27.2</span></div>
+    <div class="sub">Mesa de Trabalho · Cobrança Pro <span style="font-size:11px;opacity:.7;">v2.28.0</span></div>
     <div class="field">
       <label>E-mail</label>
       <input type="email" id="emailInput" placeholder="seu@email.com" autocomplete="email">
@@ -760,7 +788,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
       <div style="margin-top:6px;">
         <button class="sair" onclick="fazerLogout()"><span class="sair-label">Sair</span> ↩</button>
       </div>
-      <div style="margin-top:8px;font-size:10px;opacity:.5;letter-spacing:.04em;">v2.27.2 · 08/12/2026</div>
+      <div style="margin-top:8px;font-size:10px;opacity:.5;letter-spacing:.04em;">v2.28.0 · 08/12/2026</div>
     </div>
   </aside>
 
@@ -803,12 +831,21 @@ tr:hover td{background:rgba(255,255,255,.025)}
         <div class="card-header">
           <div>
             <h2>⚙️ Configurações da Cobrança</h2>
-            <div class="card-sub">Políticas aplicadas pelo motor de cálculo, régua e fila de ligações.</div>
+            <div class="card-sub">As <b>regras</b> que o sistema segue sozinho: multa e juros, horário de envio, avisos de suspensão e ritmo do WhatsApp.</div>
           </div>
           <button class="btn sm fechar-pagina" onclick="fecharConfig()">✕ Fechar</button>
         </div>
+        <div class="v2280-ajuda">
+          <b>Como usar esta tela</b>
+          <ul>
+            <li>Os campos já vêm com o valor <b>recomendado</b>. Só mude se souber o motivo — cada bloco explica para que serve.</li>
+            <li>Depois de mudar, clique em <b>💾 Salvar configurações</b> (botão no <b>fim da página</b>). Só o diretor salva.</li>
+            <li>Quer <b>ligar ou desligar</b> o envio automático das 10:05? Isso fica em <b>Sistema → Empresas</b>, não aqui.</li>
+          </ul>
+        </div>
 
         <div class="section-title"><span class="dot warn"></span>Encargos por atraso</div>
+        <div class="v2280-nota">Valores cobrados a mais quando o boleto está <b>vencido</b>. Entram no “valor atualizado” que aparece nas mensagens e no Painel. A <b>tolerância</b> é a diferença (em reais) que o sistema aceita ao ligar um pagamento a uma parcela.</div>
         <div class="grid c3">
           <div>
             <label>Multa (%)</label>
@@ -828,6 +865,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
         </div>
 
         <div class="section-title"><span class="dot err"></span>Fila de ligações</div>
+        <div class="v2280-nota">Quando o cliente <b>não responde</b> às mensagens, ele vai para a lista de ligações. Defina quantas tentativas sem resposta levam o cliente à ligação e a partir de que valor ele entra <b>direto</b> na fila.</div>
         <div class="grid c2">
           <div>
             <label>Tentativas sem resposta para escalar à ligação</label>
@@ -840,6 +878,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
         </div>
 
         <div class="section-title"><span class="dot ok"></span>Janela de envio e boletos</div>
+        <div class="v2280-nota">O sistema <b>só envia</b> e-mail e WhatsApp dentro deste horário. O <b>aviso de boleto a vencer</b> diz com quantos dias de antecedência o cliente é lembrado.</div>
         <div class="grid c3">
           <div>
             <label>Envio a partir de</label>
@@ -855,7 +894,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
           </div>
         </div>
 
-        <div class="section-title" style="margin-top:22px;"><span class="dot err"></span>Modo de teste de envio — v2.6.0</div>
+        <div class="section-title" style="margin-top:22px;"><span class="dot err"></span>Modo de teste de envio</div>
         <div style="font-size:12px;color:var(--muted);margin:-4px 0 10px;">Com o modo ligado, <b>nenhum cliente recebe cobrança</b>: todo e-mail vai para o e-mail de teste e toda mensagem de WhatsApp vai para o número de teste, com o prefixo <code>[TESTE → destinatário original]</code>. Os clientes continuam cadastrados normalmente. Desligue para voltar ao envio real.</div>
         <div class="grid c3">
           <div>
@@ -874,7 +913,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
         <div id="cfgTesteAviso" class="alert warn" style="display:none;margin-top:10px;"></div>
 
         <!-- v2.16.0: liberar os avisos de suspensão (2º e 3º nível) só depois de aprovar o texto -->
-        <div class="section-title" style="margin-top:22px;"><span class="dot warn"></span>Níveis de cobrança — avisos de suspensão — v2.16.0</div>
+        <div class="section-title" style="margin-top:22px;"><span class="dot warn"></span>Níveis de cobrança — avisos de suspensão</div>
         <div style="font-size:12px;color:var(--muted);margin:-4px 0 10px;">Enquanto um nível estiver <b>bloqueado</b>, o cliente desse nível recebe a <b>cobrança normal (1º nível)</b>, sem falar em suspensão. Libere só depois de aprovar o texto abaixo.</div>
         <div class="grid c2">
           <div>
@@ -888,7 +927,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
         </div>
 
         <!-- v2.25.0: espaçamento anti-spam do WhatsApp -->
-        <div class="section-title" style="margin-top:22px;"><span class="dot warn"></span>WhatsApp — espaçamento anti-spam — v2.25.0</div>
+        <div class="section-title" style="margin-top:22px;"><span class="dot warn"></span>WhatsApp — espaçamento anti-spam</div>
         <div style="font-size:12px;color:var(--muted);margin:-4px 0 10px;">As mensagens de WhatsApp não saem todas de uma vez: entram em espera e o sistema libera <b>uma por vez</b>, com um intervalo sorteado entre o mínimo e o máximo abaixo, só dentro da janela de envio e com o serviço conectado. O que não sair até o fim do dia vence. (A pausa de emergência fica na tela Robô → WhatsApp.)</div>
         <div class="grid c3">
           <div>
@@ -906,8 +945,9 @@ tr:hover td{background:rgba(255,255,255,.025)}
         </div>
         <div style="font-size:12px;color:var(--muted);margin-top:6px;">O WhatsApp não divulga um intervalo oficial. A orientação mais comum é não passar de <b>1 mensagem por minuto</b>, com intervalo variável (por isso o mínimo é 1 min). Depois de uma suspensão, comece com um limite por dia menor e suba aos poucos.</div>
 
-        <div class="section-title" style="margin-top:22px;"><span class="dot"></span>Automação (robô) — v2.1.3</div>
-        <div style="font-size:12px;color:var(--muted);margin:-4px 0 10px;">Lidas pelo robô (robo_cobranca.py) a cada ciclo. Caminhos da máquina onde o robô roda; pode usar rede (\\servidor\pasta).</div>
+        <div class="section-title" style="margin-top:22px;"><span class="dot"></span>Questor local (robô) — desativado</div>
+        <div class="v2280-ajuda">ℹ️ O <b>Questor local</b> (o robô que abria o programa do Questor no servidor) <b>não é mais usado</b>. A cobrança funciona <b>só com o Questor Negócio</b> (integração por API), que se configura em <b>Sistema → Empresas</b>. Os campos antigos (pastas, usuário e agenda do robô) continuam guardados, apenas não aparecem mais.</div>
+        <div id="cfgRoboLocal" style="display:none;">
         <div class="grid c3">
           <div>
             <label>Pasta de entrada (retornos .CRT)</label>
@@ -959,6 +999,10 @@ tr:hover td{background:rgba(255,255,255,.025)}
             <input type="time" id="cfgAutoHoraBase" value="08:00" onchange="atualizarHorariosRobo()" oninput="atualizarHorariosRobo()">
           </div>
         </div>
+        </div>
+
+        <div class="section-title" style="margin-top:22px;"><span class="dot"></span>API Cobrança do Sicredi — pausada</div>
+        <div class="v2280-nota">Integração com o banco para consultar o retorno <b>sem baixar o arquivo</b>. Está <b>desligada</b> — deixe assim, a menos que a Artecon decida retomar. Enquanto isso o retorno continua sendo o arquivo .CRT importado em <b>Remessa / Retorno</b>.</div>
         <div class="grid c3" style="margin-top:10px;">
           <div>
             <label>API Cobrança do Sicredi (retorno sem arquivo)</label>
@@ -981,8 +1025,8 @@ tr:hover td{background:rgba(255,255,255,.025)}
         </div>
         <div style="font-size:11px;color:var(--muted);margin-top:4px;">Credenciais da API (x-api-key, código de acesso, cooperativa, posto, beneficiário) ficam só no cofre da máquina do robô — nunca aqui.</div>
         <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:12px;">
-          <div id="cfgAutoHorarios" style="font-size:12px;color:var(--muted);"></div>
-          <button class="btn solid" onclick="salvarConfigAutomacao()">💾 Salvar automação</button>
+          <div id="cfgAutoHorarios" style="display:none;"></div>
+          <button class="btn solid" onclick="salvarConfigAutomacao()">💾 Salvar Sicredi</button>
         </div>
         <div id="cfgAutoStatus" style="font-size:11px;color:var(--muted);margin-top:6px;"></div>
 
@@ -998,11 +1042,19 @@ tr:hover td{background:rgba(255,255,255,.025)}
         <div class="card-header">
           <div>
             <h2>🏢 Empresas do grupo</h2>
-            <div class="card-sub">Multiempresa: clientes, modelos e envio são compartilhados; cada boleto pertence a uma empresa. Alterações só pelo diretor.</div>
+            <div class="card-sub">As empresas do grupo que emitem boletos, a ligação com o <b>Questor Negócio</b> e a chave do <b>envio automático</b>. Alterações só pelo diretor.</div>
           </div>
           <button class="btn sm fechar-pagina" onclick="fecharEmpresas()">✕ Fechar</button>
         </div>
-        <div class="alert" style="font-size:12.5px;">ℹ️ <div>Com <b>2 ou mais empresas ativas</b> aparece o seletor <b>"Todas as empresas"</b> na barra de cima — o Painel e Conferir → Parcelas seguem a escolha. Tudo que o app grava sem indicar empresa cai na <b>empresa padrão</b>. O <b>CNPJ no Questor</b> é a inscrição do estabelecimento no Questor Negócio (usado pela integração, a partir da v2.22).</div></div>
+        <div class="v2280-ajuda">
+          <b>O que tem nesta tela</b>
+          <ol>
+            <li><b>Empresas do grupo</b> — cada boleto pertence a uma empresa. Clientes, modelos de mensagem e envio são <b>compartilhados</b> entre elas.</li>
+            <li><b>Questor Negócio</b> — a ligação com o sistema do escritório: traz os títulos e as baixas sozinha, de hora em hora.</li>
+            <li><b>Envio automático das cobranças</b> — a chave que faz o sistema cobrar sozinho nos dias úteis.</li>
+          </ol>
+          Com <b>2 ou mais empresas ativas</b> aparece o seletor <b>“Todas as empresas”</b> na barra de cima; o Painel e o Conferir seguem a escolha. O que o app grava sem indicar empresa fica na <b>empresa padrão</b>. O <b>CNPJ no Questor</b> é a inscrição do estabelecimento no Questor Negócio.
+        </div>
         <div style="display:flex;justify-content:flex-end;margin:10px 0;">
           <button class="btn sm solid" onclick="v2200NovaEmpresa()">➕ Nova empresa</button>
         </div>
@@ -1024,7 +1076,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
             <div><label>Cor da etiqueta</label><input type="color" id="v2200Cor" value="#2e86ab" style="height:38px;padding:4px;"></div>
             <div><label>CNPJ no Questor Negócio (estabelecimento)</label><input type="text" id="v2200QuestorCnpj" placeholder="inscrição federal do estabelecimento"></div>
           </div>
-          <div class="section-title" style="margin-top:16px;"><span class="dot ok"></span>Pix das cobranças (QR Code e Copia e Cola nas mensagens) — v2.27.0</div>
+          <div class="section-title" style="margin-top:16px;"><span class="dot ok"></span>Pix das cobranças (QR Code e Copia e Cola nas mensagens)</div>
           <div style="font-size:12px;color:var(--muted);margin:-4px 0 8px;">Preencha os três campos para esta empresa mandar o Pix dela nas cobranças dos boletos dela. Em branco = a mensagem sai <b>sem Pix</b> (a empresa padrão usa o Pix já cadastrado no sistema). O CNPJ da empresa precisa estar preenchido — ele aparece na mensagem para o cliente conferir o recebedor. <b>Confira com o botão antes de salvar.</b></div>
           <div class="grid c3">
             <div><label>Chave Pix (CNPJ, CPF, e-mail, telefone +55… ou aleatória)</label><input type="text" id="v2200PixChave" placeholder="ex.: 00.000.000/0001-00"></div>
@@ -1042,32 +1094,51 @@ tr:hover td{background:rgba(255,255,255,.025)}
           <div id="v2200Erro" class="alert warn" style="display:none;margin-top:10px;"></div>
         </div>
 
-        <!-- v2.22.0: integração Questor Negócio (modo paralelo) -->
-        <div class="section-title" style="margin-top:22px;"><span class="dot"></span>Integração Questor Negócio — v2.22.0 (modo paralelo)</div>
-        <div style="font-size:12px;color:var(--muted);margin:-4px 0 10px;">Só leitura: compara os títulos e as baixas da API com o app e registra o resultado — <b>nenhum envio ou baixa depende dela</b>. A chave fica no cofre do Supabase (Vault, segredo <code>questor_api_key</code>); o endereço padrão é <code>arteconartes.questornegocio.com.br</code> (para trocar, segredo <code>questor_api_url</code>).</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn sm" id="v2220BtnTestar" onclick="v2220Testar()">🔌 Testar conexão</button>
-          <button class="btn sm" id="v2220BtnVincular" onclick="v2220VincularEstabelecimentos()">🏷 Importar estabelecimentos</button>
-          <button class="btn sm solid" id="v2220BtnCapturar" onclick="v2220Capturar()">📥 Capturar agora (paralelo)</button>
+        <!-- v2.22.0 → v2.28.0: integração Questor Negócio -->
+        <div class="section-title" style="margin-top:22px;"><span class="dot ok"></span>Questor Negócio — integração por API</div>
+        <div class="v2280-ajuda">
+          <b>Como funciona</b>
+          <ul>
+            <li>De <b>hora em hora</b> (das 08h às 20h) o sistema consulta o Questor Negócio, <b>traz os títulos novos</b> e <b>dá baixa</b> nos que já foram pagos. Você não precisa fazer nada.</li>
+            <li>Depois de cada consulta ele <b>confere</b> o que o app mostra com o que o Questor mostra. Se algo não fecha, chega um <b>e-mail com a lista</b> e o cliente fica <b>retido</b> (não é cobrado) até acertar.</li>
+            <li>Os botões abaixo servem para <b>conferir na hora</b> ou para <b>preparar uma empresa nova</b>. No dia a dia, não precisa usar.</li>
+          </ul>
         </div>
-        <!-- v2.23.0: interruptor paralelo ↔ fonte única -->
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;">
+        <div class="v2280-nota">A chave de acesso fica no cofre do Supabase (segredo <code>questor_api_key</code>) e nunca aparece aqui. O endereço padrão é <code>arteconartes.questornegocio.com.br</code> (para trocar, segredo <code>questor_api_url</code>).</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+          <button class="btn sm" id="v2220BtnTestar" onclick="v2220Testar()" title="Verifica se a chave e o endereço do Questor Negócio estão funcionando">🔌 Testar conexão</button>
+          <button class="btn sm" id="v2220BtnVincular" onclick="v2220VincularEstabelecimentos()" title="Liga cada empresa do app ao estabelecimento dela no Questor, pelo CNPJ">🏷 Importar estabelecimentos</button>
+          <button class="btn sm solid" id="v2220BtnCapturar" onclick="v2220Capturar()" title="Compara o app com o Questor agora, sem gravar nada">📥 Conferir agora (só leitura)</button>
+        </div>
+        <div class="v2280-nota" style="margin-top:6px;"><b>Testar conexão</b> — vê se o Questor responde. &nbsp;·&nbsp; <b>Importar estabelecimentos</b> — liga cada empresa ao estabelecimento dela (use ao cadastrar empresa nova). &nbsp;·&nbsp; <b>Conferir agora</b> — mostra as diferenças entre o app e o Questor <b>sem alterar nada</b>.</div>
+        <!-- v2.23.0: modo da sincronização -->
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;">
           <span class="badge grey" id="v2230Modo">modo: …</span>
           <button class="btn sm" id="v2230BtnModo" onclick="v2230TrocarModo()" style="display:none;">…</button>
-          <button class="btn sm danger" id="v2230BtnSinc" onclick="v2230Sincronizar()" style="display:none;">⚡ Sincronizar agora (fonte única)</button>
+          <button class="btn sm danger" id="v2230BtnSinc" onclick="v2230Sincronizar()" style="display:none;" title="Traz os títulos novos e dá baixa nos pagos, agora">⚡ Sincronizar agora</button>
         </div>
-        <div id="v2220Status" style="font-size:12px;color:var(--muted);margin-top:10px;">—</div>
+        <div class="v2280-nota" style="margin-top:6px;"><b>Modo “fonte única”</b> (o usado hoje): a sincronização <b>grava</b> os títulos novos e as baixas. <b>Modo paralelo</b>: só compara e avisa, sem gravar nada — serve para testar. Só o diretor troca o modo (pede confirmação digitando uma palavra).</div>
+        <div id="v2220Status" style="font-size:13px;color:var(--desc);margin-top:10px;">—</div>
         <div id="v2220Resultado" style="margin-top:8px;"></div>
 
         <!-- v2.24.0: disparo automático das cobranças -->
-        <div class="section-title" style="margin-top:22px;"><span class="dot"></span>Disparo automático das cobranças — v2.24.0</div>
-        <div style="font-size:12px;color:var(--muted);margin:-4px 0 10px;">Com a chave <b>ligada</b>, de segunda a sexta o sistema cobra sozinho a partir das <b>10:05</b> (Brasília), <b>depois da conferência com o Questor</b> (sincronização das 10:00), dentro da janela de envio das Configurações. Cliente que <b>não fecha</b> com o Questor (liquidado no banco, valor divergente) fica <b>retido</b>, promessa de pagamento pausa, e a central de e-mail é conferida antes de qualquer envio. A chave nasce <b>desligada</b>; só o diretor liga. Use <b>Simular</b> para ver a fila sem enviar nada.</div>
+        <div class="section-title" style="margin-top:22px;"><span class="dot warn"></span>Envio automático das cobranças</div>
+        <div class="v2280-ajuda">
+          <b>O que acontece quando está LIGADO</b>
+          <ol>
+            <li>De <b>segunda a sexta</b>, a partir das <b>10:05</b> (Brasília), logo <b>depois da conferência com o Questor</b>.</li>
+            <li>O <b>e-mail</b> sai na hora; o <b>WhatsApp</b> sai <b>um de cada vez</b>, com intervalo, para não ser bloqueado.</li>
+            <li>Cliente que <b>não fecha</b> com o Questor fica <b>retido</b>; quem tem <b>promessa de pagamento</b> é pulado.</li>
+            <li>Tudo respeita a <b>janela de envio</b> e o <b>modo de teste</b> das Configurações.</li>
+          </ol>
+          A chave <b>nasce desligada</b> e só o diretor liga. Antes de ligar, use <b>Simular</b>: mostra a fila do dia <b>sem enviar nada</b>.
+        </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <span class="badge grey" id="v2240Disparo">disparo automático: …</span>
+          <span class="badge grey" id="v2240Disparo">envio automático: …</span>
           <button class="btn sm" id="v2240BtnLiga" onclick="v2240Alternar()" style="display:none;">…</button>
           <button class="btn sm" id="v2240BtnSimular" onclick="v2240Simular()" style="display:none;">🔎 Simular (não envia nada)</button>
         </div>
-        <div id="v2240Intervalo" style="display:none;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:12px;color:var(--muted);">
+        <div id="v2240Intervalo" style="display:none;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:13px;color:var(--desc);">
           Intervalo mínimo entre duas cobranças ao mesmo cliente:
           <input type="number" id="v2240Dias" min="1" max="30" step="1" style="width:64px;"> dia(s)
           <button class="btn sm" onclick="v2240SalvarIntervalo()">Salvar</button>
@@ -1427,55 +1498,43 @@ tr:hover td{background:rgba(255,255,255,.025)}
       <div class="card">
         <div class="card-header">
           <div>
-            <h2>🤖 Automação</h2>
-            <div class="card-sub">Execuções do robô e do app, pendências do retorno, confrontos e liberação dos disparos.</div>
+            <h2>🤖 Robô — cobrança automática</h2>
+            <div class="card-sub">Aqui você <b>acompanha</b> o que o sistema faz sozinho: conferir com o Questor Negócio, liberar os disparos, enviar as cobranças e soltar o WhatsApp aos poucos. No dia a dia não há nada para operar — só olhar o semáforo.</div>
           </div>
           <div class="page-actions">
-            <span id="v291Atualizado" style="font-size:11px;opacity:.65;align-self:center;white-space:nowrap;"></span>
-              <button class="btn sm" id="v291BtnAtualizar" onclick="carregarAutomacao()" title="Relê do banco o estado do robô, os pedidos, as pendências e os confrontos">↻ Atualizar</button>
+            <span id="v291Atualizado" style="font-size:12px;opacity:.8;align-self:center;white-space:nowrap;"></span>
+            <button class="btn sm" id="v291BtnAtualizar" onclick="carregarAutomacao()" title="Relê do banco o semáforo, o WhatsApp, as pendências e o histórico">↻ Atualizar</button>
             <button class="btn sm fechar-pagina" onclick="fecharAutomacao()">✕ Fechar</button>
           </div>
         </div>
-        <div id="autoRobo" class="alert info" style="display:flex;">Carregando estado do robô…</div>
-        <div id="v27PedidoAuto" class="alert info" style="display:none;"></div>
-        <div style="display:flex;justify-content:flex-end;gap:8px;margin:-6px 0 12px;">
-          <button class="btn sm" id="v27BtnCiclo" onclick="v27Pedir('ciclo')" title="Retornos da pasta de entrada → Questor → pendentes → confronto → liberação (uns 5 min por .CRT)">▶ Rodar ciclo completo agora</button>
-          <button class="btn solid sm" id="v27BtnAuto" onclick="v27Pedir()" title="Relatório de pendentes de hoje no Questor → confronto → semáforo">▶ Conferir agora com o Questor</button></div>
-        <div id="autoSemaforo" class="alert info" style="display:flex;">Carregando semáforo…</div>
-        <div class="section-title" style="margin-top:18px;"><span class="dot"></span>Acesso ao Questor — senha do robô
-          <button class="btn sm" style="margin-left:auto;" id="v28BtnLogin" onclick="v27Pedir('login')" title="O robô abre o Financeiro do Questor, faz o login e devolve o resultado (1 a 2 min). Não mexe em retornos nem em relatórios.">▶ Testar login no Questor</button></div>
-        <div id="v28SenhaStatus" class="alert info" style="display:flex;">Carregando…</div>
-        <div id="v28SenhaForm" style="display:none;">
-          <div class="grid c3" style="align-items:end;">
-            <div>
-              <label>Nova senha do usuário do robô no Questor</label>
-              <input type="password" id="v28Senha" autocomplete="new-password" maxlength="128" placeholder="a mesma cadastrada no Questor">
-            </div>
-            <div>
-              <label>Repita a senha</label>
-              <input type="password" id="v28Senha2" autocomplete="new-password" maxlength="128">
-            </div>
-            <div style="display:flex;gap:8px;">
-              <button class="btn solid sm" id="v28BtnSalvar" onclick="v28SenhaSalvar()">Salvar senha</button>
-              <button class="btn sm danger" id="v28BtnRemover" onclick="v28SenhaRemover()" title="Apaga a senha do app; o robô volta a usar a do cofre do Windows do servidor">Remover</button>
-            </div>
-          </div>
-          <div class="card-sub" style="margin-top:6px;">A senha é gravada cifrada e o app não a mostra de novo — para trocar, digite a nova. Ela precisa ser a mesma do cadastro do usuário no Questor; aqui você só informa ao robô, não altera o Questor. Depois de salvar, use <b>Testar login no Questor</b>.</div>
+
+        <div class="v2280-ajuda">
+          <b>Como a cobrança automática funciona</b>
+          <ol>
+            <li><b>De hora em hora (08h às 20h)</b> o sistema sincroniza com o <b>Questor Negócio</b>: traz os títulos novos, dá baixa nos que foram pagos e confere se o app e o Questor estão iguais.</li>
+            <li>O <b>semáforo</b> (logo abaixo) diz se os disparos estão <b>liberados</b>. Cliente cujos títulos <b>não fecham</b> com o Questor fica <b>retido</b> até fechar — ele não é cobrado por engano.</li>
+            <li><b>De segunda a sexta, a partir das 10:05</b>, o sistema envia o <b>e-mail</b> na hora e o <b>WhatsApp</b> um de cada vez, com intervalo. Para ligar ou desligar: <b>Sistema → Empresas → Disparo automático</b>.</li>
+            <li>Pagamentos entram pela sincronização com o Questor Negócio e pelo <b>retorno do banco</b> (arquivo .CRT) que você importa em <b>Remessa / Retorno</b>.</li>
+          </ol>
         </div>
-        <div class="section-title" style="margin-top:18px;"><span class="dot ok"></span>WhatsApp (piloto) — v2.6.0
+
+        <div class="section-title" style="margin-top:6px;"><span class="dot"></span>1 · Semáforo — os disparos estão liberados?</div>
+        <div class="v2280-nota">Verde = pode cobrar. Amarelo/vermelho = o sistema está esperando algo (conferência com o Questor atrasada, erro, ou item do retorno do banco pendente). O motivo aparece escrito.</div>
+        <div id="autoSemaforo" class="alert info" style="display:flex;">Carregando semáforo…</div>
+
+        <div class="section-title" style="margin-top:22px;"><span class="dot ok"></span>2 · WhatsApp — fila de mensagens
           <button class="btn sm" style="margin-left:auto;" onclick="v26WhatsCarregar()">↻ Atualizar</button>
           <button class="btn sm danger" onclick="v26WhatsCancelarPendentes()" title="Cancela as mensagens ainda não enviadas, inclusive as agendadas (só diretor)">Cancelar pendentes</button></div>
+        <div class="v2280-nota">As mensagens não saem todas de uma vez (anti-spam): entram em espera e são soltas <b>uma por vez</b>, com intervalo. Aqui você vê se o WhatsApp está <b>conectado</b>, quantas mensagens faltam sair e se alguma falhou. O espaçamento se ajusta em <b>Configurações → WhatsApp</b>.</div>
         <div id="autoWhats"><div class="v24-vazio">Carregando…</div></div>
-        <div class="section-title" style="margin-top:18px;"><span class="dot ok"></span>Recebimentos no caixa / PIX (Questor) — v2.9.0
-          <button class="btn sm" style="margin-left:auto;" onclick="v29RecebimentosCarregar()">↻ Atualizar</button></div>
-        <div class="card-sub" style="margin-bottom:8px;">Boletos pagos fora do banco (caixa, PIX, depósito) não vêm no retorno. Quando o confronto acha parcelas abertas aqui que o Questor já deu como recebidas, o robô busca o relatório <b>Recebimentos</b> do Questor e baixa no app. O que não bate exatamente fica na lista abaixo para você decidir (baixa manual em <b>Parcelas</b>).</div>
-        <div id="autoRecebimentos"><div class="v24-vazio">Carregando…</div></div>
-        <div class="section-title" style="margin-top:18px;"><span class="dot warn"></span>Pendências do retorno bancário
+
+        <div class="section-title" style="margin-top:22px;"><span class="dot warn"></span>3 · Pendências do retorno bancário
           <button class="btn sm" style="margin-left:auto;" id="btnReprocessar" onclick="autoReprocessar()" title="Cruza os itens não identificados com a carteira atual e registra as baixas (v2.1.4)">🔄 Reprocessar pendentes</button></div>
+        <div class="v2280-nota">Itens do arquivo de retorno do banco (.CRT) que o sistema <b>não conseguiu ligar a uma parcela</b>. Enquanto houver item pendente, os disparos ficam travados (para não cobrar quem já pagou). Use <b>Reprocessar pendentes</b> depois de importar a carteira ou, se o item não tem solução, marque-o como ignorado.</div>
         <div id="autoPendentes"></div>
-        <div class="section-title" style="margin-top:18px;"><span class="dot"></span>Confrontos (relatório × app)</div>
-        <div id="autoConfrontos"></div>
-        <div class="section-title" style="margin-top:18px;"><span class="dot"></span>Execuções</div>
+
+        <div class="section-title" style="margin-top:22px;"><span class="dot"></span>4 · Histórico — o que o sistema já fez</div>
+        <div class="v2280-nota">Cada linha é uma execução: sincronização com o Questor Negócio, disparo automático, importação de retorno ou remessa. Se algo deu errado, a coluna de resultado explica o motivo.</div>
         <div id="autoExecucoes"></div>
       </div>
     </div>
@@ -1486,7 +1545,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
         <div class="card-header" style="margin:0;">
           <div>
             <h2>📈 Relatórios</h2>
-            <div class="card-sub" style="margin:0 0 2px;">Escolha a aba: boletos em aberto, envios de cobrança, recebimentos ou visão geral. Os erros ficam na aba <a href="#" onclick="v22Ir('navErros');return false;">Erros</a>.</div>
+            <div class="card-sub" style="margin:0 0 2px;">Cada aba começa pelos <b>gráficos</b>. <b>Clique numa barra</b> e a lista dos dados que formam aquele valor aparece logo abaixo. Os erros ficam na aba <a href="#" onclick="v22Ir('navErros');return false;">Erros</a>.</div>
           </div>
         </div>
       </div>
@@ -1499,6 +1558,57 @@ tr:hover td{background:rgba(255,255,255,.025)}
         <button type="button" role="tab" data-aba="geral" onclick="v2130RelAba('geral')">Visão geral e gráficos</button>
       </nav>
       <div class="v2130-aba" data-aba="abertos">
+      <!-- v2.28.0: gráficos primeiro; clicar numa barra mostra a lista abaixo -->
+      <div class="card" style="margin-bottom:12px;">
+        <div class="card-header" style="margin:0 0 12px;">
+          <div>
+            <h3 style="margin:0;">Boletos em aberto</h3>
+            <div class="card-sub" id="v211Sub" style="margin:0;">Escolha a situação e o período — os gráficos e a lista acompanham.</div>
+          </div>
+          <div class="page-actions" style="flex-wrap:wrap;">
+            <select id="v211Situacao" onchange="v211Carregar()" style="width:auto;padding:8px 10px;" aria-label="Situação">
+              <option value="todos" selected>Todos em aberto</option><option value="atraso">Vencidos (em atraso)</option><option value="avencer">A vencer (a partir de hoje)</option><option value="hoje">Vencem hoje</option><option value="prox7">Vencem em até 7 dias</option></select>
+            <select id="v211Periodo" onchange="v211Preset()" style="width:auto;padding:8px 10px;" aria-label="Período de vencimento">
+              <option value="tudo" selected>Qualquer vencimento</option><option value="mes">Vencimento neste mês</option><option value="mesant">Mês passado</option>
+              <option value="prox30">Próximos 30 dias</option><option value="ult30">Últimos 30 dias</option><option value="ult90">Últimos 90 dias</option><option value="ano">Este ano</option><option value="custom">Escolher datas…</option></select>
+            <span id="v211Datas" style="display:none;align-items:center;gap:6px;">
+              <input type="date" id="v211De" onchange="v211Carregar()" style="width:auto;padding:7px 8px;" aria-label="Vencimento de">
+              <span class="sub">a</span>
+              <input type="date" id="v211Ate" onchange="v211Carregar()" style="width:auto;padding:7px 8px;" aria-label="Vencimento até"></span>
+          </div>
+        </div>
+        <!-- v2.25.0: atalhos vencidos / a vencer -->
+        <div class="v2250-chips" id="v2250AbChips" role="group" aria-label="Vencidos ou a vencer">
+          <button type="button" data-sit="todos" onclick="v2250AbSit('todos')">Todos em aberto</button>
+          <button type="button" data-sit="atraso" onclick="v2250AbSit('atraso')">Vencidos</button>
+          <button type="button" data-sit="avencer" onclick="v2250AbSit('avencer')">A vencer</button>
+          <button type="button" data-sit="hoje" onclick="v2250AbSit('hoje')">Vencem hoje</button>
+          <button type="button" data-sit="prox7" onclick="v2250AbSit('prox7')">Vencem em 7 dias</button>
+        </div>
+        <div id="v2280AbTopo"><div class="sub">Carregando…</div></div>
+      </div>
+      <div id="v2280AbDet" style="display:none;margin-bottom:14px;"></div>
+      <div class="card" style="margin-bottom:18px;">
+        <div class="card-header" style="margin:0 0 12px;">
+          <div>
+            <h3 style="margin:0;">Lista de boletos</h3>
+            <div class="card-sub" style="margin:0;">Busque por título, cliente, valor e vencimento — os gráficos acima acompanham a busca.</div>
+          </div>
+          <div class="page-actions"><button class="btn sm" onclick="v211Csv()">⬇ Exportar CSV</button></div>
+        </div>
+        <!-- v2.13.0: busca por título, cliente e valor -->
+        <div class="toolbar" style="flex-wrap:wrap;margin:-4px 0 14px;">
+          <input type="search" id="v2130AbTitulo" oninput="v2130AbDesenhar()" placeholder="Título: documento ou nosso número" style="max-width:240px;padding:7px 10px;" aria-label="Título">
+          <input type="search" id="v2130AbCliente" oninput="v2130AbDesenhar()" placeholder="Cliente (nome ou CNPJ)" style="max-width:240px;padding:7px 10px;" aria-label="Cliente">
+          <span style="display:inline-flex;align-items:center;gap:4px;"><span class="sub">Valor</span>
+            <input type="number" id="v2130AbVmin" oninput="v2130AbDesenhar()" placeholder="de" min="0" step="0.01" style="width:100px;padding:7px 8px;" aria-label="Valor de">
+            <input type="number" id="v2130AbVmax" oninput="v2130AbDesenhar()" placeholder="até" min="0" step="0.01" style="width:100px;padding:7px 8px;" aria-label="Valor até"></span>
+          <select id="v2130AbOrdem" onchange="v2130AbDesenhar()" style="width:auto;padding:7px 10px;" aria-label="Ordenar">
+            <option value="venc">Ordenar por vencimento</option><option value="valor">Maior valor</option><option value="atraso">Maior atraso</option><option value="cliente">Cliente (A–Z)</option></select>
+          <button type="button" class="btn sm" onclick="v2130AbLimpar()">Limpar busca</button>
+        </div>
+        <div id="v211Corpo"><div class="sub">Carregando…</div></div>
+      </div>
       <!-- v2.14.0: clientes com serviços suspensos (60 dias ou mais de atraso) e envio do relatório por e-mail -->
       <div class="card" style="margin-bottom:18px;">
         <div class="card-header" style="margin:0 0 12px;">
@@ -1514,51 +1624,11 @@ tr:hover td{background:rgba(255,255,255,.025)}
         </div>
         <div id="v2140SuspCorpo"><div class="sub">Carregando…</div></div>
       </div>
-      <!-- v2.11.0: boletos em aberto por situação e período de vencimento -->
-      <div class="card" style="margin-bottom:18px;">
-        <div class="card-header" style="margin:0 0 12px;">
-          <div>
-            <h3 style="margin:0;">Boletos em aberto</h3>
-            <div class="card-sub" id="v211Sub" style="margin:0;">Busque por título, cliente, valor e vencimento.</div>
-          </div>
-          <div class="page-actions" style="flex-wrap:wrap;">
-            <select id="v211Situacao" onchange="v211Carregar()" style="width:auto;padding:8px 10px;" aria-label="Situação">
-              <option value="todos" selected>Todos em aberto</option><option value="atraso">Vencidos (em atraso)</option><option value="avencer">A vencer (a partir de hoje)</option><option value="hoje">Vencem hoje</option><option value="prox7">Vencem em até 7 dias</option></select>
-            <select id="v211Periodo" onchange="v211Preset()" style="width:auto;padding:8px 10px;" aria-label="Período de vencimento">
-              <option value="tudo" selected>Qualquer vencimento</option><option value="mes">Vencimento neste mês</option><option value="mesant">Mês passado</option>
-              <option value="prox30">Próximos 30 dias</option><option value="ult30">Últimos 30 dias</option><option value="ult90">Últimos 90 dias</option><option value="ano">Este ano</option><option value="custom">Escolher datas…</option></select>
-            <span id="v211Datas" style="display:none;align-items:center;gap:6px;">
-              <input type="date" id="v211De" onchange="v211Carregar()" style="width:auto;padding:7px 8px;" aria-label="Vencimento de">
-              <span class="sub">a</span>
-              <input type="date" id="v211Ate" onchange="v211Carregar()" style="width:auto;padding:7px 8px;" aria-label="Vencimento até"></span>
-            <button class="btn sm" onclick="v211Csv()">⬇ Exportar CSV</button>
-          </div>
-        </div>
-        <!-- v2.25.0: atalhos vencidos / a vencer -->
-        <div class="v2250-chips" id="v2250AbChips" role="group" aria-label="Vencidos ou a vencer">
-          <button type="button" data-sit="todos" onclick="v2250AbSit('todos')">Todos em aberto</button>
-          <button type="button" data-sit="atraso" onclick="v2250AbSit('atraso')">Vencidos</button>
-          <button type="button" data-sit="avencer" onclick="v2250AbSit('avencer')">A vencer</button>
-          <button type="button" data-sit="hoje" onclick="v2250AbSit('hoje')">Vencem hoje</button>
-          <button type="button" data-sit="prox7" onclick="v2250AbSit('prox7')">Vencem em 7 dias</button>
-        </div>
-        <!-- v2.13.0: busca por título, cliente e valor -->
-        <div class="toolbar" style="flex-wrap:wrap;margin:-4px 0 14px;">
-          <input type="search" id="v2130AbTitulo" oninput="v2130AbDesenhar()" placeholder="Título: documento ou nosso número" style="max-width:240px;padding:7px 10px;" aria-label="Título">
-          <input type="search" id="v2130AbCliente" oninput="v2130AbDesenhar()" placeholder="Cliente (nome ou CNPJ)" style="max-width:240px;padding:7px 10px;" aria-label="Cliente">
-          <span style="display:inline-flex;align-items:center;gap:4px;"><span class="sub">Valor</span>
-            <input type="number" id="v2130AbVmin" oninput="v2130AbDesenhar()" placeholder="de" min="0" step="0.01" style="width:100px;padding:7px 8px;" aria-label="Valor de">
-            <input type="number" id="v2130AbVmax" oninput="v2130AbDesenhar()" placeholder="até" min="0" step="0.01" style="width:100px;padding:7px 8px;" aria-label="Valor até"></span>
-          <select id="v2130AbOrdem" onchange="v2130AbDesenhar()" style="width:auto;padding:7px 10px;" aria-label="Ordenar">
-            <option value="venc">Ordenar por vencimento</option><option value="valor">Maior valor</option><option value="atraso">Maior atraso</option><option value="cliente">Cliente (A–Z)</option></select>
-          <button type="button" class="btn sm" onclick="v2130AbLimpar()">Limpar busca</button>
-        </div>
-        <div id="v211Corpo"><div class="sub">Carregando…</div></div>
       </div>
-      </div>
+      <!-- v2.25.0 / v2.28.0: boletos em aberto detalhados por cliente -->
       <!-- v2.25.0: boletos em aberto detalhados por cliente -->
       <div class="v2130-aba" data-aba="porcliente" style="display:none;">
-      <div class="card" style="margin-bottom:18px;">
+      <div class="card" style="margin-bottom:12px;">
         <div class="card-header" style="margin:0 0 12px;">
           <div>
             <h3 style="margin:0;">Boletos em aberto por cliente</h3>
@@ -1580,12 +1650,16 @@ tr:hover td{background:rgba(255,255,255,.025)}
           <select id="v2250CliOrdem" onchange="v2250CliDesenhar()" style="width:auto;padding:7px 10px;" aria-label="Ordenar">
             <option value="total">Maior total</option><option value="vencido">Maior valor vencido</option><option value="atraso">Maior atraso</option><option value="proximo">Próximo vencimento</option><option value="cliente">Cliente (A–Z)</option></select>
         </div>
+        <div id="v2280CliGraf"></div>
+      </div>
+      <div id="v2280CliDet" style="display:none;margin-bottom:14px;"></div>
+      <div class="card" style="margin-bottom:18px;">
         <div id="v2250CliCorpo"><div class="sub">Abra a aba para carregar.</div></div>
       </div>
       </div>
       <div class="v2130-aba" data-aba="envios" style="display:none;">
       <!-- v2.12.0: relação de envios de cobrança -->
-      <div class="card" style="margin-bottom:18px;">
+      <div class="card" style="margin-bottom:12px;">
         <div class="card-header" style="margin:0 0 12px;">
           <div>
             <h3 style="margin:0;">Envios de cobrança</h3>
@@ -1605,12 +1679,17 @@ tr:hover td{background:rgba(255,255,255,.025)}
             <button class="btn sm" onclick="v212EnvCsv()">⬇ Exportar CSV</button>
           </div>
         </div>
+        <div id="v2280EnvTopo"><div class="sub">Carregando…</div></div>
+      </div>
+      <div id="v2280EnvDet" style="display:none;margin-bottom:14px;"></div>
+      <div class="card" style="margin-bottom:18px;">
+        <h3 style="margin:0 0 8px;">Relação dos envios</h3>
         <div id="v212EnvCorpo"><div class="sub">Carregando…</div></div>
       </div>
       </div>
       <div class="v2130-aba" data-aba="recebimentos" style="display:none;">
       <!-- v2.12.0: recebimentos por forma, dia e cliente -->
-      <div class="card" style="margin-bottom:18px;">
+      <div class="card" style="margin-bottom:12px;">
         <div class="card-header" style="margin:0 0 12px;">
           <div>
             <h3 style="margin:0;">Recebimentos</h3>
@@ -1623,6 +1702,11 @@ tr:hover td{background:rgba(255,255,255,.025)}
             <button class="btn sm" onclick="v212RecCsv()">⬇ Exportar CSV</button>
           </div>
         </div>
+        <div id="v2280RecTopo"><div class="sub">Carregando…</div></div>
+      </div>
+      <div id="v2280RecDet" style="display:none;margin-bottom:14px;"></div>
+      <div class="card" style="margin-bottom:18px;">
+        <h3 style="margin:0 0 8px;">Resumo por forma e por cliente</h3>
         <div id="v212RecCorpo"><div class="sub">Carregando…</div></div>
       </div>
       </div>
@@ -1637,7 +1721,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
             <button class="btn sm" onclick="v26RelCarregar()">↻ Atualizar</button>
           </div>
       </div></div>
-      <div class="v26-kpi" id="v26RelKpis"></div>
+      <div class="v2280-dica">👆 Clique numa barra para ver, logo abaixo do gráfico, a lista dos dados que formam aquele valor.</div>
       <div class="v26-two">
         <div class="card"><h3>Novo atraso × recuperado, por mês<span style="display:block;font-size:12px;color:var(--muted);font-weight:500;">valor original das parcelas que venceram e ficaram em atraso × valor recebido de parcelas já vencidas</span></h3>
           <div class="v24-leg"><span><i style="background:#E3262E"></i>Novo atraso</span><span><i style="background:#18B7F0"></i>Recuperado</span></div>
@@ -1645,12 +1729,15 @@ tr:hover td{background:rgba(255,255,255,.025)}
         <div class="card"><h3>Envelhecimento da carteira<span style="display:block;font-size:12px;color:var(--muted);font-weight:500;">parcelas em atraso hoje, com multa e juros</span></h3>
           <div class="v26-chart" id="v26RelAging"></div><div class="v26-fx" id="v26RelAgingFx"></div></div>
       </div>
+      <div id="v2280GerDet1" style="display:none;margin-bottom:14px;"></div>
       <div class="v26-two">
         <div class="card"><h3>Efetividade das notificações<span style="display:block;font-size:12px;color:var(--muted);font-weight:500;">clientes que pagaram algo em até 7, 15 e 30 dias após receber a cobrança</span></h3>
           <div class="v26-chart" id="v26RelEfet"></div><div class="v26-fx" id="v26RelEfetFx"></div></div>
         <div class="card"><h3>Promessas, acordos e ligações<span style="display:block;font-size:12px;color:var(--muted);font-weight:500;">no período escolhido</span></h3>
           <div id="v26RelProm"></div></div>
       </div>
+      <div id="v2280GerDet2" style="display:none;margin-bottom:14px;"></div>
+      <div class="v26-kpi" id="v26RelKpis"></div>
       <div class="v26-one"><div class="card"><h3>Maiores devedores<span style="display:block;font-size:12px;color:var(--muted);font-weight:500;">20 maiores saldos atualizados e o último contato feito</span></h3>
         <div style="overflow:auto;"><table class="v26-tab" id="v26RelTop"><thead><tr><th>#</th><th>Cliente</th><th class="num">Parcelas</th><th class="num">Valor atualizado</th><th class="num">Maior atraso</th><th>Forma de envio</th><th>Última cobrança</th><th>Última ligação</th></tr></thead><tbody><tr><td colspan="8" class="v24-vazio">Carregando…</td></tr></tbody></table></div></div></div>
       <div class="v26-one"><div class="card"><h3>Canais de cobrança<span style="display:block;font-size:12px;color:var(--muted);font-weight:500;">envios feitos no período e cobertura de contato dos clientes em atraso</span></h3>
@@ -1697,6 +1784,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
         <table>
           <thead><tr><th style="white-space:nowrap;">Versão</th><th style="white-space:nowrap;">Data</th><th>O que mudou</th></tr></thead>
           <tbody>
+            <tr><td><b>v2.28.0</b></td><td>08/12/2026</td><td><b>Só Questor Negócio, telas explicadas e relatórios com gráficos clicáveis.</b> (1) <b>Questor local desativado:</b> saem os botões "Conferir agora com o Questor" (Passo 2), "Pedir ao robô", a senha do Questor e o cartão "A conferir" (recebimentos pelo robô) — a conferência é automática, de hora em hora, pelo Questor Negócio, e o resultado fica no semáforo da aba Robô; os campos do robô antigo (pastas, usuário, agenda) saem da tela de Configurações, mas continuam guardados. A tarefa agendada do robô no servidor ARTEAPP01 precisa ser desligada lá. (2) Painel: o seletor de empresas passa a ter letras pretas em fundo claro. (3) <b>Robô, Configurações e Empresas explicativas:</b> cada tela abre com um quadro "Como funciona", cada bloco tem uma nota em português simples e os botões dizem o que fazem (ex.: "Conferir agora (só leitura)"). (4) <b>Relatórios:</b> em todas as abas os gráficos vêm primeiro e, ao clicar numa barra (ou numa linha do resumo), a lista dos dados daquele valor aparece logo abaixo, com total e botão de CSV; a aba Por cliente ganhou gráficos. (5) Títulos e descrições de telas, blocos e itens do menu em letra maior e mais clara. A v2.27.2 não chegou a ser publicada separada: está toda aqui.</td></tr>
             <tr><td><b>v2.27.2</b></td><td>08/12/2026</td><td><b>Pagamento parcial deixa de aparecer em "A conferir"</b> (Robô → Recebimentos no caixa / PIX). O Questor registra cada pagamento parcial com o saldo do título <i>antes</i> dele e o app guarda o saldo que sobrou; por isso, por título (documento + cliente + vencimento), vale o <b>pagamento mais recente</b>: se <i>título − recebido</i> = parcela no app (tolerância de R$ 0,05), o saldo já está refletido e o título vai para a lista recolhida <b>"com pagamento parcial"</b> (com nº de pagamentos, total pago, saldo no Questor e parcela no app), sem alerta amarelo e sem baixa manual. Quem de fato não bate continua em "A conferir". A tela também avisa quando a lista é de uma busca com 2 dias ou mais (o botão ↻ só relê a última busca do robô). A lista continua sendo gerada pelo robô (fora deste repositório); a mudança é só na leitura. Também: <code>questor-sync</code> v1.11 — o relatório "informações que não fecham" só grava a trava de repetição quando o e-mail <b>saiu de verdade</b> (antes, com a central fora do ar, o quadro era dado como avisado e não era tentado de novo).</td></tr>
             <tr><td><b>v2.27.1</b></td><td>04/12/2026</td><td><b>Semáforo de liberação conforme o Questor.</b> Com a integração em modo <i>fonte</i>, o aviso "Disparos liberados / ainda não liberados" (Robô e Passo 3) passa a valer a <b>mesma regra do disparo automático</b>: conferência com o Questor sem erro, com no máximo 75 min e cobrindo todas as empresas, e nenhum item de retorno pendente. Deixam de ser exigidos o retorno do banco e o confronto manual do dia (era o que mantinha o aviso sempre "não liberado"). A mensagem de "liberado" mostra há quantos minutos foi a conferência e quantos clientes ficam retidos. Sem o modo <i>fonte</i> vale a regra antiga. Banco: <code>migration_v2_27_1_semaforo_questor.sql</code> (aplicada em 04/12). Também em 04/12: 5 itens de retorno antigos (30/10 e 30/11) marcados como ignorados, com motivo e auditoria.</td></tr>
             <tr><td><b>v2.27.0</b></td><td>04/12/2026</td><td><b>Pix (QR Code e Copia e Cola) por empresa.</b> Sistema → Empresas → Alterar: nova seção <b>Pix das cobranças</b> (chave Pix, nome e cidade do recebedor) com o botão <b>🔍 Conferir QR de teste</b> (mostra um QR de R$ 1,00 só para conferir o nome do recebedor no aplicativo do banco — não pagar). As cobranças de cada empresa passam a levar o <b>Pix da própria empresa</b> (e a conta recebedora mostrada na mensagem é a dela); empresa sem Pix cadastrado, ou com cadastro incompleto, sai <b>sem Pix</b> — nunca com o Pix de outra empresa. A empresa padrão (Artecon Artes Contábeis) continua com o Pix fixo atual até cadastrar o próprio. A chave aceita CNPJ, CPF, e-mail, telefone (+55…) ou chave aleatória; só o diretor altera. Migration <code>migration_v2_27_0_pix_por_empresa.sql</code> (aplicada em 04/12).</td></tr>
@@ -1785,7 +1873,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
         <select id="v2250FutHor" onchange="v2250FutCarregar()" style="display:none;" aria-label="Horizonte dos boletos futuros">
           <option value="7">Próximos 7 dias</option><option value="15">Próximos 15 dias</option><option value="30" selected>Próximos 30 dias</option><option value="60">Próximos 60 dias</option><option value="90">Próximos 90 dias</option><option value="0">Todos os futuros</option></select>
         <span class="rot" id="v2130DashRot"></span>
-        <span class="v2140-ver" title="Versão do Cobrança Pro em uso">Cobrança Pro v2.27.2 · 08/12/2026</span>
+        <span class="v2140-ver" title="Versão do Cobrança Pro em uso">Cobrança Pro v2.28.0 · 08/12/2026</span>
       </div>
       <div class="v23-hero">
         <div class="card v23-cart">
@@ -1898,10 +1986,9 @@ tr:hover td{background:rgba(255,255,255,.025)}
           </div>
           <div class="page-actions">
             <button class="btn sm" id="btnExportConfronto" onclick="exportarConfrontoCSV()" style="display:none;">⬇ Exportar CSV</button>
-            <button class="btn solid sm" id="v27BtnConfronto" onclick="v27Pedir()" title="O robô emite o relatório de pendentes de hoje no Questor, confronta com o app e atualiza o semáforo">▶ Conferir agora com o Questor</button>
           </div>
         </div>
-        <div id="v27PedidoConfronto" class="alert info" style="display:none;"></div>
+        <div class="v2280-ajuda">ℹ️ <b>A conferência com o Questor agora é automática.</b> O sistema confere o app com o <b>Questor Negócio</b> sozinho, de hora em hora (08h às 20h), e o resultado aparece no <b>semáforo</b> da aba <b>Robô</b>. Para conferir na hora: <b>Sistema → Empresas → Integração Questor Negócio</b>. Esta tela serve só para o confronto <b>manual</b> por planilha (CSV), caso você queira.</div>
         <div class="dropzone" id="dropzoneConfronto" onclick="document.getElementById('fileInputConfronto').click()">
           <span class="icon">📄</span>
           Arraste o relatório aqui, ou <strong>clique para selecionar</strong>
@@ -7417,7 +7504,7 @@ async function v2220VincularEstabelecimentos() {
 async function v2220Capturar() {
   if (!v259SoDiretor('Capturar da API do Questor')) return;
   const btn = document.getElementById('v2220BtnCapturar'); btn.disabled = true;
-  const el = document.getElementById('v2220Resultado'); el.textContent = 'Capturando (modo paralelo — só leitura)…';
+  const el = document.getElementById('v2220Resultado'); el.textContent = 'Conferindo com o Questor (só leitura)…';
   try { const r = await v2220Invocar('capturar'); el.innerHTML = v2220ResumoHtml(r.resumo); }
   catch (e) { v2220Erro(el, e); }
   finally { btn.disabled = false; v2220UltimaExecucao(); }
@@ -7433,7 +7520,7 @@ function v2220ResumoHtml(resumo) {
     <td class="num">${r.divergencia_valor}</td>
     <td class="num">${r.baixas_api} / ${r.pagamentos_app}</td></tr>`).join('');
   return `<div style="overflow:auto;"><table><thead><tr><th>Empresa</th><th>API títulos</th><th>API abertos</th><th>App abertas</th><th>Casados</th><th>Só na API</th><th>API liquidada × app aberta</th><th>Diverg. valor</th><th>Baixas 7d API/app</th></tr></thead><tbody>${linhas}</tbody></table></div>
-  <div style="font-size:11px;color:var(--muted);margin-top:6px;">Modo paralelo: nada foi gravado em parcelas ou pagamentos. O resultado também fica registrado nas execuções (painel Robô e automação, origem questor_api).</div>`;
+  <div style="font-size:11px;color:var(--muted);margin-top:6px;">Conferência só de leitura: nada foi gravado em parcelas ou pagamentos. O resultado também fica registrado no histórico da aba Robô.</div>`;
 }
 /* ── v2.23.0: interruptor paralelo ↔ fonte única, sincronização e 2ª via ── */
 let v2230ModoAtual = 'paralelo';
@@ -7444,10 +7531,10 @@ async function v2230ModoCarregar() {
     if (error) throw error;
     v2230ModoAtual = (data && data.questor_api_modo) || 'paralelo';
   } catch (e) { v2230ModoAtual = 'paralelo'; }
-  rot.textContent = v2230ModoAtual === 'fonte' ? 'modo: FONTE ÚNICA — a sincronização grava títulos e baixas' : 'modo: paralelo (só leitura)';
+  rot.textContent = v2230ModoAtual === 'fonte' ? 'modo: fonte única — a sincronização grava títulos e baixas' : 'modo: paralelo — só compara, não grava';
   rot.className = 'badge ' + (v2230ModoAtual === 'fonte' ? 'warn' : 'grey');
   const bm = document.getElementById('v2230BtnModo');
-  if (bm) { bm.style.display = perfilAtual === 'diretor' ? '' : 'none'; bm.textContent = v2230ModoAtual === 'fonte' ? '⏸ Voltar ao paralelo' : '⚡ Ligar fonte única'; }
+  if (bm) { bm.style.display = perfilAtual === 'diretor' ? '' : 'none'; bm.textContent = v2230ModoAtual === 'fonte' ? '⏸ Voltar ao modo paralelo' : '⚡ Ligar fonte única'; }
   const bs = document.getElementById('v2230BtnSinc'); if (bs) bs.style.display = (v2230ModoAtual === 'fonte' && perfilAtual === 'diretor') ? '' : 'none';
 }
 async function v2230TrocarModo() {
@@ -7492,14 +7579,14 @@ async function v2240Carregar() {
     const { data, error } = await supabaseClient.rpc('cob_automacao_config_get', { p_tenant_id: tenantIdAtual });
     if (error) throw error;
     cfg = data || {};
-  } catch (e) { rot.textContent = 'disparo automático: não foi possível ler a configuração'; rot.className = 'badge err'; return; }
-  if (!('disparo_auto_ativo' in cfg)) { rot.textContent = 'disparo automático: rode a migration_v2_24_0_disparo_automatico.sql'; rot.className = 'badge warn'; return; }
+  } catch (e) { rot.textContent = 'envio automático: não foi possível ler a configuração'; rot.className = 'badge err'; return; }
+  if (!('disparo_auto_ativo' in cfg)) { rot.textContent = 'envio automático: rode a migration_v2_24_0_disparo_automatico.sql'; rot.className = 'badge warn'; return; }
   v2240Ativo = !!cfg.disparo_auto_ativo;
-  rot.textContent = v2240Ativo ? 'disparo automático: LIGADO — dias úteis, a partir das 10:05' : 'disparo automático: desligado';
+  rot.textContent = v2240Ativo ? 'envio automático: LIGADO — dias úteis, a partir das 10:05' : 'envio automático: desligado';
   rot.className = 'badge ' + (v2240Ativo ? 'warn' : 'grey');
   const dir = perfilAtual === 'diretor';
   const bl = document.getElementById('v2240BtnLiga');
-  if (bl) { bl.style.display = dir ? '' : 'none'; bl.textContent = v2240Ativo ? '⏸ Desligar disparo automático' : '⚡ Ligar disparo automático'; }
+  if (bl) { bl.style.display = dir ? '' : 'none'; bl.textContent = v2240Ativo ? '⏸ Desligar envio automático' : '⚡ Ligar envio automático'; }
   const bs = document.getElementById('v2240BtnSimular'); if (bs) bs.style.display = dir ? '' : 'none';
   const bi = document.getElementById('v2240Intervalo'); if (bi) bi.style.display = dir ? 'flex' : 'none';
   const inp = document.getElementById('v2240Dias'); if (inp) inp.value = Number(cfg.disparo_intervalo_dias) || 1;
@@ -10366,7 +10453,6 @@ function fmtDataConfronto(iso) {
 }
 
 async function abrirConfronto() {
-  v27Acompanhar();   // v2.7.0
   ocultarTodosPaineis();
   for (let i = 1; i <= 5; i++) document.getElementById('nav' + i).classList.remove('active');
   document.getElementById('cardConfronto').style.display = 'block';
@@ -10775,9 +10861,6 @@ function v291Atualizado(estado) {
 async function carregarAutomacao() {
   v291Atualizado('lendo');              // v2.9.1
   v26WhatsCarregar().catch(() => {});   // v2.6.0
-  v27Acompanhar();                      // v2.7.0
-  v28SenhaCarregar();                   // v2.8.0
-  v29RecebimentosCarregar();            // v2.9.0
   try {
     const d = await dataFetchAutomacao();
     Object.assign(AUTO, d);
@@ -10788,75 +10871,13 @@ async function carregarAutomacao() {
     return;
   }
   try {
-    renderAutoRobo(document.getElementById('autoRobo'), AUTO.robo);
     renderSemaforo(document.getElementById('autoSemaforo'), AUTO.semaforo);
     renderAutoPendentes();
-    renderAutoConfrontos();
     renderAutoExecucoes();
   } finally { v291Atualizado('ok'); }
 }
 
 /* ── v2.1.3: estado do robô (sinal de vida gravado a cada ciclo — cob_automacao_sinal) ── */
-function renderAutoRobo(el, a) {
-  if (!el) return;
-  el.style.display = 'flex';
-  if (!a) {
-    el.className = 'alert warn';
-    el.innerHTML = '🤖 <div><strong>Estado do robô indisponível</strong> — rode a migration_v2_3_1_agenda_robo.sql no Supabase.</div>';
-    return;
-  }
-  const hs = roboHorarios(a.intervalo_min, a.hora_base).join(' · ');
-  const s = a.sinal;
-  if (!s || !a.sinal_em) {
-    el.className = 'alert info';
-    el.innerHTML = `🤖 <div><strong>Robô ainda sem sinal</strong> — o sinal começa com o robô v2.3.1 no primeiro ciclo. Horários programados: <b>${hs}</b>.</div>`;
-    return;
-  }
-  const idadeMin = (Date.now() - new Date(a.sinal_em).getTime()) / 60000;
-  const maq = autoEsc(s.maquina || 'máquina do robô');
-  let css = 'ok', titulo = '✅ Robô ativo — último ciclo concluído';
-  if (s.estado === 'executando') {
-    if (idadeMin > 100) { css = 'err'; titulo = '⛔ Ciclo iniciado há ' + Math.round(idadeMin) + ' min sem terminar — confira a máquina do robô'; }
-    else { css = 'info'; titulo = '🔄 Ciclo em andamento desde ' + autoFmtDt(s.inicio || a.sinal_em) + ' — não conecte o RDP no ' + maq + ' até terminar'; }
-  } else if (idadeMin > (Number(a.intervalo_min) || 720) + 60) {
-    css = 'err'; titulo = '⛔ Robô sem sinal há ' + (idadeMin >= 120 ? Math.round(idadeMin / 60) + ' h' : Math.round(idadeMin) + ' min') + ' — a tarefa agendada pode estar parada';
-  } else if (s.login_erro) {   // v2.8.0: o robô não conseguiu entrar no Questor — mostra o motivo
-    css = 'err'; titulo = '⛔ Login no Questor falhou' + (s.login_erro.em ? ' às ' + autoFmtDt(s.login_erro.em) : '') + ' — ' + autoEsc(s.login_erro.motivo || 'sem detalhe');
-  } else if (s.estado === 'adiado') {
-    css = 'warn'; titulo = '⏸ Último ciclo adiado — a sessão do ' + maq + ' estava sem área de trabalho ativa (RDP desconectado/minimizado); nova tentativa em 10 min';
-  } else if (s.estado === 'erro') {
-    css = 'warn'; titulo = '⚠️ Último ciclo terminou com erro' + (s.erro ? ': ' + autoEsc(s.erro) : '') + ' — veja as execuções abaixo';
-  }
-  // v2.11.1: o robô marca o ciclo como "ok" mesmo quando uma etapa falhou (ex.: 06/10 — relatório de pendentes recusado, sem confronto)
-  let errosCiclo = [];
-  if (css === 'ok' && s.inicio) {
-    const ini = new Date(s.inicio).getTime() - 5000;
-    errosCiclo = (AUTO.execucoes || []).filter(e => e.origem === 'robo' && e.status === 'erro' && new Date(e.iniciado_em).getTime() >= ini);
-    if (errosCiclo.length) { css = 'warn'; titulo = '⚠️ Último ciclo terminou, mas com erro em: ' + [...new Set(errosCiclo.map(e => AUTO_ETAPA_LABEL[e.etapa] || autoEsc(e.etapa)))].join(', '); }
-  }
-  const partes = [`v${autoEsc(s.versao || '?')} · ${maq}`, 'último sinal ' + autoFmtDt(a.sinal_em)];
-  if (s.duracao_s != null) partes.push('duração ' + Math.floor(s.duracao_s / 60) + ' min ' + (s.duracao_s % 60) + ' s');
-  if (s.crts) partes.push(`${autoEsc(s.crts_ok || 0)} de ${autoEsc(s.crts)} retorno(s) processado(s)`);
-  if (s.crts_na_entrada) partes.push(`<b>${autoEsc(s.crts_na_entrada)} .CRT aguardando na entrada</b>`);
-  if (s.memoria_mb) partes.push('memória do ciclo ' + autoEsc(s.memoria_mb) + ' MB');
-  if (s.proximo) partes.push('próximo ' + autoFmtDt(s.proximo));
-  let extra = '';
-  if (s.login_erro && s.estado !== 'executando') {   // v2.8.0
-    const le = s.login_erro, linhas = [];
-    (le.janelas || []).filter(j => !/Selecionar Conex[ãa]o e Usu[áa]rio/.test(j.titulo || '')).slice(0, 4).forEach(j =>
-      linhas.push(`Janela aberta: <b>${autoEsc(j.titulo || '(sem título)')}</b> [${autoEsc(j.classe || '?')}]${(j.textos || []).length ? ' — ' + autoEsc(j.textos.join(' / ')) : ''}${(j.botoes || []).length ? ' · botões: ' + autoEsc(j.botoes.join(', ')) : ''}`));
-    const tl = (le.detalhes || {}).textos_login || [];
-    if (tl.length) linhas.push('Textos na tela de login: ' + autoEsc(tl.slice(0, 6).join(' / ')));
-    if (le.senha_origem) linhas.push('Senha usada: ' + autoEsc(le.senha_origem));
-    if (le.print) linhas.push('Print no servidor: <code>' + autoEsc(le.print) + '</code>');
-    linhas.push('O ciclo do Questor foi interrompido e <b>não há nova tentativa automática</b>: corrija a causa e use <b>Testar login no Questor</b> (abaixo).');
-    extra = '<br>' + linhas.join('<br>');
-  }
-  if (errosCiclo.length) extra += '<br>' + errosCiclo.slice(0, 4).map(e => `<b>${AUTO_ETAPA_LABEL[e.etapa] || autoEsc(e.etapa)}</b> (${autoFmtDt(e.iniciado_em)}): ${autoEsc(String(e.erro || 'sem detalhe').slice(0, 220))}`).join('<br>')
-    + (errosCiclo.some(e => e.etapa === 'pendentes') ? '<br>Sem o relatório de pendentes não há confronto, e os disparos não são liberados.' : '');   // v2.11.1
-  el.className = 'alert ' + css;
-  el.innerHTML = `<div><strong>${titulo}</strong><br><span style="font-size:12px;">${partes.join(' · ')}<br>Horários: ${hs}${extra}</span></div>`;
-}
 
 function renderSemaforo(el, s) {
   if (!el) return;
@@ -10959,20 +10980,6 @@ async function autoVincular(itemId) {
   await autoResolver(itemId, 'baixar', abertas[idx - 1].p.id);
 }
 
-function renderAutoConfrontos() {
-  const el = document.getElementById('autoConfrontos');
-  const lista = AUTO.confrontos;
-  if (!lista.length) { el.innerHTML = '<div class="sub">Nenhum confronto gravado ainda. Use a aba Confrontamento de Boletos ou o robô.</div>'; return; }
-  el.innerHTML = `<table>
-    <thead><tr><th>Quando</th><th>Origem</th><th>Arquivo</th><th>Resultado</th><th style="text-align:right;">Conferidos</th><th style="text-align:right;">Diverg.</th><th style="text-align:right;">Só relatório</th><th style="text-align:right;">Só app</th><th style="text-align:right;">Baixados no app</th></tr></thead>
-    <tbody>${lista.map(c => `<tr>
-      <td>${autoFmtDt(c.criado_em)}</td><td><span class="badge grey">${c.origem==='robo'?'Robô':'App'}</span></td>
-      <td class="sub">${autoEsc(c.nome_arquivo)}</td>
-      <td><span class="badge ${c.confere?'ok':'warn'}">${c.confere?'Conferiu':'Não conferiu'}</span></td>
-      <td style="text-align:right;">${c.conferidos}</td><td style="text-align:right;">${c.divergentes_valor}</td>
-      <td style="text-align:right;">${c.so_relatorio}</td><td style="text-align:right;">${c.so_app}</td><td style="text-align:right;">${c.baixados_no_app}</td>
-    </tr>`).join('')}</tbody></table>`;
-}
 
 function renderAutoExecucoes() {
   const el = document.getElementById('autoExecucoes');
@@ -11182,78 +11189,6 @@ async function v26WhatsCancelarPendentes() {
 /* ============================================================
    v2.7.0 — "Conferir agora com o Questor" (pedido ao robô)
    ============================================================ */
-let v27Timer = null;
-async function v27Pedir(tipo) {
-  tipo = ['ciclo', 'login'].includes(tipo) ? tipo : 'conferencia';   // v2.7.2 · v2.8.0
-  if (MODO_TESTE) { mostrarToast('Indisponível no modo de teste local.'); return; }
-  const msg = tipo === 'login'
-    ? 'Pedir ao robô um TESTE DE LOGIN no Questor?\n\nEle abre o Financeiro, entra com o usuário do robô e a senha (a do app, se definida; senão a do cofre do servidor) e devolve o resultado em 1 a 2 minutos. Não mexe em retornos nem em relatórios. Enquanto roda, não conecte o RDP na máquina do robô.'
-    : tipo === 'ciclo'
-    ? 'Pedir ao robô o CICLO COMPLETO agora?\n\nEle vai processar os retornos .CRT que estiverem na pasta de entrada (app + importação no Questor com PDF), emitir o relatório de pendentes, confrontar e atualizar o semáforo. Uns 5 minutos por arquivo de retorno. Enquanto roda, não conecte o RDP na máquina do robô.'
-    : 'Pedir ao robô a conferência agora?\n\nEle vai emitir o relatório Inadimplentes e Contas a Receber de hoje no Questor, confrontar com as parcelas do app e atualizar o semáforo. Leva de 3 a 6 minutos. Enquanto roda, não conecte o RDP na máquina do robô.';
-  if (!confirm(msg)) return;
-  ['v27BtnConfronto', 'v27BtnAuto', 'v27BtnCiclo', 'v28BtnLogin'].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = true; });
-  try {
-    const { error } = await supabaseClient.rpc('cob_automacao_pedir', { p_tenant_id: tenantIdAtual, p_tipo: tipo });
-    if (error) throw error;
-    mostrarToast('Pedido enviado — o robô começa em até 1 minuto.');
-  } catch (e) {
-    const m = e.message || String(e);
-    mostrarToast(/cob_automacao_pedir/.test(m) ? 'Rode a migration v2.7.0 antes (função cob_automacao_pedir não existe).' : /tipo de pedido/.test(m) ? (tipo === 'login' ? 'Rode a migration v2.8.0 antes (o banco ainda não aceita o teste de login).' : 'Rode a migration v2.7.2 antes (o banco ainda não aceita o ciclo completo).') : 'Não foi possível pedir: ' + m);
-  }
-  v27Acompanhar();
-}
-async function v27Acompanhar() {
-  clearTimeout(v27Timer);
-  if (MODO_TESTE) return;
-  const els = ['v27PedidoConfronto', 'v27PedidoAuto'].map(id => document.getElementById(id)).filter(Boolean);
-  if (!els.length) return;
-  let p = null;
-  try { const { data, error } = await supabaseClient.rpc('cob_automacao_pedido_get', { p_tenant_id: tenantIdAtual }); if (error) throw error; p = data; }
-  catch (e) { els.forEach(el => { el.style.display = 'flex'; el.className = 'alert warn'; el.innerHTML = '⚠️ <div>Conferência sob demanda indisponível — rode a <code>migration_v2_7_0_conferir_agora.sql</code>.</div>'; }); return; }
-  const vivo = p && ['aguardando', 'executando'].includes(p.estado) && (Date.now() - new Date(p.pedido_em).getTime()) < (p.tipo === 'ciclo' ? 100 : p.tipo === 'login' ? 15 : 40) * 60000;   // v2.7.2 · v2.8.0
-  ['v27BtnConfronto', 'v27BtnAuto', 'v27BtnCiclo', 'v28BtnLogin'].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = !!vivo; });
-  if (v27Acompanhar._vivo && !vivo && p && p.tipo === 'login') v28SenhaCarregar();   // v2.8.0: o teste terminou — atualiza "última leitura pelo robô"
-  v27Acompanhar._vivo = !!vivo;
-  if (!p) { els.forEach(el => { el.style.display = 'none'; }); return; }
-  const quando = autoFmtDt(p.pedido_em), quem = p.por_email ? ' por ' + autoEsc(p.por_email) : '';
-  const ehLogin = p.tipo === 'login';   // v2.8.0
-  const ehCiclo = p.tipo === 'ciclo' || ehLogin, nome = ehLogin ? 'Teste de login no Questor' : ehCiclo ? 'Ciclo completo' : 'Conferência';   // v2.7.2 (ehCiclo também dá a concordância no masculino)
-  let css = 'info', html = '';
-  const limiteMin = p.tipo === 'ciclo' ? 100 : ehLogin ? 15 : 40;   // v2.11.1: o mesmo limite do "vivo" (o texto dizia 40 min para o ciclo)
-  const sinalRobo = (AUTO.robo && AUTO.robo.sinal) || {};
-  const roboOcupado = sinalRobo.estado === 'executando' && AUTO.robo.sinal_em && (Date.now() - new Date(AUTO.robo.sinal_em).getTime()) < 100 * 60000;   // v2.11.1
-  if (p.estado === 'aguardando' && vivo) { const min = Math.floor((Date.now() - new Date(p.pedido_em).getTime()) / 60000);
-    if (roboOcupado) html = `⏳ <div><strong>${nome} solicitad${ehCiclo ? 'o' : 'a'} às ${quando}${quem}</strong> — o robô está ocupado com outro ciclo desde ${autoFmtDt(sinalRobo.inicio || AUTO.robo.sinal_em)}; o pedido será lido quando esse ciclo terminar.</div>`;
-    else { html = `⏳ <div><strong>${nome} solicitad${ehCiclo ? 'o' : 'a'} às ${quando}${quem}</strong> — aguardando o robô (ele lê os pedidos a cada minuto${min >= 3 ? '; já se passaram ' + min + ' min — confira se a tarefa "Artecon Robo Cobranca" está rodando no servidor e se a janela do robô não está em "Selecionar" (aperte Esc nela)' : ''}).</div>`; if (min >= 3) css = 'warn'; } }
-  else if (p.estado === 'aguardando') { css = 'warn'; html = `⚠️ <div><strong>Pedido de ${quando}${quem} não foi atendido</strong> — o robô não leu o pedido em ${limiteMin} min (tarefa parada, janela do robô em "Selecionar" ou robô ${ehLogin ? 'abaixo da v2.4.0' : p.tipo === 'ciclo' ? 'abaixo da v2.3.3' : 'abaixo da v2.3.2'}). Você pode pedir de novo.</div>`; }
-  else if (p.estado === 'executando' && !vivo) { css = 'err';   // v2.11.1: passou do limite sem concluir — antes continuava "rodando" para sempre
-    html = `⛔ <div><strong>${nome} de ${quando}${quem} começou e não terminou</strong> — sem conclusão há mais de ${limiteMin} min (${autoEsc(p.maquina || 'servidor')}). Confira a máquina do robô e o log em C:\\Artecon\\Robo\\logs antes de pedir de novo.</div>`; }
-  else if (p.estado === 'executando') { const min = Math.floor((Date.now() - new Date(p.iniciado_em || p.pedido_em).getTime()) / 60000);
-    html = `🔄 <div><strong>${ehLogin ? 'Robô testando o login no Questor' : ehCiclo ? 'Robô rodando o ciclo completo' : 'Robô conferindo no Questor'}</strong> (${autoEsc(p.maquina || 'servidor')}, desde ${autoFmtDt(p.iniciado_em || p.pedido_em)}, ${min} min) — não conecte o RDP até terminar. Pedido de ${quando}${quem}.</div>`; if (min > (ehLogin ? 5 : ehCiclo ? 60 : 15)) { css = 'warn'; } }
-  else if (p.estado === 'concluido' && ehLogin) { const r = p.resultado || {};   // v2.8.0
-    css = 'ok'; html = `✅ <div><strong>Login no Questor funcionou</strong> — teste concluído às ${autoFmtDt(p.fim_em)} (pedido de ${quando}${quem}): o robô entrou no Financeiro${r.segundos != null ? ' em ' + autoEsc(r.segundos) + ' s' : ''}.${r.senha_origem ? '<br><span style="font-size:12px;">Senha usada: ' + autoEsc(r.senha_origem) + '.</span>' : ''}</div>`; }
-  else if (p.estado === 'concluido') { const r = p.resultado || {}, c = r.confronto || {};
-    // v2.7.1: chaves do resumo da RPC cob_confrontar_relatorio (camelCase) e do confronto manual (snake_case)
-    const ROT = { relatorio: 'no relatório do Questor', appAbertas: 'aberta(s) no app', conferidos: 'conferido(s)', divergentes: 'com divergência de valor', divergentes_valor: 'com divergência de valor', divergentesValor: 'com divergência de valor',
-      so_relatorio: 'só no Questor', soRelatorio: 'só no Questor', so_app: 'só no app', soApp: 'só no app', baixados_no_app: 'já baixado(s) no app', baixadosNoApp: 'já baixado(s) no app' };
-    const ORD = ['relatorio', 'appAbertas', 'conferidos', 'divergentesValor', 'divergentes_valor', 'soRelatorio', 'so_relatorio', 'soApp', 'so_app', 'baixadosNoApp', 'baixados_no_app'];
-    const partes = ORD.filter(k => typeof c[k] === 'number' && !(k === 'relatorio' && r.titulos_relatorio != null)).map(k => `<b>${c[k]}</b> ${ROT[k]}`);
-    if (r.titulos_relatorio != null) partes.unshift(`<b>${autoEsc(r.titulos_relatorio)}</b> no relatório do Questor`);
-    if (typeof c.somaDevido === 'number') partes.push(`<b>${v23Brl0(c.somaDevido)}</b> devido no relatório`);
-    if (ehCiclo && !ehLogin) partes.unshift(`<b>${autoEsc(r.crts_ok || 0)}</b> de <b>${autoEsc(r.crts || 0)}</b> retorno(s) processado(s)` + (r.crts_na_entrada ? ` · <b style="color:var(--err)">${autoEsc(r.crts_na_entrada)} .CRT ficou(aram) na entrada</b>` : '') + (r.csvs ? ` · ${autoEsc(r.csvs)} confronto(s)` : ''));   // v2.7.2
-    Object.entries(c).filter(([k, v]) => typeof v === 'number' && !ORD.includes(k) && k !== 'somaDevido' && k !== 'total_relatorio').forEach(([k, v]) => partes.push(`<b>${v}</b> ${autoEsc(k)}`));
-    if (r.recebimentos) { const rc = r.recebimentos;   // v2.9.0
-      if (rc.erro) partes.push(`<b style="color:var(--err)">Recebimentos (caixa/PIX) não conferido: ${autoEsc(rc.erro)}</b>`);
-      else if (rc.pulado) partes.push(`Recebimentos (caixa/PIX): ${autoEsc(rc.pulado)}`);
-      else if (rc.baixadas != null) partes.push(`<b>${rc.baixadas}</b> baixada(s) pelo relatório Recebimentos do Questor (caixa/PIX)` + (rc.a_conferir ? ` · <b style="color:var(--warn)">${rc.a_conferir} a conferir</b>` : '')); }
-    const partesTxt = partes.join(' · ');
-    css = r.liberado ? 'ok' : 'warn';
-    html = `${r.liberado ? '✅' : '⚠️'} <div><strong>${nome} concluíd${ehCiclo ? 'o' : 'a'} às ${autoFmtDt(p.fim_em)}</strong> (pedido de ${quando}${quem}) — ${partesTxt || 'sem resumo'}.<br><span style="font-size:12px;">${r.liberado ? 'Disparos liberados.' : 'Disparos NÃO liberados' + (r.motivos && r.motivos.length ? ': ' + r.motivos.map(autoEsc).join('; ') : '.')} Detalhes em Robô → Confrontos${r.csv ? ' · arquivo ' + autoEsc(r.csv) : ''}.</span></div>`; }
-  else if (p.estado === 'erro') { css = 'err'; html = `⛔ <div><strong>${nome} com erro</strong> (pedido de ${quando}${quem}${p.fim_em ? ', ' + autoFmtDt(p.fim_em) : ''}): ${autoEsc(p.erro || 'sem detalhe')}. Corrija e peça de novo.</div>`; }
-  els.forEach(el => { el.style.display = 'flex'; el.className = 'alert ' + css; el.innerHTML = html; });
-  if (vivo) v27Timer = setTimeout(v27Acompanhar, 10000);
-}
 
 /* ============================================================
    v2.9.0 — Recebimentos no caixa / PIX: última busca do robô no relatório Recebimentos do Questor
@@ -11261,134 +11196,10 @@ async function v27Acompanhar() {
 // v2.27.2: pagamento PARCIAL não é divergência. Em cada linha do relatório o Questor traz o saldo do título ANTES daquele pagamento ("receber")
 // e o valor pago ("recebido"); o app guarda o saldo que sobra. Por isso a conta é por TÍTULO (documento + cliente + vencimento), usando o
 // pagamento MAIS RECENTE: se "receber − recebido" ≈ parcela no app, todos os pagamentos do título já estão refletidos no saldo e ele sai de "a conferir".
-function v2272ChaveTitulo(c) { return [c.documento, c.cliente, c.vencimento].map(x => String(x == null ? '' : x)).join('|'); }
-function v2272SepararParciais(lista) {
-  const num = v => (v === null || v === undefined || v === '') ? NaN : Number(v);
-  const grupos = new Map();
-  (lista || []).forEach(c => { const k = v2272ChaveTitulo(c); if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(c); });
-  const parciais = [], chaves = new Set();
-  grupos.forEach((linhas, k) => {
-    const dtMax = linhas.reduce((m, c) => { const d = String(c.data_recebimento || ''); return d > m ? d : m; }, '');
-    const ult = linhas.filter(c => String(c.data_recebimento || '') === dtMax).find(c => {
-      const rec = num(c.receber), pg = num(c.recebido), app = num(c.valor_app);
-      return isFinite(rec) && isFinite(pg) && isFinite(app) && pg > 0 && rec > pg && Math.abs((rec - pg) - app) <= 0.05;
-    });
-    if (!ult) return;
-    chaves.add(k);
-    parciais.push({ documento: ult.documento, cliente: ult.cliente, vencimento: ult.vencimento, pagamentos: linhas.length,
-      pago: Math.round(linhas.reduce((s, c) => s + (num(c.recebido) || 0), 0) * 100) / 100,
-      saldo: Math.round((num(ult.receber) - num(ult.recebido)) * 100) / 100, valor_app: num(ult.valor_app), ultimo: dtMax });
-  });
-  return { conferir: (lista || []).filter(c => !chaves.has(v2272ChaveTitulo(c))), parciais };
-}
-async function v29RecebimentosCarregar() {
-  const el = document.getElementById('autoRecebimentos');
-  if (!el) return;
-  if (MODO_TESTE) { el.innerHTML = '<div class="sub">Indisponível no modo de teste local.</div>'; return; }
-  const dia = s => s ? String(s).slice(8, 10) + '/' + String(s).slice(5, 7) + '/' + String(s).slice(0, 4) : '—';
-  let e = null;
-  try {
-    const { data, error } = await supabaseClient.from('cob_automacao_execucoes').select('*')
-      .eq('tenant_id', tenantIdAtual).eq('etapa', 'recebimentos').order('iniciado_em', { ascending: false }).limit(1);
-    if (error) throw error;
-    e = (data || [])[0] || null;
-  } catch (err) { el.innerHTML = '<div class="alert err" style="display:flex;">✗ <div>' + autoEsc(err.message || err) + '</div></div>'; return; }
-  if (!e) { el.innerHTML = '<div class="sub">O robô ainda não buscou o relatório Recebimentos. Ele faz isso sozinho, depois do confronto, quando há parcelas "só no app" (robô v2.5.0 ou superior).</div>'; return; }
-  const r = e.resumo || {};
-  const periodo = r.periodo_inicio ? ` · período ${dia(r.periodo_inicio)} a ${dia(r.periodo_fim)}` : '';
-  if (e.status === 'erro') {
-    el.innerHTML = `<div class="alert err" style="display:flex;">⛔ <div><strong>Busca de ${autoFmtDt(e.iniciado_em)} falhou</strong>${periodo}: ${autoEsc(e.erro || 'sem detalhe')}.<br><span style="font-size:12px;">Nada foi baixado. As parcelas pagas no caixa/PIX continuam abertas no app até a próxima busca.</span></div></div>`;
-    return;
-  }
-  const sep = v2272SepararParciais(Array.isArray(r.lista_conferir) ? r.lista_conferir : []);   // v2.27.2: parciais já refletidos saem de "a conferir"
-  const conf = sep.conferir, parc = sep.parciais;
-  const baix = Array.isArray(r.lista_baixadas) ? r.lista_baixadas : [];
-  const idadeDias = Math.floor((Date.now() - new Date(e.iniciado_em).getTime()) / 864e5);
-  let html = `<div class="alert ${conf.length ? 'warn' : 'ok'}" style="display:flex;">${conf.length ? '⚠️' : '✅'} <div><strong>Última busca: ${autoFmtDt(e.iniciado_em)}</strong>${periodo}${e.arquivo ? ' · ' + autoEsc(e.arquivo) : ''}<br>
-    <b>${autoEsc(r.baixadas || 0)}</b> parcela(s) baixada(s) no app (${autoFmt(r.valor_recebido || 0)} recebidos) · <b>${conf.length}</b> a conferir${parc.length ? ` · <b>${parc.length}</b> com pagamento parcial já refletido` : ''} · ${autoEsc(r.ja_baixadas_no_app || 0)} que o app já tinha · ${autoEsc(r.fora_do_app || 0)} título(s) do Questor que não existem no app · ${autoEsc(r.linhas || 0)} recebimento(s) no relatório</div></div>`;
-  if (idadeDias >= 2) html += `<div class="sub" style="margin:6px 0;">⏱️ Esta lista é da busca de ${autoFmtDt(e.iniciado_em)} (há ${idadeDias} dias). O botão <b>↻ Atualizar</b> só relê a última busca do robô — não pede busca nova.</div>`;
-  if (conf.length) {
-    html += `<div class="sub" style="margin:8px 0 4px;"><b>A conferir</b> — o Questor registra recebimento, mas o robô não baixou porque não bate exatamente. Confira e, se for o caso, faça a baixa manual em Parcelas.</div>
-    <table><thead><tr><th>Documento</th><th>Cliente</th><th>Venc.</th><th style="text-align:right;">Parcela no app</th><th style="text-align:right;">Título no Questor</th><th style="text-align:right;">Recebido</th><th>Em</th><th>Por que não baixou</th></tr></thead>
-    <tbody>${conf.map(c => `<tr><td><b>${autoEsc(c.documento)}</b></td><td>${autoEsc(c.cliente || '')}</td><td>${dia(c.vencimento)}</td>
-      <td style="text-align:right;">${autoFmt(c.valor_app)}</td><td style="text-align:right;">${autoFmt(c.receber)}</td><td style="text-align:right;">${autoFmt(c.recebido)}</td>
-      <td>${dia(c.data_recebimento)}</td><td class="sub">${autoEsc(c.motivo || '')}</td></tr>`).join('')}</tbody></table>`;
-  }
-  if (parc.length) {   // v2.27.2
-    const nPag = parc.reduce((s, p) => s + p.pagamentos, 0);
-    html += `<details style="margin-top:10px;"><summary class="sub" style="cursor:pointer;"><b>${parc.length}</b> título(s) com pagamento parcial (${nPag} pagamento(s)) — o saldo no app já bate com o Questor — ver lista</summary>
-    <div class="sub" style="margin:6px 0 4px;">Não há o que baixar: o Questor registra cada pagamento parcial e o app guarda o saldo que sobrou. Só vale conferir se o "Saldo no Questor" ficar diferente da "Parcela no app".</div>
-    <table><thead><tr><th>Documento</th><th>Cliente</th><th>Venc.</th><th style="text-align:right;">Pagamentos</th><th style="text-align:right;">Pago</th><th style="text-align:right;">Saldo no Questor</th><th style="text-align:right;">Parcela no app</th><th>Último pagamento</th></tr></thead>
-    <tbody>${parc.map(p => `<tr><td><b>${autoEsc(p.documento)}</b></td><td>${autoEsc(p.cliente || '')}</td><td>${dia(p.vencimento)}</td>
-      <td style="text-align:right;">${p.pagamentos}</td><td style="text-align:right;">${autoFmt(p.pago)}</td><td style="text-align:right;">${autoFmt(p.saldo)}</td><td style="text-align:right;">${autoFmt(p.valor_app)}</td><td>${dia(p.ultimo)}</td></tr>`).join('')}</tbody></table></details>`;
-  }
-  if (baix.length) {
-    html += `<details style="margin-top:10px;"><summary class="sub" style="cursor:pointer;"><b>${baix.length}</b> parcela(s) baixada(s) nesta busca — ver lista</summary>
-    <table style="margin-top:6px;"><thead><tr><th>Documento</th><th>Cliente</th><th>Venc.</th><th style="text-align:right;">Parcela</th><th style="text-align:right;">Recebido</th><th>Em</th></tr></thead>
-    <tbody>${baix.map(b => `<tr><td><b>${autoEsc(b.documento)}</b></td><td>${autoEsc(b.cliente || '')}</td><td>${dia(b.vencimento)}</td>
-      <td style="text-align:right;">${autoFmt(b.valor)}</td><td style="text-align:right;">${autoFmt(b.recebido)}</td><td>${dia(b.data_recebimento)}</td></tr>`).join('')}</tbody></table></details>`;
-  }
-  el.innerHTML = html;
-}
 
 /* ============================================================
    v2.8.0 — Acesso ao Questor: senha do usuário do robô (cifrada no Vault; o app só vê os metadados)
    ============================================================ */
-async function v28SenhaCarregar() {
-  const el = document.getElementById('v28SenhaStatus'), form = document.getElementById('v28SenhaForm');
-  if (!el) return;
-  el.style.display = 'flex';
-  if (MODO_TESTE) { el.className = 'alert info'; el.innerHTML = '🔐 <div>Indisponível no modo de teste local.</div>'; if (form) form.style.display = 'none'; return; }
-  let m = null;
-  try { const { data, error } = await supabaseClient.rpc('cob_questor_senha_meta', { p_tenant_id: tenantIdAtual }); if (error) throw error; m = data || {}; }
-  catch (e) {
-    el.className = 'alert warn';
-    el.innerHTML = '⚠️ <div>Senha do Questor pelo app indisponível — rode a <code>migration_v2_8_0_senha_questor.sql</code> no Supabase. Até lá o robô usa a senha do cofre do Windows do servidor. <span style="font-size:12px;opacity:.8;">(' + autoEsc(e.message || String(e)) + ')</span></div>';
-    if (form) form.style.display = 'none';
-    return;
-  }
-  const diretor = perfilAtual === 'diretor';
-  if (form) form.style.display = diretor ? 'block' : 'none';
-  const rem = document.getElementById('v28BtnRemover'); if (rem) rem.style.display = m.definida ? '' : 'none';
-  const robo = m.robo_email ? '<b>' + autoEsc(m.robo_email) + '</b>' : 'o usuário do robô';
-  const soDir = diretor ? '' : ' Só o diretor define ou troca a senha.';
-  if (m.definida) {
-    el.className = 'alert ok';
-    el.innerHTML = `🔐 <div><strong>Senha definida no app</strong> em ${autoFmtDt(m.definida_em)}${m.por_email ? ' por ' + autoEsc(m.por_email) : ''}.<br><span style="font-size:12px;">${m.lida_em ? 'Última leitura pelo robô: ' + autoFmtDt(m.lida_em) + '.' : 'O robô ainda não leu esta senha — ele busca no início de cada ciclo ou teste de login.'} Fica cifrada; só ${robo} consegue ler e o app nunca a exibe.${soDir}</span></div>`;
-  } else {
-    el.className = 'alert info';
-    el.innerHTML = `🔐 <div><strong>Senha não definida no app</strong> — o robô usa a que está no cofre do Windows do servidor (keyring ArteconRobo / COB_QUESTOR_SENHA).<br><span style="font-size:12px;">Definindo aqui, a senha fica cifrada e só ${robo} consegue ler.${soDir}</span></div>`;
-  }
-}
-async function v28SenhaSalvar() {
-  if (!v259SoDiretor('Definir a senha do Questor')) return;
-  const a = document.getElementById('v28Senha'), b = document.getElementById('v28Senha2');
-  const senha = a.value;
-  if (!senha) { mostrarToast('Digite a senha do usuário do robô no Questor.'); a.focus(); return; }
-  if (senha !== b.value) { mostrarToast('As duas digitações da senha não são iguais.'); b.focus(); return; }
-  if (senha !== senha.trim() && !confirm('A senha começa ou termina com espaço. É isso mesmo?')) return;
-  const btn = document.getElementById('v28BtnSalvar'); if (btn) btn.disabled = true;
-  try {
-    const { error } = await supabaseClient.rpc('cob_questor_senha_set', { p_tenant_id: tenantIdAtual, p_senha: senha });
-    if (error) throw error;
-    a.value = ''; b.value = '';
-    mostrarToast('Senha gravada. Use "Testar login no Questor" para conferir.');
-  } catch (e) {
-    const m = e.message || String(e);
-    mostrarToast(/cob_questor_senha_set/.test(m) ? 'Rode a migration v2.8.0 antes (função cob_questor_senha_set não existe).' : 'Não foi possível gravar a senha: ' + m);
-  } finally { if (btn) btn.disabled = false; }
-  v28SenhaCarregar();
-}
-async function v28SenhaRemover() {
-  if (!v259SoDiretor('Remover a senha do Questor')) return;
-  if (!confirm('Remover a senha do Questor gravada no app?\n\nO robô volta a usar a senha que está no cofre do Windows do servidor.')) return;
-  try {
-    const { error } = await supabaseClient.rpc('cob_questor_senha_set', { p_tenant_id: tenantIdAtual, p_senha: '' });
-    if (error) throw error;
-    mostrarToast('Senha removida do app.');
-  } catch (e) { mostrarToast('Não foi possível remover: ' + (e.message || String(e))); }
-  v28SenhaCarregar();
-}
 
 /* ---------- Relatórios ---------- */
 let v26Rel = null;
@@ -11469,21 +11280,21 @@ function v26RelCalcular(d) {
   });
   // aging
   const faixas = [{ k: '1–30 dias', de: 1, ate: 30, cor: '#FFE45A' }, { k: '31–60 dias', de: 31, ate: 60, cor: '#F7A928' }, { k: '61–90 dias', de: 61, ate: 90, cor: '#FF6A70' }, { k: 'Acima de 90', de: 91, ate: 1e9, cor: '#E3262E' }];
-  faixas.forEach(f => { f.valor = 0; f.qtd = 0; f.clientes = new Set(); });
+  faixas.forEach(f => { f.valor = 0; f.qtd = 0; f.clientes = new Set(); f.itens = []; });
   const porCliente = {};
   d.abertas.forEach(p => {
     const dias = Number(p.dias_atraso) || 0, v = Number(p.valor_atualizado != null ? p.valor_atualizado : p.valor_original) || 0;
-    const f = faixas.find(x => dias >= x.de && dias <= x.ate) || faixas[0]; f.valor += v; f.qtd++; f.clientes.add(p.cliente_id);
+    const f = faixas.find(x => dias >= x.de && dias <= x.ate) || faixas[0]; f.valor += v; f.qtd++; f.clientes.add(p.cliente_id); f.itens.push(p);
     const c = porCliente[p.cliente_id] = porCliente[p.cliente_id] || { id: p.cliente_id, nome: p.razao_social, valor: 0, qtd: 0, dias: 0 };
     c.valor += v; c.qtd++; if (dias > c.dias) c.dias = dias;
   });
   const carteira = faixas.reduce((s, f) => s + f.valor, 0), clientesAtraso = Object.keys(porCliente).length;
   // efetividade: cliente pagou algo em até 7/15/30 dias após o envio
-  const jan = [7, 15, 30], ef = { total: 0, j: [0, 0, 0], canal: { email: { n: 0, j: [0, 0, 0] }, whatsapp: { n: 0, j: [0, 0, 0] } } };
+  const jan = [7, 15, 30], ef = { total: 0, j: [0, 0, 0], lista: [[], [], []], canal: { email: { n: 0, j: [0, 0, 0] }, whatsapp: { n: 0, j: [0, 0, 0] } } };
   d.eventos.forEach(e => {
     const dt = String(e.criado_em).slice(0, 10), pg = (pagosCliente[e.cliente_id] || []).filter(x => x > dt), canal = e.tipo === 'whatsapp_enviado' ? 'whatsapp' : 'email';
     ef.total++; ef.canal[canal].n++;
-    jan.forEach((j, i) => { const lim = v23DataLocal(new Date(new Date(dt + 'T00:00:00').getTime() + j * 86400000)); if (pg.some(x => x <= lim)) { ef.j[i]++; ef.canal[canal].j[i]++; } });
+    jan.forEach((j, i) => { const lim = v23DataLocal(new Date(new Date(dt + 'T00:00:00').getTime() + j * 86400000)); if (pg.some(x => x <= lim)) { ef.j[i]++; ef.canal[canal].j[i]++; ef.lista[i].push({ clienteId: e.cliente_id, canal, quando: e.criado_em, pagou: pg.filter(x => x <= lim).sort()[0] }); } });
   });
   // promessas
   const pr = { cumpridas: 0, quebradas: 0, abertas: 0 };
@@ -11509,7 +11320,7 @@ function v26RelCalcular(d) {
   const formas = { email: 0, whatsapp: 0, ambos: 0, semForma: 0, naoNotificar: 0 };
   d.clientes.forEach(c => { if (!emAtraso.has(c.id)) return; if (c.nao_notificar) formas.naoNotificar++; if (c.forma_envio === 'ambos') formas.ambos++; else if (c.forma_envio === 'whatsapp') formas.whatsapp++; else if (c.forma_envio === 'email') formas.email++; else formas.semForma++; });
   const recTotal = rec.reduce((a, b) => a + b, 0), novoTotal = novo.reduce((a, b) => a + b, 0);
-  return { novo, novoQ, rec, recQ, pagosPrazo, faixas, carteira, clientesAtraso, ef, jan, pr, ac, lig, top, ultEnvio, ultLig, cli, atrasoMedio: atrasoN ? atrasoDias / atrasoN : null, atrasoN,
+  return { novo, novoQ, rec, recQ, pagosPrazo, pagoPorParcela, faixas, carteira, clientesAtraso, ef, jan, pr, ac, lig, top, ultEnvio, ultLig, cli, atrasoMedio: atrasoN ? atrasoDias / atrasoN : null, atrasoN,
     recTotal, novoTotal, taxa: (recTotal + carteira) ? recTotal / (recTotal + carteira) : null, comEmail: comEmail.size, comZap: comZap.size, comTel: comTel.size, semContato: [...emAtraso].filter(id => !comEmail.has(id) && !comTel.has(id)).length, envios, formas, emAtraso: emAtraso.size };
 }
 /* gráfico de barras (agrupadas) em SVG, no estilo do painel */
@@ -11521,13 +11332,104 @@ function v26Barras(labels, series, opts = {}) {
   let out = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${autoEsc(opts.aria || '')}"><g stroke="rgba(255,255,255,.07)">` +
     [0.25, 0.5, 0.75, 1].map(f => `<line x1="${padL}" y1="${y(max * f).toFixed(1)}" x2="${W - padR}" y2="${y(max * f).toFixed(1)}"/>`).join('') + '</g>';
   out += [0.5, 1].map(f => `<text x="${padL}" y="${(y(max * f) - 3).toFixed(1)}" fill="rgba(255,255,255,.35)" font-size="10">${autoEsc(fmt(max * f))}</text>`).join('');
+  const clk = (i, k) => opts.click ? ` onclick="v2280Clique('${opts.click}',${i},${k})"` : '';   // v2.28.0: opts.click = chave fixa do gráfico
   labels.forEach((lb, i) => {
     const x0 = padL + i * grupo + (grupo - (bw * g + gap * (g - 1))) / 2;
+    if (opts.click) out += `<rect class="clicavel" x="${(padL + i * grupo).toFixed(1)}" y="${padT}" width="${grupo.toFixed(1)}" height="${H - padT - padB}" fill="transparent"${clk(i, -1)}/>`;
     series.forEach((s, k) => { const v = s.valores[i] || 0, yy = y(v), x = x0 + k * (bw + gap);
-      out += `<rect class="bar" x="${x.toFixed(1)}" y="${yy.toFixed(1)}" width="${bw.toFixed(1)}" height="${(H - padB - yy).toFixed(1)}" rx="4" fill="${s.cores ? s.cores[i] : s.cor}"><title>${autoEsc(lb + ' · ' + s.nome + ': ' + fmt(v) + (s.extra ? ' · ' + s.extra[i] : ''))}</title></rect>`; });
+      out += `<rect class="bar${opts.click ? ' clicavel' : ''}"${clk(i, k)} x="${x.toFixed(1)}" y="${yy.toFixed(1)}" width="${bw.toFixed(1)}" height="${(H - padB - yy).toFixed(1)}" rx="4" fill="${s.cores ? s.cores[i] : s.cor}"><title>${autoEsc(lb + ' · ' + s.nome + ': ' + fmt(v) + (s.extra ? ' · ' + s.extra[i] : ''))}</title></rect>`; });
     if (!opts.passo || i % opts.passo === 0) out += `<text x="${(padL + i * grupo + grupo / 2).toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="rgba(255,255,255,.55)" font-size="11">${autoEsc(lb)}</text>`;   // v2.12.0: opts.passo
   });
   return out + '</svg>';
+}
+/* ── v2.28.0: gráficos clicáveis — clicar numa barra mostra, logo abaixo, a lista dos dados do gráfico ── */
+var V2280 = { h: {}, det: {} };
+const V2280_DICA = '<div class="v2280-dica">👆 Clique numa barra para ver, logo abaixo, a lista dos dados que formam aquele valor.</div>';
+function v2280Clique(key, i, s) { const f = V2280.h[key]; if (typeof f === 'function') { try { f(i, s); } catch (e) { console.error('[gráfico v2.28.0]', e); } } }
+// coluna de dinheiro com total no rodapé
+function v2280ColM(t, f) { return { t, num: true, money: true, soma: true, n: f, v: f, h: r => autoFmt(f(r)) }; }
+function v2280Card(t, sub, html) { return `<div class="card" style="margin:0;"><h3 style="margin:0 0 6px;font-size:14px;">${t}<span style="display:block;font-size:13px;color:var(--desc);font-weight:500;">${sub}</span></h3>${html}</div>`; }
+// barras horizontais clicáveis (itens: {nome, v, sub, cor}); a chave é uma constante do código
+function v2280BarrasH(itens, key, cor) {
+  const max = Math.max(1, ...itens.map(x => x.v));
+  return itens.map((c, i) => `<div class="v2280-hb" role="button" tabindex="0" onclick="v2280Clique('${key}',${i},0)" onkeydown="if(event.key==='Enter')v2280Clique('${key}',${i},0)">
+    <div><div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${autoEsc(c.nome)}">${autoEsc(c.nome)} <span class="sub">· ${autoEsc(c.sub || '')}</span></div>
+    <div style="height:6px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:3px;"><div style="height:6px;border-radius:3px;background:${c.cor || cor};width:${(c.v / max * 100).toFixed(1)}%"></div></div></div>
+    <div class="num" style="text-align:right;"><b>${autoFmt(c.v)}</b></div></div>`).join('');
+}
+function v2280Detalhe(elId, titulo, colunas, rows, opts = {}) {
+  const el = document.getElementById(elId); if (!el) return;
+  const E = autoEsc, MAX = opts.max || 300;
+  V2280.det[elId] = { titulo, colunas, rows };
+  const th = colunas.map(c => `<th${c.num ? ' class="num"' : ''}>${E(c.t)}</th>`).join('');
+  const tr = rows.slice(0, MAX).map(r => '<tr>' + colunas.map(c => `<td${c.num ? ' class="num"' : ''}>${c.h ? c.h(r) : E(c.v(r))}</td>`).join('') + '</tr>').join('');
+  const rod = colunas.some(c => c.soma) ? '<tfoot><tr>' + colunas.map((c, k) => k === 0 ? `<td><b>Total · ${rows.length} registro(s)</b></td>`
+    : c.soma ? `<td class="num"><b>${autoFmt(rows.reduce((t, r) => t + (Number(c.n(r)) || 0), 0))}</b></td>` : '<td></td>').join('') + '</tr></tfoot>' : '';
+  el.innerHTML = `<div class="v2280-det"><div class="v2280-det-h"><div><b>${E(titulo)}</b> <span class="sub">· ${rows.length} registro(s)</span></div>
+    <div class="page-actions"><button class="btn sm" type="button" onclick="v2280DetCsv('${elId}')">⬇ Exportar CSV</button><button class="btn sm" type="button" onclick="v2280DetFechar('${elId}')">✕ Fechar</button></div></div>
+    ${rows.length ? `<div style="overflow:auto;max-height:440px;"><table class="v26-tab"><thead><tr>${th}</tr></thead><tbody>${tr}</tbody>${rod}</table></div>
+      ${rows.length > MAX ? `<div class="sub" style="margin-top:6px;">Mostrando ${MAX} de ${rows.length}. O CSV traz todos.</div>` : ''}` : '<div class="sub" style="padding:6px 0;">Nada para mostrar nesta barra.</div>'}</div>`;
+  el.style.display = '';
+  try { el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { /* sem rolagem suave */ }
+}
+function v2280DetFechar(elId) { const el = document.getElementById(elId); if (el) { el.style.display = 'none'; el.innerHTML = ''; } delete V2280.det[elId]; }
+function v2280DetCsv(elId) {
+  const D = V2280.det[elId]; if (!D || !D.rows.length) { mostrarToast('Não há dados para exportar.'); return; }
+  const c = v => icCsvCampo(v), val = (col, r) => { const x = col.v(r); return col.money ? Number(x || 0).toFixed(2).replace('.', ',') : x; };
+  const L = ['\uFEFFCOBRANÇA PRO — ' + D.titulo + ';' + new Date().toLocaleString('pt-BR'), '', D.colunas.map(k => k.t).join(';')];
+  D.rows.forEach(r => L.push(D.colunas.map(k => c(val(k, r))).join(';')));
+  icDownload('cobranca-pro-' + D.titulo.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/gi, '-').toLowerCase().replace(/^-|-$/g, '').slice(0, 60) + '-' + hojeLocal() + '.csv', L.join('\r\n'));
+}
+// faixas de atraso usadas nos gráficos de boletos (abertos e por cliente)
+const V2280_FX = [['A vencer', l => !l.atraso, '#18B7F0'], ['1–30 dias', l => l.atraso && l.dias <= 30, '#FFE45A'], ['31–60', l => l.atraso && l.dias > 30 && l.dias <= 60, '#F7A928'],
+  ['61–90', l => l.atraso && l.dias > 60 && l.dias <= 90, '#EE6A22'], ['+90 dias', l => l.atraso && l.dias > 90, '#E3262E']];
+// lista de boletos (abertos e por cliente)
+function v2280BoletosLista(elId, titulo, ls) {
+  const sit = l => l.atraso ? l.dias + ' dia(s) em atraso' : l.dias === 0 ? 'vence hoje' : 'vence em ' + l.dias + ' dia(s)';
+  v2280Detalhe(elId, titulo, [
+    { t: 'Cliente', v: l => l.cliente, h: l => '<b>' + autoEsc(l.cliente) + '</b>' },
+    { t: 'Número', v: l => l.numero },
+    { t: 'Vencimento', v: l => autoFmtData(l.venc) },
+    { t: 'Situação', v: sit, h: l => `<span class="badge ${l.atraso ? 'err' : l.dias === 0 ? 'warn' : 'info'}">${autoEsc(sit(l))}</span>` },
+    v2280ColM('Valor original', l => l.original), v2280ColM('Valor atualizado', l => l.atualizado)
+  ], ls.slice().sort((a, b) => b.atualizado - a.atualizado));
+}
+function v2280GerCliques(d, r, rot) {
+  const nome = id => (r.cli[id] && r.cli[id].razao_social) || '—', dia = v => (v ? v212DataBr(String(v).slice(0, 10)) : '—');
+  V2280.h.ger_mensal = (i, s) => {
+    const m = d.meses[i], linhas = [];
+    if (s !== 1) d.parcelas.forEach(p => {
+      if (String(p.data_vencimento).slice(0, 7) !== m) return;
+      const pago = r.pagoPorParcela.get(p.id);
+      if ((p.status === 'aberta' && p.data_vencimento < d.hojeISO) || (pago && pago > p.data_vencimento))
+        linhas.push({ tipo: 'Novo atraso', cliente: nome(p.cliente_id), venc: p.data_vencimento, pago: pago || '', valor: Number(p.valor_original) || 0, obs: pago ? 'paga depois do vencimento' : 'ainda em aberto' });
+    });
+    if (s !== 0) d.pagamentos.forEach(g => {
+      const par = g.cob_parcelas || {};
+      if (String(g.data_recebimento).slice(0, 7) === m && par.data_vencimento && g.data_recebimento > par.data_vencimento)
+        linhas.push({ tipo: 'Recuperado', cliente: nome(par.cliente_id), venc: par.data_vencimento, pago: g.data_recebimento, valor: Number(g.valor_recebido) || 0, obs: 'pagamento de parcela vencida' });
+    });
+    v2280Detalhe('v2280GerDet1', (s === 0 ? 'Novo atraso' : s === 1 ? 'Recuperado' : 'Novo atraso e recuperado') + ' em ' + rot[i], [
+      { t: 'Tipo', v: x => x.tipo }, { t: 'Cliente', v: x => x.cliente, h: x => '<b>' + autoEsc(x.cliente) + '</b>' },
+      { t: 'Vencimento', v: x => dia(x.venc) }, { t: 'Pago em', v: x => dia(x.pago) }, { t: 'Situação', v: x => x.obs }, v2280ColM('Valor', x => x.valor)
+    ], linhas.sort((a, b) => b.valor - a.valor));
+  };
+  V2280.h.ger_aging = (i) => {
+    const f = r.faixas[i];
+    v2280Detalhe('v2280GerDet1', 'Parcelas em atraso: ' + f.k, [
+      { t: 'Cliente', v: x => x.razao_social || nome(x.cliente_id), h: x => '<b>' + autoEsc(x.razao_social || nome(x.cliente_id)) + '</b>' },
+      { t: 'Vencimento', v: x => dia(x.data_vencimento) }, { t: 'Dias de atraso', v: x => Number(x.dias_atraso) || 0, num: true },
+      v2280ColM('Valor original', x => Number(x.valor_original) || 0), v2280ColM('Valor atualizado', x => Number(x.valor_atualizado != null ? x.valor_atualizado : x.valor_original) || 0)
+    ], f.itens.slice().sort((a, b) => (Number(b.valor_atualizado) || 0) - (Number(a.valor_atualizado) || 0)));
+  };
+  V2280.h.ger_efet = (i) => {
+    const j = r.jan[i];
+    v2280Detalhe('v2280GerDet2', 'Cobranças seguidas de pagamento em até ' + j + ' dias', [
+      { t: 'Cliente', v: x => nome(x.clienteId), h: x => '<b>' + autoEsc(nome(x.clienteId)) + '</b>' }, { t: 'Forma', v: x => (x.canal === 'whatsapp' ? 'WhatsApp' : 'E-mail') },
+      { t: 'Cobrança enviada em', v: x => dia(x.quando) }, { t: '1º pagamento depois', v: x => dia(x.pagou) }
+    ], r.ef.lista[i].slice().sort((a, b) => (a.quando < b.quando ? 1 : -1)));
+  };
+  v2280DetFechar('v2280GerDet1'); v2280DetFechar('v2280GerDet2');
 }
 function v26RelDesenhar(d, r) {
   const brl = v => 'R$ ' + Number(v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -11537,12 +11439,13 @@ function v26RelDesenhar(d, r) {
     <div class="card"><div class="lb">Recuperado no período</div><div class="vl" style="color:#7FD6F7">${v23Brl0(r.recTotal)}</div><div class="ft">${r.recQ.reduce((a, b) => a + b, 0)} pagamento(s) de parcelas vencidas</div></div>
     <div class="card"><div class="lb">Taxa de recuperação</div><div class="vl">${r.taxa == null ? '—' : Math.round(r.taxa * 100) + '%'}</div><div class="ft">recuperado ÷ (recuperado + carteira em atraso)</div></div>
     <div class="card"><div class="lb">Atraso médio dos pagamentos</div><div class="vl">${r.atrasoMedio == null ? '—' : Math.round(r.atrasoMedio) + ' dias'}</div><div class="ft">${r.atrasoN} pagamento(s) após o vencimento</div></div>`;
-  document.getElementById('v26RelMensal').innerHTML = v26Barras(rot, [{ nome: 'Novo atraso', cor: '#E3262E', valores: r.novo, extra: r.novoQ.map(q => q + ' parcela(s)') }, { nome: 'Recuperado', cor: '#18B7F0', valores: r.rec, extra: r.recQ.map(q => q + ' pagamento(s)') }], { aria: 'Novo atraso e recuperado por mês' });
+  document.getElementById('v26RelMensal').innerHTML = v26Barras(rot, [{ nome: 'Novo atraso', cor: '#E3262E', valores: r.novo, extra: r.novoQ.map(q => q + ' parcela(s)') }, { nome: 'Recuperado', cor: '#18B7F0', valores: r.rec, extra: r.recQ.map(q => q + ' pagamento(s)') }], { aria: 'Novo atraso e recuperado por mês', click: 'ger_mensal' });
   document.getElementById('v26RelMensalFx').innerHTML = `<span>Novo atraso no período <b style="color:#FF6A70">${brl(r.novoTotal)}</b></span><span>Recuperado <b style="color:#7FD6F7">${brl(r.recTotal)}</b></span><span>Pago no prazo <b>${brl(r.pagosPrazo.reduce((a, b) => a + b, 0))}</b></span><span class="sub">Mês corrente ainda em andamento.</span>`;
-  document.getElementById('v26RelAging').innerHTML = v26Barras(r.faixas.map(f => f.k), [{ nome: 'Valor atualizado', cor: '#F7A928', cores: r.faixas.map(f => f.cor), valores: r.faixas.map(f => f.valor), extra: r.faixas.map(f => f.qtd + ' parcela(s) · ' + f.clientes.size + ' cliente(s)') }], { aria: 'Carteira por faixa de atraso' });
+  document.getElementById('v26RelAging').innerHTML = v26Barras(r.faixas.map(f => f.k), [{ nome: 'Valor atualizado', cor: '#F7A928', cores: r.faixas.map(f => f.cor), valores: r.faixas.map(f => f.valor), extra: r.faixas.map(f => f.qtd + ' parcela(s) · ' + f.clientes.size + ' cliente(s)') }], { aria: 'Carteira por faixa de atraso', click: 'ger_aging' });
   document.getElementById('v26RelAgingFx').innerHTML = r.faixas.map(f => `<span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${f.cor};margin-right:6px;vertical-align:middle"></i>${f.k} <b>${v23Brl0(f.valor)}</b> · ${f.qtd} parc. · ${r.carteira ? Math.round(f.valor / r.carteira * 100) : 0}%</span>`).join('');
+  v2280GerCliques(d, r, rot);
   const pc = (a, b) => b ? Math.round(a / b * 100) : 0;
-  document.getElementById('v26RelEfet').innerHTML = r.ef.total ? v26Barras(r.jan.map(j => 'até ' + j + ' dias'), [{ nome: 'Pagaram após a cobrança', cor: '#39D09A', valores: r.ef.j.map(x => pc(x, r.ef.total)), extra: r.ef.j.map(x => x + ' de ' + r.ef.total) }], { fmt: v => Math.round(v) + '%', aria: 'Efetividade das notificações' })
+  document.getElementById('v26RelEfet').innerHTML = r.ef.total ? v26Barras(r.jan.map(j => 'até ' + j + ' dias'), [{ nome: 'Pagaram após a cobrança', cor: '#39D09A', valores: r.ef.j.map(x => pc(x, r.ef.total)), extra: r.ef.j.map(x => x + ' de ' + r.ef.total) }], { fmt: v => Math.round(v) + '%', aria: 'Efetividade das notificações', click: 'ger_efet' })
     : '<div class="v24-vazio">Nenhuma cobrança enviada no período.</div>';
   document.getElementById('v26RelEfetFx').innerHTML = `<span>Cobranças enviadas <b>${r.ef.total}</b></span><span>E-mail <b>${r.ef.canal.email.n}</b>${r.ef.canal.email.n ? ' · ' + pc(r.ef.canal.email.j[2], r.ef.canal.email.n) + '% pagam em 30 dias' : ''}</span><span>WhatsApp <b>${r.ef.canal.whatsapp.n}</b>${r.ef.canal.whatsapp.n ? ' · ' + pc(r.ef.canal.whatsapp.j[2], r.ef.canal.whatsapp.n) + '% pagam em 30 dias' : ''}</span>`;
   const promTot = r.pr.cumpridas + r.pr.quebradas + r.pr.abertas;
@@ -11687,6 +11590,7 @@ async function v211Carregar() {
   if (de && ate && de > ate) { corpo.innerHTML = '<div class="sub" style="color:var(--err)">A data inicial é maior que a final.</div>'; return; }
   const hoje = hojeLocal();
   corpo.innerHTML = '<div class="sub">Carregando…</div>';
+  const topoCarga = document.getElementById('v2280AbTopo'); if (topoCarga) topoCarga.innerHTML = '<div class="sub">Carregando…</div>';   // v2.28.0
   try {
     const [abertas, enc] = await Promise.all([
       v23Paginar(() => {
@@ -11751,34 +11655,39 @@ function v2130AbDesenhar() {   // v2.13.0
       </tbody><tfoot><tr><td colspan="4"><b>Total · ${linhas.length} boleto(s)</b></td><td class="num"><b>${autoFmt(soma(linhas, 'original'))}</b></td><td class="num"><b>${autoFmt(soma(linhas, 'atualizado'))}</b></td></tr></tfoot></table></div>
       ${linhas.length > MAX ? `<div class="sub" style="margin-top:6px;">Mostrando os ${MAX} primeiros por vencimento. O CSV traz todos os ${linhas.length}.</div>` : ''}`
       : '<div class="sub" style="padding:6px 0 4px;">Nenhum boleto em aberto com esse filtro.</div>';
-    corpo.innerHTML = kpis + v2130AbGraficos(linhas) + tabela;
+    const topo = document.getElementById('v2280AbTopo');   // v2.28.0: indicadores e gráficos primeiro; a lista fica abaixo
+    if (topo) topo.innerHTML = kpis + (linhas.length ? V2280_DICA : '') + v2130AbGraficos(linhas);
+    v2280DetFechar('v2280AbDet');
+    corpo.innerHTML = tabela;
     sub.textContent = `${rotSit} · ${rotPer}${filtros ? ' · ' + filtros : ''} · ${linhas.length} de ${base.linhas.length} boleto(s) · gerado em ${new Date().toLocaleString('pt-BR')}`;
 }
 // v2.13.0: gráficos dos boletos filtrados — faixa de atraso, mês de vencimento, maiores clientes e faixa de valor
 function v2130AbGraficos(linhas) {
   if (!linhas.length) return '';
-  const card = (t, sub, html) => `<div class="card" style="margin:0;"><h3 style="margin:0 0 6px;font-size:14px;">${t}<span style="display:block;font-size:12px;color:var(--muted);font-weight:500;">${sub}</span></h3>${html}</div>`;
-  const FX = [['A vencer', l => !l.atraso, '#18B7F0'], ['1–30 dias', l => l.atraso && l.dias <= 30, '#FFE45A'], ['31–60', l => l.atraso && l.dias > 30 && l.dias <= 60, '#F7A928'],
-    ['61–90', l => l.atraso && l.dias > 60 && l.dias <= 90, '#EE6A22'], ['+90 dias', l => l.atraso && l.dias > 90, '#E3262E']];
+  const card = v2280Card;
+  const FX = V2280_FX;
   const fx = FX.map(([n, f]) => { const g = linhas.filter(f); return { n, v: g.reduce((s, l) => s + l.atualizado, 0), q: g.length }; });
-  const g1 = v26Barras(fx.map(x => x.n), [{ nome: 'Valor', cores: FX.map(x => x[2]), cor: '#F7A928', valores: fx.map(x => x.v), extra: fx.map(x => x.q + ' boleto(s)') }], { aria: 'Boletos por faixa de atraso', h: 190 });
+  const g1 = v26Barras(fx.map(x => x.n), [{ nome: 'Valor', cores: FX.map(x => x[2]), cor: '#F7A928', valores: fx.map(x => x.v), extra: fx.map(x => x.q + ' boleto(s)') }], { aria: 'Boletos por faixa de atraso', h: 190, click: 'ab_fx' });
   const meses = [...new Set(linhas.map(l => l.venc.slice(0, 7)))].sort(), ult = meses.slice(-12);
   const mAt = ult.map(m => linhas.filter(l => l.atraso && l.venc.slice(0, 7) === m).reduce((s, l) => s + l.atualizado, 0));
   const mAv = ult.map(m => linhas.filter(l => !l.atraso && l.venc.slice(0, 7) === m).reduce((s, l) => s + l.atualizado, 0));
   const g2 = `<div class="v24-leg"><span><i style="background:#E3262E"></i>Em atraso</span><span><i style="background:#18B7F0"></i>A vencer</span></div>`
-    + v26Barras(ult.map(v26MesRot), [{ nome: 'Em atraso', cor: '#E3262E', valores: mAt }, { nome: 'A vencer', cor: '#18B7F0', valores: mAv }], { aria: 'Boletos por mês de vencimento', h: 190 });
-  const porCli = {}; linhas.forEach(l => { const c = porCli[l.clienteId || l.cliente] || (porCli[l.clienteId || l.cliente] = { nome: l.cliente, v: 0, q: 0 }); c.v += l.atualizado; c.q++; });
-  const top = Object.values(porCli).sort((a, b) => b.v - a.v).slice(0, 10), maxC = Math.max(1, ...top.map(c => c.v));
-  const g3 = top.map(c => `<div style="display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center;margin:5px 0;font-size:12.5px;">
-    <div><div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${autoEsc(c.nome)}">${autoEsc(c.nome)} <span class="sub">· ${c.q}</span></div>
-    <div style="height:6px;border-radius:3px;background:rgba(255,255,255,.07);margin-top:3px;"><div style="height:6px;border-radius:3px;background:#E3262E;width:${(c.v / maxC * 100).toFixed(1)}%"></div></div></div>
-    <div class="num" style="text-align:right;"><b>${autoFmt(c.v)}</b></div></div>`).join('');
+    + v26Barras(ult.map(v26MesRot), [{ nome: 'Em atraso', cor: '#E3262E', valores: mAt }, { nome: 'A vencer', cor: '#18B7F0', valores: mAv }], { aria: 'Boletos por mês de vencimento', h: 190, click: 'ab_mes' });
+  const porCli = {}; linhas.forEach(l => { const c = porCli[l.clienteId || l.cliente] || (porCli[l.clienteId || l.cliente] = { nome: l.cliente, v: 0, q: 0, ls: [] }); c.v += l.atualizado; c.q++; c.ls.push(l); });
+  const top = Object.values(porCli).sort((a, b) => b.v - a.v).slice(0, 10);
+  const g3 = v2280BarrasH(top.map(c => ({ nome: c.nome, v: c.v, sub: c.q + ' boleto(s)' })), 'ab_cli', '#E3262E');
   const FV = [['até R$ 500', 0, 500], ['500–1 mil', 500, 1000], ['1–5 mil', 1000, 5000], ['5–10 mil', 5000, 10000], ['+10 mil', 10000, Infinity]];
-  const fv = FV.map(([n, a, b]) => { const g = linhas.filter(l => l.atualizado > a && l.atualizado <= b || (a === 0 && l.atualizado <= b)); return { n, q: g.length, v: g.reduce((s, l) => s + l.atualizado, 0) }; });
-  const g4 = v26Barras(fv.map(x => x.n), [{ nome: 'Boletos', cor: '#A78BFA', valores: fv.map(x => x.q), extra: fv.map(x => autoFmt(x.v)) }], { fmt: v => String(Math.round(v)), aria: 'Boletos por faixa de valor', h: 190 });
+  const noFv = ([n, a, b]) => (l => l.atualizado > a && l.atualizado <= b || (a === 0 && l.atualizado <= b));
+  const fv = FV.map(f => { const g = linhas.filter(noFv(f)); return { n: f[0], q: g.length, v: g.reduce((s, l) => s + l.atualizado, 0) }; });
+  const g4 = v26Barras(fv.map(x => x.n), [{ nome: 'Boletos', cor: '#A78BFA', valores: fv.map(x => x.q), extra: fv.map(x => autoFmt(x.v)) }], { fmt: v => String(Math.round(v)), aria: 'Boletos por faixa de valor', h: 190, click: 'ab_val' });
+  V2280.h.ab_fx = i => v2280BoletosLista('v2280AbDet', 'Boletos — faixa de atraso: ' + FX[i][0], linhas.filter(FX[i][1]));
+  V2280.h.ab_mes = (i, s) => v2280BoletosLista('v2280AbDet', 'Boletos com vencimento em ' + v26MesRot(ult[i]) + (s === 0 ? ' · em atraso' : s === 1 ? ' · a vencer' : ''),
+    linhas.filter(l => l.venc.slice(0, 7) === ult[i] && (s === 0 ? l.atraso : s === 1 ? !l.atraso : true)));
+  V2280.h.ab_cli = i => v2280BoletosLista('v2280AbDet', 'Boletos de ' + top[i].nome, top[i].ls);
+  V2280.h.ab_val = i => v2280BoletosLista('v2280AbDet', 'Boletos — faixa de valor: ' + FV[i][0], linhas.filter(noFv(FV[i])));
   return `<div class="v2130-graf">${card('Por faixa de atraso', 'valor atualizado (com multa e juros nos vencidos)', '<div class="v26-chart">' + g1 + '</div>')}
     ${card('Por mês de vencimento', 'últimos 12 meses com boletos no filtro', '<div class="v26-chart">' + g2 + '</div>')}
-    ${card('Maiores clientes', '10 maiores saldos no filtro', g3)}
+    ${card('Maiores clientes', '10 maiores saldos no filtro — clique para ver os boletos', g3)}
     ${card('Por faixa de valor', 'quantidade de boletos', '<div class="v26-chart">' + g4 + '</div>')}</div>`;
 }
 function v211Csv() {
@@ -11867,6 +11776,17 @@ function v2250CliDesenhar() {
         <table class="v26-tab"><thead><tr><th>Título</th><th>Vencimento</th><th>Situação</th><th class="num">Valor original</th><th class="num">Multa + juros</th><th class="num">Valor atualizado</th></tr></thead><tbody>${linhas}</tbody>
         <tfoot><tr><td colspan="3"><b>Subtotal · ${g.itens.length} boleto(s)</b></td><td class="num"><b>${autoFmt(g.orig)}</b></td><td class="num"><b>${autoFmt(g.v + g.a - g.orig)}</b></td><td class="num"><b>${autoFmt(g.v + g.a)}</b></td></tr></tfoot></table></div></details>`;
   };
+  // v2.28.0: gráficos no topo da aba; clicar numa barra lista os boletos abaixo
+  const gr = document.getElementById('v2280CliGraf');
+  if (gr) {
+    const topT = L.slice().sort((a, b) => (b.v + b.a) - (a.v + a.a)).slice(0, 10), FX = V2280_FX;
+    const fx = FX.map(([n, f]) => { const g = itens.filter(f); return { n, v: g.reduce((t, l) => t + l.atualizado, 0), q: g.length }; });
+    V2280.h.cli_top = i => v2280BoletosLista('v2280CliDet', 'Boletos de ' + topT[i].nome, topT[i].itens);
+    V2280.h.cli_fx = i => v2280BoletosLista('v2280CliDet', 'Boletos — faixa de atraso: ' + FX[i][0], itens.filter(FX[i][1]));
+    gr.innerHTML = itens.length ? V2280_DICA + `<div class="v2130-graf">${v2280Card('Maiores clientes', '10 maiores saldos — clique para ver os boletos', v2280BarrasH(topT.map(g => ({ nome: g.nome, v: g.v + g.a, sub: g.itens.length + ' boleto(s)' })), 'cli_top', '#E3262E'))}
+      ${v2280Card('Por faixa de atraso', 'valor atualizado — clique numa barra', '<div class="v26-chart">' + v26Barras(fx.map(x => x.n), [{ nome: 'Valor', cores: FX.map(x => x[2]), cor: '#F7A928', valores: fx.map(x => x.v), extra: fx.map(x => x.q + ' boleto(s)') }], { aria: 'Boletos por faixa de atraso', h: 190, click: 'cli_fx' }) + '</div>')}</div>` : '';
+    v2280DetFechar('v2280CliDet');
+  }
   corpo.innerHTML = kpis + (base.semEnc ? '<div class="alert warn" style="display:flex;margin-bottom:10px;">⚠️ <div>Multa e juros indisponíveis agora (view do banco não respondeu): os vencidos aparecem pelo valor original.</div></div>' : '')
     + (L.length ? L.slice(0, MAX).map(bloco).join('') + (L.length > MAX ? `<div class="sub" style="margin-top:6px;">Mostrando os ${MAX} primeiros clientes. O CSV traz todos os ${L.length}.</div>` : '') : '<div class="sub" style="padding:6px 0 4px;">Nenhum boleto em aberto com esse filtro.</div>');
   v2250CliVisao = { grupos: L, rotSit: V2250_SIT[sit] || sit, geradoEm: new Date(), sit };
@@ -11974,6 +11894,7 @@ async function v212EnvCarregar() {
   if (MODO_TESTE) { corpo.innerHTML = '<div class="sub">Indisponível no modo de teste local.</div>'; return; }
   const p = v212Periodo('v212EnvDe', 'v212EnvAte', 30), t = tenantIdAtual;
   corpo.innerHTML = '<div class="sub">Carregando…</div>';
+  const topoEnv = document.getElementById('v2280EnvTopo'); if (topoEnv) topoEnv.innerHTML = '<div class="sub">Carregando…</div>';   // v2.28.0
   try {
     // só os campos do detalhe que interessam (o detalhe do WhatsApp guarda a imagem do QR e é pesado)
     const [ev, fila] = await Promise.all([
@@ -12020,7 +11941,7 @@ function v212EnvDesenhar() {
   const X = v212Eixo(p.de, p.ate), mail = X.ch.map(() => 0), zap = X.ch.map(() => 0);
   ok.forEach(l => { const i = X.ch.indexOf(X.chave(v23DataLocal(new Date(l.quando)))); if (i >= 0) (l.canal === 'email' ? mail : zap)[i]++; });
   const graf = ok.length ? `<div class="v24-leg"><span><i style="background:#18B7F0"></i>E-mail</span><span><i style="background:#39D09A"></i>WhatsApp</span></div>
-    <div class="v26-chart v212-graf">${v26Barras(X.ch.map(X.rot), [{ nome: 'E-mail', cor: '#18B7F0', valores: mail }, { nome: 'WhatsApp', cor: '#39D09A', valores: zap }], { fmt: v => String(Math.round(v)), aria: 'Envios por dia', h: 170, passo: X.passo })}</div>` : '';
+    <div class="v26-chart v212-graf">${v26Barras(X.ch.map(X.rot), [{ nome: 'E-mail', cor: '#18B7F0', valores: mail }, { nome: 'WhatsApp', cor: '#39D09A', valores: zap }], { fmt: v => String(Math.round(v)), aria: 'Envios por dia', h: 170, passo: X.passo, click: 'env_dia' })}</div>` : '';
   const CAN = { email: '✉️ E-mail', whatsapp: '💬 WhatsApp' }, COR = { real: 'ok', teste: 'grey', falha: 'err' };
   const para = l => l.canal === 'whatsapp' ? v25FmtTel(String(l.para).replace(/\D/g, '')) : autoEsc(l.para);
   const orig = l => !l.original ? '' : '<br><span class="sub">original: ' + (l.canal === 'whatsapp' ? (v25FmtTel(String(l.original).replace(/\D/g, '')) || autoEsc(l.original)) : autoEsc(l.original)) + '</span>';
@@ -12043,7 +11964,20 @@ function v212EnvDesenhar() {
       return `<h4 style="margin:16px 0 4px;font-size:13.5px;">${tit} <span style="font-weight:500;color:var(--muted);">· ${res}</span></h4>
         <div style="overflow:auto;"><table class="v26-tab">${cab(grupo === 'cliente')}<tbody>${g.map(l => linha(l, grupo === 'cliente')).join('')}</tbody></table></div>`; }).join('');
   } else tab = `<div style="overflow:auto;"><table class="v26-tab">${cab(false)}<tbody>${mostra.map(l => linha(l, false)).join('')}</tbody></table></div>`;
-  corpo.innerHTML = kpi + graf + aviso + tab;
+  // v2.28.0: indicadores e gráfico no topo; clicar numa barra lista os envios daquele dia/mês logo abaixo
+  V2280.h.env_dia = (i, s) => {
+    const alvo = X.ch[i], ls = ok.filter(l => X.chave(v23DataLocal(new Date(l.quando))) === alvo && (s === 0 ? l.canal === 'email' : s === 1 ? l.canal === 'whatsapp' : true));
+    v2280Detalhe('v2280EnvDet', 'Envios em ' + X.rot(alvo) + (s === 0 ? ' · e-mail' : s === 1 ? ' · WhatsApp' : ''), [
+      { t: 'Data e hora', v: l => new Date(l.quando).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) },
+      { t: 'Cliente', v: l => l.cliente, h: l => '<b>' + autoEsc(l.cliente) + '</b>' }, { t: 'Forma', v: l => CAN[l.canal].replace(/^\S+\s/, '') },
+      { t: 'Enviado para', v: l => (l.canal === 'whatsapp' ? v25FmtTel(String(l.para).replace(/\D/g, '')) : l.para), h: l => para(l) + orig(l) },
+      { t: 'Situação', v: l => V212_SIT[l.sit], h: l => `<span class="badge ${COR[l.sit]}">${V212_SIT[l.sit]}</span>` }, { t: 'Assunto / detalhe', v: l => String(l.obs || '').slice(0, 140) }
+    ], ls.sort((a, b) => (a.quando < b.quando ? 1 : -1)));
+  };
+  const topoE = document.getElementById('v2280EnvTopo');
+  if (topoE) topoE.innerHTML = kpi + (graf ? V2280_DICA : '') + graf;
+  v2280DetFechar('v2280EnvDet');
+  corpo.innerHTML = aviso + tab;
 }
 function v212EnvCsv() {
   if (!v212Env) { mostrarToast('Carregue o relatório primeiro.'); return; }
@@ -12062,6 +11996,7 @@ async function v212RecCarregar() {
   if (MODO_TESTE) { corpo.innerHTML = '<div class="sub">Indisponível no modo de teste local.</div>'; return; }
   const p = v212Periodo('v212RecDe', 'v212RecAte', 30);
   corpo.innerHTML = '<div class="sub">Carregando…</div>';
+  const topoRec = document.getElementById('v2280RecTopo'); if (topoRec) topoRec.innerHTML = '<div class="sub">Carregando…</div>';   // v2.28.0
   try {
     const pg = await v23Paginar(() => supabaseClient.from('cob_pagamentos')
       .select('id, valor_recebido, data_recebimento, forma, juros, multa, conciliacao_id, cob_parcelas(documento, data_vencimento, valor_original, cliente_id, cob_clientes(razao_social, cnpj))')
@@ -12087,18 +12022,32 @@ function v212RecDesenhar() {
   const X = v212Eixo(p.de, p.ate), noPrazo = X.ch.map(() => 0), emAtraso = X.ch.map(() => 0);
   pg.forEach(x => { const i = X.ch.indexOf(X.chave(x.dia)); if (i >= 0) ((x.venc && x.dia > x.venc) ? emAtraso : noPrazo)[i] += x.valor; });
   const graf = pg.length ? `<div class="v24-leg"><span><i style="background:#39D09A"></i>No prazo</span><span><i style="background:#F7A928"></i>Em atraso</span></div>
-    <div class="v26-chart v212-graf">${v26Barras(X.ch.map(X.rot), [{ nome: 'No prazo', cor: '#39D09A', valores: noPrazo }, { nome: 'Em atraso', cor: '#F7A928', valores: emAtraso }], { aria: 'Recebimentos por dia', h: 170, passo: X.passo })}</div>` : '';
+    <div class="v26-chart v212-graf">${v26Barras(X.ch.map(X.rot), [{ nome: 'No prazo', cor: '#39D09A', valores: noPrazo }, { nome: 'Em atraso', cor: '#F7A928', valores: emAtraso }], { aria: 'Recebimentos por dia', h: 170, passo: X.passo, click: 'rec_dia' })}</div>` : '';
   const porForma = {}; pg.forEach(x => { const f = porForma[x.forma] || (porForma[x.forma] = { n: 0, v: 0 }); f.n++; f.v += x.valor; });
   const formas = Object.entries(porForma).sort((a, b) => b[1].v - a[1].v);
-  const tabForma = `<table class="v26-tab"><thead><tr><th>Forma de recebimento</th><th class="num">Pagamentos</th><th class="num">Valor</th><th class="num">%</th></tr></thead><tbody>${formas.map(([k, f]) =>
-    `<tr><td><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${V212_FORMA_COR[k]};margin-right:8px;vertical-align:middle"></i>${V212_FORMA[k]}</td><td class="num">${f.n}</td><td class="num"><b>${brl(f.v)}</b></td><td class="num">${tot ? Math.round(f.v / tot * 100) : 0}%</td></tr>`).join('')}</tbody></table>`;
-  const porCli = {}; pg.forEach(x => { const c = porCli[x.clienteId] || (porCli[x.clienteId] = { nome: x.cliente, n: 0, v: 0, ult: '' }); c.n++; c.v += x.valor; if (x.dia > c.ult) c.ult = x.dia; });
+  const tabForma = `<table class="v26-tab"><thead><tr><th>Forma de recebimento</th><th class="num">Pagamentos</th><th class="num">Valor</th><th class="num">%</th></tr></thead><tbody>${formas.map(([k, f], fi) =>
+    `<tr class="v2280-lnk" onclick="v2280Clique('rec_forma',${fi},0)" title="Clique para ver os pagamentos"><td><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${V212_FORMA_COR[k]};margin-right:8px;vertical-align:middle"></i>${V212_FORMA[k]}</td><td class="num">${f.n}</td><td class="num"><b>${brl(f.v)}</b></td><td class="num">${tot ? Math.round(f.v / tot * 100) : 0}%</td></tr>`).join('')}</tbody></table>`;
+  const porCli = {}; pg.forEach(x => { const c = porCli[x.clienteId] || (porCli[x.clienteId] = { id: x.clienteId, nome: x.cliente, n: 0, v: 0, ult: '' }); c.n++; c.v += x.valor; if (x.dia > c.ult) c.ult = x.dia; });
   const top = Object.values(porCli).sort((a, b) => b.v - a.v).slice(0, 15);
-  const tabCli = `<table class="v26-tab"><thead><tr><th>Cliente</th><th class="num">Pagamentos</th><th class="num">Valor</th><th class="num">Último</th></tr></thead><tbody>${top.map(c =>
-    `<tr><td><b>${autoEsc(c.nome)}</b></td><td class="num">${c.n}</td><td class="num"><b>${brl(c.v)}</b></td><td class="num">${v212DataBr(c.ult)}</td></tr>`).join('')}</tbody></table>`;
-  corpo.innerHTML = kpi + graf + (pg.length ? `<div class="v26-two" style="margin-top:14px;"><div><h4 style="margin:0 0 6px;font-size:13.5px;">Por forma de recebimento</h4>${tabForma}</div>
+  const tabCli = `<table class="v26-tab"><thead><tr><th>Cliente</th><th class="num">Pagamentos</th><th class="num">Valor</th><th class="num">Último</th></tr></thead><tbody>${top.map((c, ci) =>
+    `<tr class="v2280-lnk" onclick="v2280Clique('rec_cli',${ci},0)" title="Clique para ver os pagamentos"><td><b>${autoEsc(c.nome)}</b></td><td class="num">${c.n}</td><td class="num"><b>${brl(c.v)}</b></td><td class="num">${v212DataBr(c.ult)}</td></tr>`).join('')}</tbody></table>`;
+  // v2.28.0: indicadores e gráfico no topo; clicar numa barra (ou numa linha do resumo) lista os pagamentos logo abaixo
+  const colsRec = [
+    { t: 'Recebido em', v: x => v212DataBr(x.dia) }, { t: 'Cliente', v: x => x.cliente, h: x => '<b>' + autoEsc(x.cliente) + '</b>' }, { t: 'Documento', v: x => x.doc },
+    { t: 'Vencimento', v: x => v212DataBr(x.venc) }, { t: 'Forma', v: x => V212_FORMA[x.forma] },
+    { t: 'Situação', v: x => (x.venc && x.dia > x.venc ? 'Em atraso' : 'No prazo'), h: x => (x.venc && x.dia > x.venc ? '<span class="badge warn">em atraso</span>' : '<span class="badge ok">no prazo</span>') },
+    v2280ColM('Valor recebido', x => x.valor), v2280ColM('Multa + juros', x => x.enc)];
+  const lista = (titulo, ls) => v2280Detalhe('v2280RecDet', titulo, colsRec, ls.slice().sort((a, b) => (a.dia < b.dia ? 1 : -1)));
+  V2280.h.rec_dia = (i, s) => { const alvo = X.ch[i]; lista('Recebimentos em ' + X.rot(alvo) + (s === 0 ? ' · no prazo' : s === 1 ? ' · em atraso' : ''),
+    pg.filter(x => X.chave(x.dia) === alvo && (s === 0 ? !(x.venc && x.dia > x.venc) : s === 1 ? !!(x.venc && x.dia > x.venc) : true))); };
+  V2280.h.rec_forma = i => lista('Recebimentos — ' + V212_FORMA[formas[i][0]], pg.filter(x => x.forma === formas[i][0]));
+  V2280.h.rec_cli = i => lista('Recebimentos de ' + top[i].nome, pg.filter(x => x.clienteId === top[i].id));
+  const topoR = document.getElementById('v2280RecTopo');
+  if (topoR) topoR.innerHTML = kpi + (graf ? V2280_DICA : '') + graf;
+  v2280DetFechar('v2280RecDet');
+  corpo.innerHTML = pg.length ? `<div class="v2280-dica" style="margin-top:0;">Clique numa linha para ver os pagamentos dela.</div><div class="v26-two"><div><h4 style="margin:0 0 6px;font-size:13.5px;">Por forma de recebimento</h4>${tabForma}</div>
     <div><h4 style="margin:0 0 6px;font-size:13.5px;">Clientes que mais pagaram <span style="font-weight:500;color:var(--muted);">· 15 maiores</span></h4><div style="overflow:auto;">${tabCli}</div></div></div>`
-    : '<div class="sub" style="padding:8px 0;">Nenhum recebimento no período.</div>');
+    : '<div class="sub" style="padding:8px 0;">Nenhum recebimento no período.</div>';
 }
 function v212RecCsv() {
   if (!v212Rec) { mostrarToast('Carregue o relatório primeiro.'); return; }
