@@ -1,5 +1,10 @@
 // ============================================================
-// COBRANÇA PRO — Edge Function: questor-sync  (v1.11 · app v2.27.2)
+// COBRANÇA PRO — Edge Function: questor-sync  (v1.12 · app v2.27.2)
+// v1.12 (08/12/2026): CASAMENTO título da API × parcela do app NÃO TROCA MAIS DE CLIENTE. Título sem espécie só tem o número do documento ("2","4","5"…)
+//         e esse número se repete entre clientes; o mapa guardava UMA parcela por chave, então vários clientes da API caíam na mesma parcela do app
+//         (relatório "divergência de valor" falso, cliente dono da parcela retido, título dos outros nunca importado e baixa na parcela errada).
+//         Agora: id da API (questor_id) > nosso número do banco (6+ dígitos) > número curto SÓ no mesmo cliente (CPF/CNPJ; sem documento, nome) e só se
+//         a parcela não for de outro título da API. Na criação, nosso número ocupado vira "QN<id da API>". A comparação (modo paralelo) também passou a usar o id da API.
 // v1.11 (08/12/2026): `alertarEmail` agora DEVOLVE se o e-mail saiu de verdade (central respondeu 2xx). O relatório "informações que não fecham"
 //         só grava a trava de repetição (`questor_alerta_hash`) quando o e-mail saiu — antes, com a central fora do ar, o quadro era marcado como
 //         "já avisado" e o e-mail nunca mais era tentado enquanto o quadro não mudasse.
@@ -248,6 +253,42 @@ function nucleos(v: unknown): string[] {
   return out;
 }
 
+// ── v1.12: casamento título da API × parcela do app SEM TROCAR DE CLIENTE ──
+// Título sem espécie só tem o número do documento ("2", "4", "5"…), e esse número se REPETE entre clientes. Antes o mapa guardava UMA parcela
+// por chave, então todo título da API com o mesmo número caía nela (08/12/2026: 10 clientes comparados com a mesma parcela de R$ 370 → "divergência"
+// falsa, cliente dono da parcela retido, título dos outros nunca importado e, na sincronização, baixa na parcela errada).
+// Regra: chave FORTE (nosso número do banco, 6+ dígitos) casa como sempre; chave FRACA (documento curto) só casa no MESMO cliente
+// (CPF/CNPJ iguais; sem documento de um lado, nome igual/início do nome) e se a parcela ainda não estiver ligada a OUTRO título da API.
+const chaveDoc = (v: unknown) => String(v ?? "").replace(/\D/g, "").replace(/^0+/, "");
+const nomeNorm = (v: unknown) => String(v ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+const chaveForte = (k: string) => /^\d{6,}$/.test(k);
+type Casavel = { id?: unknown; nosso_numero?: unknown; documento?: unknown; questor_id?: unknown };
+type DadosCliente = { doc: string; nome: string };
+function indexarParcela<T extends Casavel>(idx: Map<string, T[]>, p: T) {
+  for (const k of [...nucleos(p.nosso_numero), ...nucleos(p.documento)]) {
+    if (!k) continue;
+    const l = idx.get(k) || [];
+    if (!l.includes(p)) { l.push(p); idx.set(k, l); }
+  }
+}
+function mesmoCliente(a: DadosCliente, b: DadosCliente): boolean {
+  if (a.doc && b.doc) return a.doc === b.doc;
+  const na = nomeNorm(a.nome), nb = nomeNorm(b.nome);   // sem documento de um dos lados: nome igual ou um começando pelo outro (a remessa corta em 30)
+  return na.length >= 8 && nb.length >= 8 && (na.startsWith(nb) || nb.startsWith(na));
+}
+function acharParcela<T extends Casavel>(idx: Map<string, T[]>, chaves: string[], qid: string | null,
+  titulo: DadosCliente, clienteDe: (p: T) => DadosCliente): T | null {
+  for (const k of chaves) {
+    for (const p of idx.get(k) || []) {
+      if (chaveForte(k)) return p;                                          // nosso número do banco: como sempre
+      if (!mesmoCliente(titulo, clienteDe(p))) continue;                    // número curto: só no MESMO cliente
+      if (qid && p.questor_id && String(p.questor_id) !== qid) continue;    // ...e só se a parcela não é de OUTRO título da API
+      return p;
+    }
+  }
+  return null;
+}
+
 // ── comparação de uma empresa (modo paralelo) ──
 async function compararEmpresa(qn: QN, tenantId: string, emp: { id: string; apelido: string; questor_cnpj: string }) {
   const hoje = new Date();
@@ -268,12 +309,18 @@ async function compararEmpresa(qn: QN, tenantId: string, emp: { id: string; apel
 
   // 3) parcelas do app desta empresa (sem as canceladas) — v1.6: traz a razão social do cliente
   const parcelas = await restServicoTudo(
-    `cob_parcelas?select=id,cliente_id,nosso_numero,documento,status,valor_original,data_vencimento,cob_clientes(razao_social)` +
-    `&tenant_id=eq.${tenantId}&empresa_id=eq.${emp.id}&status=neq.cancelada`) as Record<string, unknown>[];   // v1.3: paginado
-  const porChave = new Map<string, Record<string, unknown>>();
+    `cob_parcelas?select=id,cliente_id,nosso_numero,documento,status,valor_original,data_vencimento,questor_id,cob_clientes(razao_social,cnpj)` +
+    `&tenant_id=eq.${tenantId}&empresa_id=eq.${emp.id}&status=neq.cancelada`) as Record<string, unknown>[];   // v1.3: paginado · v1.12: questor_id e CNPJ do cliente
+  const porQid = new Map<string, Record<string, unknown>>();   // v1.12: o id do título na API (já adotado pela parcela) vence qualquer chave
+  const idx = new Map<string, Record<string, unknown>[]>();    // v1.12: TODAS as parcelas de cada chave (não só a primeira)
   for (const p of parcelas) {
-    for (const k of [...nucleos(p.nosso_numero), ...nucleos(p.documento)]) if (k && !porChave.has(k)) porChave.set(k, p);   // v1.2
+    if (p.questor_id) porQid.set(String(p.questor_id), p);
+    indexarParcela(idx, p);   // v1.2
   }
+  const clienteDaParcela = (p: Record<string, unknown>): DadosCliente => {
+    const c = (p.cob_clientes ?? {}) as Record<string, unknown>;
+    return { doc: chaveDoc(c.cnpj), nome: String(c.razao_social ?? "") };
+  };
   const appAbertas = parcelas.filter((p) => p.status === "aberta").length;
 
   // 4) pagamentos do app no mesmo período das baixas
@@ -300,7 +347,9 @@ async function compararEmpresa(qn: QN, tenantId: string, emp: { id: string; apel
     const venc = String(t.DataVencimento || "").slice(0, 10);
     const chaves = [...nucleos(t.NossoNumeroRetorno), ...nucleos(t.NossoNumeroGeracao),
       chaveNum(t.DocumentoFiscal), "U" + chaveNum(t.DocumentoFiscal)].filter(Boolean);   // v1.2
-    const par = chaves.map((k) => porChave.get(k)).find(Boolean);
+    const qidT = String(t.Id ?? "") || null;
+    const par = (qidT && porQid.get(qidT)) ||
+      acharParcela(idx, chaves, qidT, { doc: chaveDoc(pes.InscricaoFederal), nome: String(pes.RazaoSocial || "") }, clienteDaParcela);   // v1.12
     if (restante > 0.004) apiAbertos++;
     if (par) {
       casados++;
@@ -350,7 +399,6 @@ async function sincronizarEmpresa(qn: QN, tenantId: string, emp: { id: string; a
   const vIni = soData(new Date(hoje.getTime() - JANELA_VENC_DIAS * 86400000));
   const vFim = soData(new Date(hoje.getTime() + JANELA_VENC_FUTURO * 86400000));
   const cnpjQ = encodeURIComponent(String(emp.questor_cnpj).replace(/\D/g, "") || emp.questor_cnpj);
-  const digitos = (v: unknown) => String(v ?? "").replace(/\D/g, "");
 
   const titulos = await qnPaginas(qn,
     `/api/v1/ContaReceber/ConsultarContasReceber?EstabelecimentosInscricaoFederal=${cnpjQ}&DataVencimentoInicial=${vIni}&DataVencimentoFinal=${vFim}`,
@@ -360,10 +408,12 @@ async function sincronizarEmpresa(qn: QN, tenantId: string, emp: { id: string; a
     `cob_parcelas?select=id,cliente_id,status,valor_original,nosso_numero,documento,questor_id` +
     `&tenant_id=eq.${tenantId}&empresa_id=eq.${emp.id}&status=neq.cancelada`) as Record<string, unknown>[];   // v1.3: paginado
   const porQid = new Map<string, Record<string, unknown>>();
-  const porChave = new Map<string, Record<string, unknown>>();
+  const idx = new Map<string, Record<string, unknown>[]>();   // v1.12: todas as parcelas de cada chave (antes só a primeira)
+  const nossosUsados = new Set<string>();                      // v1.12: nosso número já ocupado (índice único por empresa)
   for (const p of parcelas) {
     if (p.questor_id) porQid.set(String(p.questor_id), p);
-    for (const k of [...nucleos(p.nosso_numero), ...nucleos(p.documento)]) if (k && !porChave.has(k)) porChave.set(k, p);   // v1.2
+    indexarParcela(idx, p);   // v1.2
+    nossosUsados.add(String(p.nosso_numero ?? ""));
   }
   const estornadas = new Set(((await restServicoTudo(
     `cob_pagamentos?select=parcela_id&tenant_id=eq.${tenantId}&empresa_id=eq.${emp.id}&estornado_em=not.is.null`)) as Record<string, unknown>[])
@@ -372,8 +422,13 @@ async function sincronizarEmpresa(qn: QN, tenantId: string, emp: { id: string; a
   const porCnpj = new Map<string, string>();
   // v1.8: chave do documento SEM zeros à esquerda — cadastros antigos (CSV/Excel) guardam "959061932" e a API devolve "00959061932";
   // comparar a string inteira criava um cliente duplicado (sem contatos) para cada um deles (49 casos até 03/12/2026)
-  const chaveDoc = (v: unknown) => digitos(v).replace(/^0+/, "");
-  for (const c of clientes) { const d = chaveDoc(c.cnpj); if (d && !porCnpj.has(d)) porCnpj.set(d, String(c.id)); }
+  // (v1.12: `chaveDoc` passou a ser global, a mesma regra)
+  const dadosCliente = new Map<string, DadosCliente>();   // v1.12: cliente_id → documento e nome (para o casamento por número curto)
+  for (const c of clientes) {
+    const d = chaveDoc(c.cnpj); if (d && !porCnpj.has(d)) porCnpj.set(d, String(c.id));
+    dadosCliente.set(String(c.id), { doc: d, nome: String(c.razao_social ?? "") });
+  }
+  const clienteDaParcela = (p: Record<string, unknown>): DadosCliente => dadosCliente.get(String(p.cliente_id)) ?? { doc: "", nome: "" };
   // v1.9: clientes com o nome cortado em 30 caracteres (a remessa trunca) — id → nome atual
   const nomesCortados = new Map<string, string>();
   for (const c of clientes) { const n = String(c.razao_social ?? ""); if (n.length === 30) nomesCortados.set(String(c.id), n); }
@@ -400,7 +455,9 @@ async function sincronizarEmpresa(qn: QN, tenantId: string, emp: { id: string; a
       }
       const chaves = [...nucleos(t.NossoNumeroRetorno), ...nucleos(t.NossoNumeroGeracao),
         chaveNum(t.DocumentoFiscal), "U" + chaveNum(t.DocumentoFiscal)].filter(Boolean);   // v1.2
-      let par = (qid && porQid.get(qid)) || chaves.map((k) => porChave.get(k)).find(Boolean) || null;
+      // v1.12: id da API > nosso número do banco > número curto SÓ no mesmo cliente (ver acharParcela)
+      let par = (qid && porQid.get(qid)) ||
+        acharParcela(idx, chaves, qid, { doc: docNome, nome: String(pesNome.RazaoSocial || "") }, clienteDaParcela) || null;
 
       if (par) {
         if (qid && !par.questor_id) {   // adota o id da API no título que veio do CSV/remessa
@@ -417,16 +474,30 @@ async function sincronizarEmpresa(qn: QN, tenantId: string, emp: { id: string; a
           clienteId = String(ins[0]?.id || ""); if (clienteId) { porCnpj.set(insc, clienteId); clientesNovos++; }
         }
         if (!clienteId) { semCliente++; continue; }
-        const nosso = String(t.NossoNumeroRetorno || t.NossoNumeroGeracao || "") ||
+        let nosso = String(t.NossoNumeroRetorno || t.NossoNumeroGeracao || "") ||
           String([t.Especie, t.DocumentoFiscal].filter((x) => x != null && x !== "").join("")) || (qid ? "QN" + qid : "");
         const doc = String([t.Especie, t.DocumentoFiscal].filter((x) => x != null && x !== "").join("")) || nosso;
+        // v1.12: o nosso número é único por empresa; título de OUTRO cliente com o mesmo número curto ("2", "4"…) ganha "QN<id da API>"
+        if (qid && nossosUsados.has(nosso)) nosso = "QN" + qid;
         const venc = String(t.DataVencimento || "").slice(0, 10);
         if (!nosso || !/^\d{4}-\d{2}-\d{2}/.test(venc)) { erros.push(`título ${qid || doc}: sem número ou vencimento`); continue; }
-        const ins = await restServicoEscrever("POST", "cob_parcelas?select=id,cliente_id,status",
-          { tenant_id: tenantId, empresa_id: emp.id, cliente_id: clienteId, questor_id: qid,
-            nosso_numero: nosso, documento: doc, valor_original: Number(t.Valor) || 0,
-            data_vencimento: venc, status: "aberta", origem: "questor_api" }) as Record<string, unknown>[];
-        par = ins[0] || null; if (par) { novas++; if (qid) porQid.set(qid, par); porChave.set(chaveNum(nosso), par); }
+        const corpo = { tenant_id: tenantId, empresa_id: emp.id, cliente_id: clienteId, questor_id: qid,
+          nosso_numero: nosso, documento: doc, valor_original: Number(t.Valor) || 0,
+          data_vencimento: venc, status: "aberta", origem: "questor_api" };
+        let ins: Record<string, unknown>[];
+        try { ins = await restServicoEscrever("POST", "cob_parcelas?select=id,cliente_id,status", corpo) as Record<string, unknown>[]; }
+        catch (e) {   // nosso número ocupado por parcela cancelada (fora da lista): tenta uma vez com "QN<id>"
+          if (!qid || nosso === "QN" + qid || !/23505|duplicate/i.test(String((e as Error)?.message || e))) throw e;
+          nosso = "QN" + qid;
+          ins = await restServicoEscrever("POST", "cob_parcelas?select=id,cliente_id,status", { ...corpo, nosso_numero: nosso }) as Record<string, unknown>[];
+        }
+        par = ins[0] || null;
+        if (par) {
+          novas++; if (qid) porQid.set(qid, par); nossosUsados.add(nosso);
+          Object.assign(par, { nosso_numero: nosso, documento: doc, questor_id: qid, valor_original: corpo.valor_original });
+          indexarParcela(idx, par);   // o MESMO objeto: a baixa abaixo (par.status) enxerga a parcela recém-criada
+          dadosCliente.set(String(clienteId), dadosCliente.get(String(clienteId)) ?? { doc: insc, nome: String(pes.RazaoSocial || pes.NomeFantasia || "") });
+        }
       }
 
       // baixa: parcela aberta que a API dá como liquidada
