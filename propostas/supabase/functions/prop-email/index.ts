@@ -1,5 +1,5 @@
 // =====================================================================
-// Artecon Propostas — Edge Function  prop-email   (v1.6.4 — chave da central no cofre do banco)
+// Artecon Propostas — Edge Function  prop-email   (v1.6.5 — hub de e-mail na Gestão)
 // Projeto Supabase: cobranca-pro (yeujqjtjqtegsnzwwazb)
 //
 // O que faz: esvazia a fila public.prop_fila_email e envia cada mensagem pelo hub Artecon Mail (mail-send), no padrão visual Artecon.
@@ -19,12 +19,14 @@
 //   endereço antigo continuam valendo: /propostas/ virou aviso que leva ao novo com o mesmo #/c/<token>.
 // v1.6.4 (20/10/2026): chave própria da central de e-mail no cofre do banco (a antiga, MAIL_API_KEY, ficou no histórico
 //   público e só vale na transição). {"verificar_hub": true} (com x-prop-secret) confere a chave sem enviar nada.
+// v1.6.5 (10/11/2026): hub de e-mail migrado do projeto artecon-mail para a Gestão — só a URL padrão da central mudou
+//   (o secret MAIL_HUB_URL continua podendo sobrepor).
 //
 // Teste manual (Invoke/Test da função):  {"teste": true, "para": "cleiver@artecon.cnt.br"}  com o cabeçalho x-prop-secret.
 // =====================================================================
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
-const HUB  = Deno.env.get("MAIL_HUB_URL")  ?? "https://tjnqloycikukvvnconqn.supabase.co/functions/v1/mail-send";
+const HUB  = Deno.env.get("MAIL_HUB_URL")  ?? "https://vuwgxndahrzinfdlapxz.supabase.co/functions/v1/mail-send";
 const APP  = Deno.env.get("PROP_APP_URL")  ?? "https://arteconartescontabeis-design.github.io/gestao-financeiro/propostas/";
 const LOGO = Deno.env.get("PROP_LOGO_URL") ?? "https://arteconartescontabeis-design.github.io/gestao-financeiro/propostas/logo_artecon.png";
 

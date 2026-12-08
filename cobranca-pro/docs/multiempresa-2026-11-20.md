@@ -133,7 +133,8 @@ Pedido do usuário: "envio automático às 10h, depois de ter conferido com o Qu
   execução `atencao` por dia.
 - **Validação**: `acao:'simular'` (qualquer hora, não envia) e `acao:'disparar', modo:'teste', limite:N` (só para o e-mail/
   WhatsApp de teste); o diretor logado pode ambos pelo botão **🔎 Simular**; o disparo real só pela agenda.
-- **Pendências**: (1) em 03/12 a central de e-mail `tjnqloycikukvvnconqn.supabase.co` **não resolve no DNS** (projeto
+- **Pendências**: (1) ~~em 03/12 a central de e-mail `tjnqloycikukvvnconqn.supabase.co` não resolve no DNS~~ — **resolvido em 08/12/2026:
+  era endereço desatualizado, ver seção "08/12/2026" abaixo** (projeto
   pausado/removido/fora da conta?) — afeta TODOS os e-mails do app (mail-proxy, alertas, disparo); o teste ponta a ponta
   do layout do e-mail ficou pendente; (2) reconectar a sessão do WhatsApp (QR) no artecon-whats; (3) decidir intervalo
   (1 = diário, como no manual); (4) feriados não são tratados (só seg–sex); (5) aviso automático de boleto a vencer
@@ -185,4 +186,11 @@ sem encargos). Em 03/12: 204 boletos vencidos (R$ 235,8 mil original) e 253 a ve
 - **Itens pendentes:** os 5 eram resíduo de retornos antigos — 4 de 30/11 (nº curto 6–9 casou com o *documento* de parcelas da Gonçalves Participações, nosso nº 240011–240014, que já estavam pagas pelo Questor, com valores diferentes) e 1 de 30/10 (nosso nº 0000009996, R$ 3,00, inexistente no app). Marcados `ignorada` em 04/12 (motivo + `cob_auditoria`); nenhuma baixa foi feita.
 - **Regra nova (`cob_liberacao_disparos`, `migration_v2_27_1_semaforo_questor.sql`):** com `questor_api_modo = 'fonte'` vale a regra G3 do `cobranca-disparo` — última execução `questor_api` sem erro, ≤ 75 min, cobrindo todas as empresas ativas com CNPJ do Questor — mais "nenhum item de retorno pendente". Fora do modo fonte, a regra antiga. O JSON ganhou `via`, `conferencia_idade_min`, `clientes_retidos` e `mensagem`.
 - **Teste (transação desfeita):** modo paralelo → regra antiga; última execução com erro → "terminou com erro"; execução de 200 min → "83 min atrás" (o relógio da execução foi recuado); item divergente → "1 item(ns) de retorno pendente(s)"; estado normal → liberado.
+
+## 08/12/2026 — disparo automático travado: endereço da central de e-mail desatualizado
+- **Sintoma:** com o disparo ligado (`disparo_auto_ativo = true`), a rodada de segunda 07/12 10:05 não enviou nada: trava G7 "a central de e-mail (Artecon Mail) não respondeu — … dns error". O alerta diário das 10:30 também saiu "alerta não enviado". Fila na hora: 63 clientes aptos (R$ 219.920,02), 3 retidos, WhatsApp conectado.
+- **Causa:** a central de e-mail (`mail-send`) foi **migrada em 10/11/2026** do projeto `artecon-mail` (`tjnqloycikukvvnconqn`, apagado) para o projeto **Gestão Empresarial e Financeiro** (`vuwgxndahrzinfdlapxz`; `mail-send` v4.1, mesmas chaves por app). O `mail-proxy` e o `prop-email` publicados já tinham sido repontados em 10/11, mas as **cópias deste repositório ficaram com o endereço antigo** — e o `cobranca-disparo` (v1.0–v1.2) e o `questor-sync` (alerta) foram escritos a partir dessas cópias, herdando o endereço morto.
+- **Correção:** `cobranca-disparo` v1.3 e `questor-sync` v1.10 apontam para `https://vuwgxndahrzinfdlapxz.supabase.co/functions/v1/mail-send`; cópias do repositório de `mail-proxy` (v2.2) e `prop-email` (v1.6.5) alinhadas com o que está publicado. Nada além do endereço mudou.
+- **Lição:** antes de copiar um endereço/segredo do repositório, conferir a versão **publicada** (`get_edge_function`) — o repositório pode estar atrás do painel. O repositório `artecon-supabase` (`projetos/…`) também guarda cópias antigas dessas funções.
+- Conferência da central: `mail_chaves` tem a chave `cobranca` ativa; `mail_log` mostra envios `ok` de `cobranca-pro` (04/12), CCT Monitor (08/12 06:25) e Rescisões Pro (08/12 08:00).
 

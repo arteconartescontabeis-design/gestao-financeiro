@@ -1,5 +1,5 @@
 // ============================================================
-// COBRANÇA PRO — Edge Function: mail-proxy  (v2.1 · app v2.17.0)
+// COBRANÇA PRO — Edge Function: mail-proxy  (v2.2 · app v2.17.0)
 // Ponte segura entre o app (navegador) e o hub Artecon Mail.
 // O MAIL_API_KEY vive só aqui, como secret (nunca no index.html).
 //
@@ -12,10 +12,11 @@
 // limita a busca aos clientes do escritório dele.
 // v2.1 (20/10/2026): a chave da central sai do cofre do banco (mail_hub_key_cobranca), não mais do secret
 //   MAIL_API_KEY (a antiga ficou no histórico público). ?verificar_hub=1 só confere a chave na central (nada é enviado).
+// v2.2 (10/11/2026): hub de e-mail migrado do projeto artecon-mail para a Gestão — só a URL da central mudou.
 // Secrets: nenhum novo (SUPABASE_URL, SUPABASE_ANON_KEY e SUPABASE_SERVICE_ROLE_KEY já existem)
 // ============================================================
 
-const MAIL_SEND_URL = "https://tjnqloycikukvvnconqn.supabase.co/functions/v1/mail-send";
+const MAIL_SEND_URL = "https://vuwgxndahrzinfdlapxz.supabase.co/functions/v1/mail-send";
 const SB_URL        = Deno.env.get("SUPABASE_URL")!;
 const SB_ANON       = Deno.env.get("SUPABASE_ANON_KEY")!;
 

@@ -1,5 +1,5 @@
 // ============================================================
-// COBRANÇA PRO — Edge Function: cobranca-disparo  (v1.2 · app v2.25.0)
+// COBRANÇA PRO — Edge Function: cobranca-disparo  (v1.3 · app v2.27.1)
 // Disparo AUTOMÁTICO das cobranças (pedido do usuário em 02/12/2026): todo dia útil, a partir
 // das 10:00 (Brasília) e DEPOIS da conferência com o Questor Negócio (sincronização das 10:00).
 //
@@ -29,6 +29,8 @@
 //      (e 3 falhas de envio seguidas interrompem a execução — disjuntor); falha registrada em teste não conta no real.
 //   v1.2: WhatsApp espaçado — mensagens entram 'agendado' (o banco libera uma por vez, v2.25.0) e contam como já cobradas hoje;
 //         pausa manual do WhatsApp (cob_politicas.whats_pausado_ate) = canal WhatsApp fora do ar (só-WhatsApp aguarda, 'ambos' sai por e-mail)
+//   v1.3 (08/12/2026): endereço da central de e-mail CORRIGIDO — o hub Artecon Mail foi migrado em 10/11/2026 para o projeto Gestão Empresarial
+//         e Financeiro (vuwgxndahrzinfdlapxz); a versão anterior apontava para o projeto antigo (apagado) e o disparo travava na trava G7 ("central de e-mail não respondeu").
 // WhatsApp: só entra na fila com a sessão do artecon-whats 'conectado' e sinal vivo (< 5 min);
 // cliente só-WhatsApp com a sessão fora do ar NÃO é dado como cobrado — tenta de novo na próxima.
 // Segredos: nenhum novo (chave do hub = segredo 'mail_hub_key_cobranca' do cofre).
@@ -38,7 +40,7 @@ const SB_URL = Deno.env.get("SUPABASE_URL")!;
 const SB_ANON = Deno.env.get("SUPABASE_ANON_KEY")!;
 const SB_SRK = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
-const MAIL_SEND_URL = "https://tjnqloycikukvvnconqn.supabase.co/functions/v1/mail-send";
+const MAIL_SEND_URL = "https://vuwgxndahrzinfdlapxz.supabase.co/functions/v1/mail-send";
 const LOGO_URL = "https://arteconartescontabeis-design.github.io/gestao-financeiro/cobranca-pro/logo-artecon.png";
 const PIX = { chave: "79876769000128", nome: "ARTECON ARTES CONTABEIS", cidade: "PALHOCA",
   razaoExibida: "Artecon Artes Contábeis", cnpjExibido: "79.876.769/0001-28" };

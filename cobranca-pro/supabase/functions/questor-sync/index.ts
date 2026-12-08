@@ -1,5 +1,7 @@
 // ============================================================
-// COBRANÇA PRO — Edge Function: questor-sync  (v1.9 · app v2.25.0)
+// COBRANÇA PRO — Edge Function: questor-sync  (v1.10 · app v2.27.1)
+// v1.10 (08/12/2026): endereço da central de e-mail CORRIGIDO — o hub Artecon Mail foi migrado em 10/11/2026 para o projeto Gestão Empresarial
+//         e Financeiro (vuwgxndahrzinfdlapxz); a versão anterior apontava para o projeto antigo (apagado) e o disparo travava na trava G7 ("central de e-mail não respondeu").
 // v1.9 (03/12): a sincronização COMPLETA o nome do cliente cortado em 30 caracteres (limite da remessa) com a razão social inteira que vem da API —
 //   só quando o nome do app tem exatamente 30 caracteres e é o início do nome da API (nada mais é alterado).
 // v1.8 (03/12): cliente casado pelo documento SEM zeros à esquerda (a API manda "00959061932", cadastros antigos têm "959061932") — antes criava
@@ -129,7 +131,7 @@ async function registrarExecucao(tenantId: string, status: string, resumo: unkno
 }
 
 // ── v1.4: alerta interno por e-mail (central Artecon Mail, chave do cofre; só @artecon.cnt.br) ──
-const MAIL_SEND_URL = "https://tjnqloycikukvvnconqn.supabase.co/functions/v1/mail-send";
+const MAIL_SEND_URL = "https://vuwgxndahrzinfdlapxz.supabase.co/functions/v1/mail-send";
 async function alertarEmail(tenantId: string, assunto: string, html: string) {
   try {
     const cfg = await restServico(`cob_automacao_config?select=questor_alerta_email&tenant_id=eq.${tenantId}&limit=1`) as Record<string, unknown>[];
