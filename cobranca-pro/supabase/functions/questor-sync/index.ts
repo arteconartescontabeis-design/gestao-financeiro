@@ -1,5 +1,8 @@
 // ============================================================
-// COBRANÇA PRO — Edge Function: questor-sync  (v1.10 · app v2.27.1)
+// COBRANÇA PRO — Edge Function: questor-sync  (v1.11 · app v2.27.2)
+// v1.11 (08/12/2026): `alertarEmail` agora DEVOLVE se o e-mail saiu de verdade (central respondeu 2xx). O relatório "informações que não fecham"
+//         só grava a trava de repetição (`questor_alerta_hash`) quando o e-mail saiu — antes, com a central fora do ar, o quadro era marcado como
+//         "já avisado" e o e-mail nunca mais era tentado enquanto o quadro não mudasse.
 // v1.10 (08/12/2026): endereço da central de e-mail CORRIGIDO — o hub Artecon Mail foi migrado em 10/11/2026 para o projeto Gestão Empresarial
 //         e Financeiro (vuwgxndahrzinfdlapxz); a versão anterior apontava para o projeto antigo (apagado) e o disparo travava na trava G7 ("central de e-mail não respondeu").
 // v1.9 (03/12): a sincronização COMPLETA o nome do cliente cortado em 30 caracteres (limite da remessa) com a razão social inteira que vem da API —
@@ -132,17 +135,20 @@ async function registrarExecucao(tenantId: string, status: string, resumo: unkno
 
 // ── v1.4: alerta interno por e-mail (central Artecon Mail, chave do cofre; só @artecon.cnt.br) ──
 const MAIL_SEND_URL = "https://vuwgxndahrzinfdlapxz.supabase.co/functions/v1/mail-send";
-async function alertarEmail(tenantId: string, assunto: string, html: string) {
+// v1.11: devolve true SÓ quando a central respondeu 2xx (e-mail entregue à central); qualquer outra coisa = false.
+async function alertarEmail(tenantId: string, assunto: string, html: string): Promise<boolean> {
   try {
     const cfg = await restServico(`cob_automacao_config?select=questor_alerta_email&tenant_id=eq.${tenantId}&limit=1`) as Record<string, unknown>[];
     const dest = String(cfg[0]?.questor_alerta_email || "").trim().toLowerCase();
-    if (!dest || !dest.endsWith("@artecon.cnt.br")) return;
+    if (!dest || !dest.endsWith("@artecon.cnt.br")) { console.warn("alerta não enviado: destino ausente ou fora de @artecon.cnt.br"); return false; }
     const chave = await segredo("mail_hub_key_cobranca");
-    if (!chave) return;
-    await fetch(MAIL_SEND_URL, { method: "POST", signal: AbortSignal.timeout(20000),
+    if (!chave) { console.warn("alerta não enviado: chave da central ausente no cofre"); return false; }
+    const r = await fetch(MAIL_SEND_URL, { method: "POST", signal: AbortSignal.timeout(20000),
       headers: { "Content-Type": "application/json", "x-api-key": chave },
       body: JSON.stringify({ app: "cobranca-pro", to: dest, assunto, html }) });
-  } catch (e) { console.warn("alerta não enviado:", String(e)); }
+    if (!r.ok) { console.warn("alerta não enviado: central respondeu", r.status, (await r.text().catch(() => "")).slice(0, 200)); return false; }
+    return true;
+  } catch (e) { console.warn("alerta não enviado:", String(e)); return false; }
 }
 
 // ── v1.6: relatório detalhado do que NÃO FECHA + trava de repetição ──
@@ -588,14 +594,16 @@ Deno.serve(async (req) => {
         const h = await hashTexto(rel.assinatura + "|" + errosSinc.join(";"));
         const cfgH = await restServico(`cob_automacao_config?select=questor_alerta_hash&tenant_id=eq.${tenantId}&limit=1`) as Record<string, unknown>[];
         if (String(cfgH[0]?.questor_alerta_hash || "") !== h) {
-          await alertarEmail(tenantId, "Cobrança Pro · Questor Negócio: relatório — informações que não fecham",
+          const enviou = await alertarEmail(tenantId, "Cobrança Pro · Questor Negócio: relatório — informações que não fecham",
             `<p>Conferência de ${new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })} ` +
             `(${daAgenda ? "agenda horária" : "sincronização do diretor"}) — o que não fecha entre o app e o Questor Negócio:</p>` +
             rel.html +
             (errosSinc.length ? `<h4>⚠️ Erros na sincronização</h4><ul>${errosSinc.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "") +
             `<p style="font-size:12px;color:#777;">Este relatório sai só quando o quadro muda (a conferência roda de hora em hora, 08:00–20:00). ` +
             `Detalhes no app: Sistema → Empresas → Integração Questor Negócio.</p>`);
-          await restServicoEscrever("PATCH", `cob_automacao_config?tenant_id=eq.${tenantId}`, { questor_alerta_hash: h }).catch(() => {});
+          // v1.11: só marca como "já avisado" se o e-mail saiu de verdade; senão tenta de novo na próxima sincronização
+          if (enviou) await restServicoEscrever("PATCH", `cob_automacao_config?tenant_id=eq.${tenantId}`, { questor_alerta_hash: h }).catch(() => {});
+          else console.warn("relatório 'não fecha' NÃO enviado — trava de repetição não gravada (nova tentativa na próxima sincronização)");
         }
       } else {
         // tudo fechou: solta a trava para avisar de novo se voltar a divergir
