@@ -601,7 +601,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
 @media(max-width:1100px){.v26-kpi{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.v26-two{grid-template-columns:1fr}.v26-kpi{grid-template-columns:1fr}}
 @media print{
-  .v22-rail,.v22-top,.v22-fly,.v22-pal,.sidebar,.steps-bar,.v26-banner,#configAviso,.page-actions,.toast{display:none !important}
+  .v22-rail,.v22-top,.v22-fly,.v22-pal,.sidebar,.steps-bar,.v26-banner,.v2290-faixa,#v2290Modal,#configAviso,.page-actions,.toast{display:none !important}
   body,.main{background:#fff !important;color:#111 !important;margin:0 !important;padding:0 !important}
   .main{margin-left:0 !important}
   .card{background:#fff !important;color:#111 !important;border:1px solid #cfd4da !important;box-shadow:none !important;break-inside:avoid}
@@ -640,6 +640,19 @@ tr:hover td{background:rgba(255,255,255,.025)}
 .v2280-hb:hover,.v2280-hb:focus{background:rgba(255,255,255,.08);outline:none;}
 .v2280-lnk{cursor:pointer;}
 .v2280-lnk:hover td{background:rgba(255,255,255,.07);}
+/* ── v2.29.0: barra do envio automático (LIGADO / PAUSADO) ── */
+.v2290-faixa{display:none;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(227,38,46,.14);border:1px solid rgba(227,38,46,.55);color:#FFD7D9;border-radius:12px;padding:10px 14px;margin:6px 0 12px;font-size:14px;line-height:1.45;cursor:pointer}
+.v2290-faixa b{color:#fff}
+.v2290-faixa .btn{margin-left:auto}
+.v2290-box{width:min(780px,96vw)}
+.v2290-sec{margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+.v2290-sec h4{margin:0 0 8px;font:700 18px/1.1 var(--display)}
+.v2290-st{display:inline-flex;align-items:center;gap:8px;font-weight:800;border-radius:999px;padding:4px 14px;font-size:15px}
+.v2290-st.ok{background:rgba(57,208,154,.14);color:#BFF3DE;border:1px solid rgba(57,208,154,.4)}
+.v2290-st.err{background:rgba(227,38,46,.14);color:#FFC2C5;border:1px solid rgba(227,38,46,.5)}
+.v2290-nota{font-size:13px;color:var(--desc);line-height:1.55}
+.v2290-lin{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.v2290-lin input[type=text]{flex:1 1 240px;min-width:200px}
 </style>
 </head>
 <body>
@@ -650,7 +663,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
     <div class="logo">
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADZCAMAAAA5QZbuAAAA/1BMVEViXFjk3+GwaGnw5CerPELcmp2YMDMMlNFweoGjmpvEWVzIfILkvcGIcTszeJfjw729wMG9vsAuhKt3ho54NziVjzmhm1zLgX5+fDy4e4Tr4UgAAAA6X2nDOUTEvz/7/v5gYGJYWVteXmCyKi3t5+jU1dfGyMmzMzSTlJaIiYthXmJ2dnhdYGO0tbfBLTGmp6ixR0rBMTPtycry1te0VVfIdXfNh4rSlZe5Zmjnt7jYpqjbtLXEZ2qSRkmWKCvlqqwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADADA5KAAAAQHRSTlP/////////////////////////////////////////////////////////////////////////////////////73leyQAAIslJREFUeNrtnYl6o7iygG2f2DdbT3dPz1nvEiTEZowhxnu8vP9bXW2AVowdk63RN2fOJI5Bql8qVZVKUu+pKx+q9DoRfBYgyFNK+5VBHY8aIL96QC5+2zjS2OuA2IHcAkcqLQPphw5w+h0QKxAUq0CSFqvhhRDASQekBkjfgc4YF44DOiBtrRJ+BAB9RzeJ2IF4FIg4QsKWpo4kBoBD74DYgfiSxoIYSNTSTM5wQNgBqQXyU5lCHBC3MXU45ejoRkg9kIQKajLh4sJziHP9uWNCcOCJCr9l3AGpB3KnjZDri+sHZLjHdIB0QGqBhCoQ6FzdbfOh8oYOiB1IpAJxHL8D8o5AYg0I7IC8IxCkjY8WXPUOyBlAdI11fVe9A9IciAcKc7dFV70D0hwIdtQlGh2QdwaC/UIIFSBRB+T9gKSgcNZajJ10QJoDwX4h+OUAGQjqgLwbEOwXgjAGUJJXvwPybkCwXwhSxVsHXgfkfYEo8ayrr6p3QBoDQXj6AEnaAfkoQMgCLvAT0G7spAPSGIg/HuMpwwftxk46II2B/CAo+h5o11XvgDQGgpUVcFAftOuqd0AaA8HTOXbMlZDv1V31DkhjIMRRv8W2FpRX1Tsg7wWEOOqRmk56dYF1QBoDuaVAnn4pQPqtAJng0uv1nHEHxAaEDA1iU6mZDt61gYzHmATngYF0ydY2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" alt="Artecon">
     </div>
-    <div class="sub">Mesa de Trabalho · Cobrança Pro <span style="font-size:11px;opacity:.7;">v2.28.0</span></div>
+    <div class="sub">Mesa de Trabalho · Cobrança Pro <span style="font-size:11px;opacity:.7;">v2.29.0</span></div>
     <div class="field">
       <label>E-mail</label>
       <input type="email" id="emailInput" placeholder="seu@email.com" autocomplete="email">
@@ -684,6 +697,16 @@ tr:hover td{background:rgba(255,255,255,.025)}
     </div>
   </nav>
   <div class="v22-fly" id="v22Fly" role="menu"></div>
+  <!-- v2.29.0: CONTROLE DO ENVIO AUTOMÁTICO -->
+  <div id="v2290Modal" class="hist-modal" style="display:none;position:fixed;inset:0;z-index:60;align-items:center;justify-content:center;padding:20px;" onclick="if(event.target===this)v2290Fechar()">
+    <div class="hist-box v25-box v2290-box" role="dialog" aria-labelledby="v2290Tit">
+      <div class="v25-cab">
+        <div><div class="v25-sub">Envio automático das cobranças</div><h3 id="v2290Tit">…</h3><div class="v25-sub" id="v2290Sub"></div></div>
+        <button type="button" class="btn sm" onclick="v2290Fechar()">✕</button>
+      </div>
+      <div class="v25-corpo" id="v2290Corpo"></div>
+    </div>
+  </div>
   <!-- v2.5.0: FICHA DE CONTATOS DO CLIENTE -->
   <div id="v25Modal" class="hist-modal" style="display:none;position:fixed;inset:0;z-index:60;align-items:center;justify-content:center;padding:20px;" onclick="if(event.target===this)fecharContatosCliente()">
     <div class="hist-box v25-box" role="dialog" aria-labelledby="v25Titulo">
@@ -788,7 +811,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
       <div style="margin-top:6px;">
         <button class="sair" onclick="fazerLogout()"><span class="sair-label">Sair</span> ↩</button>
       </div>
-      <div style="margin-top:8px;font-size:10px;opacity:.5;letter-spacing:.04em;">v2.28.0 · 08/12/2026</div>
+      <div style="margin-top:8px;font-size:10px;opacity:.5;letter-spacing:.04em;">v2.29.0 · 09/12/2026</div>
     </div>
   </aside>
 
@@ -803,10 +826,15 @@ tr:hover td{background:rgba(255,255,255,.025)}
       <!-- v2.20.0: seletor de empresa (aparece com 2 ou mais empresas ativas) -->
       <select class="v22-emp" id="v2200Sel" style="display:none;" onchange="v2200Trocar(this.value)"
         title="Painel e Conferir → Parcelas seguem a empresa escolhida; Rotina, filas, relatórios e robô mostram todas (filtros completos na v2.21)"></select>
+      <!-- v2.29.0: situação do envio automático (LIGADO/PAUSADO) — clique abre o controle -->
+      <button class="v22-pill" id="v2290Pill" type="button" onclick="v2290Abrir()" title="Envio automático das cobranças: pausar, retomar e conferir"><span class="dot"></span><span class="v22-lbl" id="v2290Txt">Envio automático: …</span></button>
       <button class="v22-pill" id="v22Robo" type="button" onclick="v22Ir('navAutomacao')" title="Situação do robô"><span class="dot"></span><span class="v22-lbl" id="v22RoboTxt">Robô</span></button>
       <button class="v22-btn" type="button" onclick="v22Ir('nav1')"><svg class="v22i" viewBox="0 0 24 24"><path d="M12 19V7M7 12l5-5 5 5M5 3h14"/></svg><span class="v22-lbl">Importar remessa</span></button>
       <button class="v22-btn pri" type="button" onclick="v22Ir('nav3')"><svg class="v22i" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg><span class="v22-lbl">Enviar cobranças</span><em id="v22QtdEnvio" style="display:none"></em></button>
     </header>
+
+    <!-- v2.29.0: faixa vermelha enquanto o envio automático está PAUSADO -->
+    <div id="v2290Faixa" class="v2290-faixa" onclick="v2290Abrir()" title="Abrir o controle do envio automático"></div>
 
     <!-- v2.6.0: faixa do modo de teste de envio -->
     <div id="v26Banner" class="v26-banner" style="display:none;" onclick="v22Ir('navConfig')" title="Abrir configurações"></div>
@@ -1131,7 +1159,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
             <li>Cliente que <b>não fecha</b> com o Questor fica <b>retido</b>; quem tem <b>promessa de pagamento</b> é pulado.</li>
             <li>Tudo respeita a <b>janela de envio</b> e o <b>modo de teste</b> das Configurações.</li>
           </ol>
-          A chave <b>nasce desligada</b> e só o diretor liga. Antes de ligar, use <b>Simular</b>: mostra a fila do dia <b>sem enviar nada</b>.
+          A chave <b>nasce desligada</b> e só o diretor liga. Antes de ligar, use <b>Simular</b>: mostra a fila do dia <b>sem enviar nada</b>. Para <b>pausar ou retomar a qualquer momento</b>, use o botão <b>Envio automático</b> na barra do topo (qualquer usuário pausa; só o diretor retoma, confirmando que conferiu). O sistema também <b>pausa sozinho</b> e avisa por e-mail quando o saldo do dia salta demais, aparecem boletos em massa ou a lista do Questor vem anormal.
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <span class="badge grey" id="v2240Disparo">envio automático: …</span>
@@ -1784,6 +1812,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
         <table>
           <thead><tr><th style="white-space:nowrap;">Versão</th><th style="white-space:nowrap;">Data</th><th>O que mudou</th></tr></thead>
           <tbody>
+            <tr><td><b>v2.29.0</b></td><td>09/12/2026</td><td><b>Botão Envio LIGADO / PAUSADO e travas contra cobrança em dobro</b> (incidente de 09/12: boletos repetidos entraram na cobrança). (1) <b>Barra do topo "Envio automático: LIGADO / PAUSADO"</b> e faixa vermelha quando pausado: qualquer usuário <b>pausa</b> (com motivo); só o <b>diretor retoma</b>, depois de simular e marcar "Conferi"; e-mail e WhatsApp podem ser pausados <b>separadamente</b>; mostra motivo, quem e quando. (2) <b>Pausa automática com aviso por e-mail:</b> salto do saldo do dia (&gt; 25% e &gt; R$ 15 mil acima do último dia cobrado), lista do Questor com queda brusca e criação de títulos em massa. (3) <b>cobranca-disparo v1.4:</b> só cobra boleto <b>ligado a um título do Questor Negócio</b>; boleto só no app fica fora (lista na Simulação e no relatório); cliente com boletos repetidos fica retido. (4) <b>questor-sync v1.13:</b> casamento por cliente + vencimento + valor (não cria cópia do boleto que o app já tem), freio de criação (mais de 10 títulos novos de uma vez → nada é criado; o diretor libera depois de conferir), desfaz vínculo de id errado e retém cliente com boleto repetido. (5) Conferência com o Questor visível dentro do controle do envio. Migration <code>migration_v2_29_0_pausa_envio.sql</code> (aplicada em 09/12).</td></tr>
             <tr><td><b>v2.28.0</b></td><td>08/12/2026</td><td><b>Só Questor Negócio, telas explicadas e relatórios com gráficos clicáveis.</b> (1) <b>Questor local desativado:</b> saem os botões "Conferir agora com o Questor" (Passo 2), "Pedir ao robô", a senha do Questor e o cartão "A conferir" (recebimentos pelo robô) — a conferência é automática, de hora em hora, pelo Questor Negócio, e o resultado fica no semáforo da aba Robô; os campos do robô antigo (pastas, usuário, agenda) saem da tela de Configurações, mas continuam guardados. A tarefa agendada do robô no servidor ARTEAPP01 precisa ser desligada lá. (2) Painel: o seletor de empresas passa a ter letras pretas em fundo claro. (3) <b>Robô, Configurações e Empresas explicativas:</b> cada tela abre com um quadro "Como funciona", cada bloco tem uma nota em português simples e os botões dizem o que fazem (ex.: "Conferir agora (só leitura)"). (4) <b>Relatórios:</b> em todas as abas os gráficos vêm primeiro e, ao clicar numa barra (ou numa linha do resumo), a lista dos dados daquele valor aparece logo abaixo, com total e botão de CSV; a aba Por cliente ganhou gráficos. (5) Títulos e descrições de telas, blocos e itens do menu em letra maior e mais clara. A v2.27.2 não chegou a ser publicada separada: está toda aqui.</td></tr>
             <tr><td><b>v2.27.2</b></td><td>08/12/2026</td><td><b>Pagamento parcial deixa de aparecer em "A conferir"</b> (Robô → Recebimentos no caixa / PIX). O Questor registra cada pagamento parcial com o saldo do título <i>antes</i> dele e o app guarda o saldo que sobrou; por isso, por título (documento + cliente + vencimento), vale o <b>pagamento mais recente</b>: se <i>título − recebido</i> = parcela no app (tolerância de R$ 0,05), o saldo já está refletido e o título vai para a lista recolhida <b>"com pagamento parcial"</b> (com nº de pagamentos, total pago, saldo no Questor e parcela no app), sem alerta amarelo e sem baixa manual. Quem de fato não bate continua em "A conferir". A tela também avisa quando a lista é de uma busca com 2 dias ou mais (o botão ↻ só relê a última busca do robô). A lista continua sendo gerada pelo robô (fora deste repositório); a mudança é só na leitura. Também: <code>questor-sync</code> v1.11 — o relatório "informações que não fecham" só grava a trava de repetição quando o e-mail <b>saiu de verdade</b> (antes, com a central fora do ar, o quadro era dado como avisado e não era tentado de novo).</td></tr>
             <tr><td><b>v2.27.1</b></td><td>04/12/2026</td><td><b>Semáforo de liberação conforme o Questor.</b> Com a integração em modo <i>fonte</i>, o aviso "Disparos liberados / ainda não liberados" (Robô e Passo 3) passa a valer a <b>mesma regra do disparo automático</b>: conferência com o Questor sem erro, com no máximo 75 min e cobrindo todas as empresas, e nenhum item de retorno pendente. Deixam de ser exigidos o retorno do banco e o confronto manual do dia (era o que mantinha o aviso sempre "não liberado"). A mensagem de "liberado" mostra há quantos minutos foi a conferência e quantos clientes ficam retidos. Sem o modo <i>fonte</i> vale a regra antiga. Banco: <code>migration_v2_27_1_semaforo_questor.sql</code> (aplicada em 04/12). Também em 04/12: 5 itens de retorno antigos (30/10 e 30/11) marcados como ignorados, com motivo e auditoria.</td></tr>
@@ -1873,7 +1902,7 @@ tr:hover td{background:rgba(255,255,255,.025)}
         <select id="v2250FutHor" onchange="v2250FutCarregar()" style="display:none;" aria-label="Horizonte dos boletos futuros">
           <option value="7">Próximos 7 dias</option><option value="15">Próximos 15 dias</option><option value="30" selected>Próximos 30 dias</option><option value="60">Próximos 60 dias</option><option value="90">Próximos 90 dias</option><option value="0">Todos os futuros</option></select>
         <span class="rot" id="v2130DashRot"></span>
-        <span class="v2140-ver" title="Versão do Cobrança Pro em uso">Cobrança Pro v2.28.0 · 08/12/2026</span>
+        <span class="v2140-ver" title="Versão do Cobrança Pro em uso">Cobrança Pro v2.29.0 · 09/12/2026</span>
       </div>
       <div class="v23-hero">
         <div class="card v23-cart">
@@ -7556,7 +7585,7 @@ async function v2230Sincronizar() {
   const el = document.getElementById('v2220Resultado'); el.textContent = 'Sincronizando (fonte única)…';
   try { const r = await v2220Invocar('sincronizar'); el.innerHTML = v2230ResumoHtml(r.resumo); }
   catch (e) { v2220Erro(el, e); }
-  finally { btn.disabled = false; v2220UltimaExecucao(); }
+  finally { btn.disabled = false; v2220UltimaExecucao(); v2290Carregar(); }
 }
 function v2230ResumoHtml(resumo) {
   if (!resumo) return '';
@@ -7567,7 +7596,9 @@ function v2230ResumoHtml(resumo) {
     <td class="num"${r.baixas_puladas_estorno ? ' style="color:var(--warn);font-weight:700;"' : ''}>${r.baixas_puladas_estorno}</td>
     <td class="num">${r.sem_cliente}</td>
     <td style="font-size:11px;color:var(--err);">${(r.erros || []).map(x => autoEsc(x)).join('<br>') || '—'}</td></tr>`).join('');
-  return `<div style="overflow:auto;"><table><thead><tr><th>Empresa</th><th>API títulos</th><th>Novos no app</th><th>Clientes novos</th><th>Adotados (id)</th><th>Baixas aplicadas</th><th>Baixa pulada (estorno)</th><th>Sem cliente</th><th>Erros</th></tr></thead><tbody>${linhas}</tbody></table></div>
+  const fr = Array.isArray(resumo.freio_criacao) ? resumo.freio_criacao : [];   // v2.29.0: freio de criação (questor-sync v1.13)
+  const frHtml = fr.length ? `<div class="alert warn" style="display:flex;margin-top:8px;">⏸ <div><b>Freio de segurança:</b> ${fr.map(f => autoEsc(f.empresa) + ' — ' + (Number(f.titulos_novos) || 0) + ' títulos novos de uma vez').join(' · ')}. Nada foi criado e o envio automático foi pausado. Confira no Questor Negócio${perfilAtual === 'diretor' ? ' e, estando certo, <button class="btn sm" type="button" onclick="v2290LiberarCriacao()">Liberar este lote</button>' : ''}.</div></div>` : '';
+  return frHtml + `<div style="overflow:auto;"><table><thead><tr><th>Empresa</th><th>API títulos</th><th>Novos no app</th><th>Clientes novos</th><th>Adotados (id)</th><th>Baixas aplicadas</th><th>Baixa pulada (estorno)</th><th>Sem cliente</th><th>Erros</th></tr></thead><tbody>${linhas}</tbody></table></div>
   <div style="font-size:11px;color:var(--muted);margin-top:6px;">Fonte única: títulos novos entram com origem questor_api e as baixas na forma boleto; tudo fica nas execuções (origem questor_api).</div>`;
 }
 /* ── v2.24.0: disparo automático das cobranças (chave liga/desliga, intervalo e simulação) ── */
@@ -7582,7 +7613,7 @@ async function v2240Carregar() {
   } catch (e) { rot.textContent = 'envio automático: não foi possível ler a configuração'; rot.className = 'badge err'; return; }
   if (!('disparo_auto_ativo' in cfg)) { rot.textContent = 'envio automático: rode a migration_v2_24_0_disparo_automatico.sql'; rot.className = 'badge warn'; return; }
   v2240Ativo = !!cfg.disparo_auto_ativo;
-  rot.textContent = v2240Ativo ? 'envio automático: LIGADO — dias úteis, a partir das 10:05' : 'envio automático: desligado';
+  rot.textContent = v2240Ativo ? 'envio automático: LIGADO — dias úteis, a partir das 10:05' : 'envio automático: PAUSADO';
   rot.className = 'badge ' + (v2240Ativo ? 'warn' : 'grey');
   const dir = perfilAtual === 'diretor';
   const bl = document.getElementById('v2240BtnLiga');
@@ -7600,8 +7631,8 @@ async function v2240Alternar() {
   } else if (!confirm('Desligar o disparo automático? As cobranças voltam a sair só pela Rotina (Passo 3).')) return;
   const { error } = await supabaseClient.rpc('cob_disparo_auto_set', { p_tenant_id: tenantIdAtual, p_ativo: novo });
   if (error) { mostrarToast('Não foi possível alterar: ' + error.message + (/cob_disparo_auto_set/.test(error.message || '') ? ' — rode a migration_v2_24_0_disparo_automatico.sql' : '')); return; }
-  mostrarToast('✅ Disparo automático ' + (novo ? 'LIGADO' : 'desligado') + '.');
-  await v2240Carregar();
+  mostrarToast('✅ Disparo automático ' + (novo ? 'LIGADO' : 'PAUSADO') + '.');
+  await v2240Carregar(); v2290Carregar();
 }
 async function v2240SalvarIntervalo() {
   if (!v259SoDiretor('Ajustar o intervalo entre cobranças')) return;
@@ -7611,9 +7642,9 @@ async function v2240SalvarIntervalo() {
   if (error) { mostrarToast('Não foi possível salvar: ' + error.message); return; }
   mostrarToast('✅ Intervalo entre cobranças: ' + dias + ' dia(s).');
 }
-async function v2240Simular() {
+async function v2240Simular(destId) {
   if (!v259SoDiretor('Simular o disparo automático')) return;
-  const el = document.getElementById('v2240Resultado'); el.textContent = 'Simulando (nada é enviado)…';
+  const el = document.getElementById(destId || 'v2240Resultado'); el.textContent = 'Simulando (nada é enviado)…';
   const btn = document.getElementById('v2240BtnSimular'); if (btn) btn.disabled = true;
   try {
     const { data, error } = await supabaseClient.functions.invoke('cobranca-disparo', { body: { acao: 'simular', tenant_id: tenantIdAtual } });
@@ -7634,13 +7665,159 @@ function v2240SimulacaoHtml(r) {
     : `<div class="alert" style="display:flex;">✅ <div>Nenhuma trava ativa agora — o disparo enviaria a fila abaixo (a simulação ignora o dia/hora da janela).</div></div>`;
   const amostra = (r.amostra || []).map(x => `<tr><td>${autoEsc(x.cliente)}</td><td class="num">${x.nivel}º</td><td class="num">${x.parcelas}</td><td class="num">${brl(x.total)}</td><td>${autoEsc(x.canais)}</td><td class="num">${x.emails}</td><td class="num">${x.whatsapps}</td></tr>`).join('');
   const retidos = (r.retidos || []).map(x => `<tr><td>${autoEsc(x.cliente)}</td><td class="num">${brl(x.total)}</td></tr>`).join('');
+  const fora = (r.fora_cobranca || []).map(x => `<tr><td>${autoEsc(x.cliente)}</td><td class="num">${Number(x.boletos) || 0}</td><td class="num">${brl(x.valor)}</td></tr>`).join('');   // v2.29.0
   const zap = r.whatsapp || {}, hub = r.email_hub || {}, conf = r.conferencia || {};
   return gates + `<div style="font-size:12px;margin:8px 0;line-height:1.7;">
     <b>${f.elegiveis || 0}</b> cliente(s) elegível(is) · ${brl(f.total_elegivel)} · por nível: ${(f.por_nivel || []).map((n, i) => (i + 1) + 'º=' + n).join(' · ')}<br>
     Retidos (não fecham com o Questor): <b>${f.retidos_conferencia || 0}</b> · pausados por promessa: ${f.pausados_promessa || 0} · já cobrados hoje: ${f.ja_cobrados_hoje || 0} · falha hoje: ${f.falha_hoje || 0} · aguardando intervalo: ${f.intervalo || 0}<br>
+    Fora da cobrança (boleto sem título no Questor): <b>${f.fora_cobranca_boletos || 0}</b> boleto(s), ${brl(f.fora_cobranca_valor)} · clientes só com esse tipo de boleto: ${f.sem_vinculo_clientes || 0}<br>
     Conferência com o Questor: ${conf.idade_min >= 0 ? 'há ' + conf.idade_min + ' min' : '—'} (${autoEsc(conf.status || '—')}) · central de e-mail: ${hub.ok ? '✅ no ar' : '❌ ' + autoEsc(hub.erro || 'sem resposta')} · WhatsApp: ${autoEsc(zap.sessao || '—')}${zap.pode_enfileirar ? '' : ' (não enfileira)'}</div>` +
     (amostra ? `<div style="overflow:auto;"><table><thead><tr><th>Cliente (15 maiores)</th><th>Nível</th><th>Títulos</th><th>Saldo</th><th>Canais</th><th>E-mails</th><th>WhatsApp</th></tr></thead><tbody>${amostra}</tbody></table></div>` : '') +
-    (retidos ? `<div style="font-size:12px;font-weight:700;margin:10px 0 4px;">Retidos por não fechar com o Questor</div><div style="overflow:auto;"><table><thead><tr><th>Cliente</th><th>Saldo</th></tr></thead><tbody>${retidos}</tbody></table></div>` : '');
+    (retidos ? `<div style="font-size:12px;font-weight:700;margin:10px 0 4px;">Retidos por não fechar com o Questor</div><div style="overflow:auto;"><table><thead><tr><th>Cliente</th><th>Saldo</th></tr></thead><tbody>${retidos}</tbody></table></div>` : '') +
+    (fora ? `<div style="font-size:12px;font-weight:700;margin:10px 0 4px;">Boletos FORA da cobrança — sem título no Questor Negócio (não entram na mensagem nem no saldo)</div><div style="overflow:auto;"><table><thead><tr><th>Cliente</th><th>Boletos</th><th>Valor</th></tr></thead><tbody>${fora}</tbody></table></div>` : '');
+}
+/* ── v2.29.0: controle do envio automático — LIGADO / PAUSADO na barra do topo ──
+   Qualquer usuário PAUSA (pausar nunca causa envio); só o diretor RETOMA, confirmando que conferiu (RPC cob_envio_retomar);
+   o diretor também liga/desliga e-mail e WhatsApp separadamente (cob_envio_canais) e libera o lote do freio de criação do questor-sync.
+   O sistema também pausa sozinho (pausa por 'sistema'): salto do saldo, boletos em massa, lista do Questor anormal. */
+let v2290Cfg = null, v2290Aberto = false;
+const v2290Fmt = iso => { try { return iso ? new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : ''; } catch (e) { return ''; } };
+const v2290Dir = () => MODO_TESTE || perfilAtual === 'diretor';
+const v2290Erro = (e, rpc) => (e && e.message ? e.message : String(e)) + (new RegExp(rpc).test((e && e.message) || '') ? ' — rode a migration_v2_29_0_pausa_envio.sql' : '');
+async function v2290Carregar() {
+  const pill = document.getElementById('v2290Pill'), txt = document.getElementById('v2290Txt'), faixa = document.getElementById('v2290Faixa');
+  if (!pill || !txt) return;
+  if (MODO_TESTE) { pill.style.display = 'none'; return; }
+  try {
+    const { data, error } = await supabaseClient.rpc('cob_automacao_config_get', { p_tenant_id: tenantIdAtual });
+    if (error) throw error;
+    v2290Cfg = data || {};
+  } catch (e) {
+    pill.className = 'v22-pill'; txt.textContent = 'Envio automático: situação indisponível'; if (faixa) faixa.style.display = 'none';
+    if (v2290Aberto) v2290Desenhar();
+    return;
+  }
+  const c = v2290Cfg;
+  if (!('disparo_auto_ativo' in c)) { pill.className = 'v22-pill'; txt.textContent = 'Envio automático: rode a migration v2.24.0'; return; }
+  const ativo = !!c.disparo_auto_ativo, em = c.disparo_email_ativo !== false, zp = c.disparo_whats_ativo !== false;
+  v2240Ativo = ativo;   // mantém o botão antigo (Sistema → Empresas) em sincronia
+  const motivo = String(c.disparo_pausa_motivo || ''), por = String(c.disparo_pausa_por || ''), quando = v2290Fmt(c.disparo_pausa_em);
+  if (!ativo) {
+    pill.className = 'v22-pill err'; txt.textContent = 'Envio automático: PAUSADO';
+    pill.title = 'PAUSADO' + (motivo ? ' — ' + motivo : '') + (por ? ' (' + por + (quando ? ', ' + quando : '') + ')' : '') + ' · clique para abrir';
+  } else if (!em && !zp) {
+    pill.className = 'v22-pill err'; txt.textContent = 'Envio automático: LIGADO · e-mail e WhatsApp pausados';
+    pill.title = 'Nenhum canal envia — clique para abrir';
+  } else {
+    pill.className = 'v22-pill ok'; txt.textContent = 'Envio automático: LIGADO' + (em && zp ? '' : em ? ' · só e-mail' : ' · só WhatsApp');
+    pill.title = 'Dias úteis, a partir das 10:05, depois da conferência com o Questor · clique para pausar ou ajustar';
+  }
+  if (faixa) {
+    if (!ativo) {
+      faixa.style.display = 'flex';
+      faixa.innerHTML = `<span style="font-size:18px;">⏸</span><div><b>O envio automático das cobranças está PAUSADO.</b> ${motivo ? autoEsc(motivo) : 'Nenhuma cobrança automática sai até o diretor retomar.'}` +
+        `${por || quando ? `<br><span style="font-size:12px;opacity:.85;">${por ? 'Por ' + autoEsc(por) : ''}${quando ? ' · ' + autoEsc(quando) : ''}</span>` : ''}</div><button class="btn sm" type="button">Ver / retomar</button>`;
+    } else { faixa.style.display = 'none'; faixa.innerHTML = ''; }
+  }
+  if (v2290Aberto) v2290Desenhar();
+}
+async function v2290Abrir() {
+  const m = document.getElementById('v2290Modal'); if (!m || MODO_TESTE) return;
+  m.style.display = 'flex'; v2290Aberto = true;
+  v2290Desenhar();            // já mostra o que se sabe
+  await v2290Carregar();      // relê a configuração
+  v2290Conferencia();
+}
+function v2290Fechar() { v2290Aberto = false; const m = document.getElementById('v2290Modal'); if (m) m.style.display = 'none'; }
+function v2290Desenhar() {
+  const corpo = document.getElementById('v2290Corpo'); if (!corpo) return;
+  const c = v2290Cfg || {}, ativo = !!c.disparo_auto_ativo, dir = v2290Dir();
+  const em = c.disparo_email_ativo !== false, zp = c.disparo_whats_ativo !== false;
+  const motivo = String(c.disparo_pausa_motivo || ''), por = String(c.disparo_pausa_por || ''), quando = v2290Fmt(c.disparo_pausa_em);
+  document.getElementById('v2290Tit').innerHTML = v2290Cfg ? (ativo ? '<span class="v2290-st ok">● LIGADO</span>' : '<span class="v2290-st err">● PAUSADO</span>') : 'Carregando…';
+  document.getElementById('v2290Sub').textContent = ativo ? 'Dias úteis, a partir das 10:05, depois da conferência com o Questor.' : 'Nenhuma cobrança automática sai enquanto estiver pausado.';
+  let acao = '';
+  if (!v2290Cfg) acao = '<div class="sub">Lendo a configuração…</div>';
+  else if (ativo) {
+    acao = `<div class="v2290-nota">O envio está funcionando. Se algo parecer errado (valores estranhos, cobrança em dobro, WhatsApp suspenso), <b>pause agora</b>: nada mais sai até o diretor conferir e retomar.</div>
+      <div class="v2290-lin"><input type="text" id="v2290Motivo" maxlength="200" placeholder="Motivo da pausa (opcional)"><button class="btn sm" type="button" onclick="v2290Pausar()">⏸ Pausar envio agora</button></div>`;
+  } else {
+    acao = `<div class="alert warn" style="display:flex;">⏸ <div><b>Motivo:</b> ${motivo ? autoEsc(motivo) : 'não informado'}<br><span class="v2290-nota">${por ? 'Por ' + autoEsc(por) : ''}${quando ? ' · ' + autoEsc(quando) : ''}${por === 'sistema' ? ' — pausa automática de segurança' : ''}</span></div></div>`;
+    acao += dir
+      ? `<div class="v2290-nota" style="margin-top:10px;"><b>Antes de retomar:</b> (1) use <b>Simular</b> e confira a fila e o total do dia; (2) confira os <b>boletos fora da cobrança</b> (sem título no Questor) e as diferenças da conferência abaixo; (3) só então marque "Conferi" e retome. O boleto que o Questor não lista <b>não é cobrado</b>.</div>
+        <div class="v2290-lin"><button class="btn sm" type="button" onclick="v2290Simular()">🔎 Simular (não envia nada)</button>
+          <label class="v25-chk" style="padding-bottom:0;"><input type="checkbox" id="v2290Conferi" onchange="v2290ConferiMudou()"> Conferi os boletos e os valores que serão cobrados</label>
+          <button class="btn sm" type="button" id="v2290BtnRetomar" onclick="v2290Retomar()" disabled>▶ Retomar envio automático</button></div>`
+      : '<div class="v2290-nota" style="margin-top:10px;">Só o <b>diretor</b> pode retomar o envio (depois de conferir). Avise o diretor.</div>';
+  }
+  corpo.innerHTML = acao + '<div id="v2290Sim" style="margin-top:8px;"></div>' +
+    `<div class="v2290-sec"><h4>Canais</h4><div class="v2290-nota">Desligue um canal sem parar o outro (ex.: WhatsApp suspenso, e-mail com problema).</div>
+      <div class="v2290-lin"><label class="v25-chk" style="padding-bottom:0;"><input type="checkbox" id="v2290ChkEmail"${em ? ' checked' : ''}${dir ? '' : ' disabled'}> E-mail</label>
+        <label class="v25-chk" style="padding-bottom:0;"><input type="checkbox" id="v2290ChkZap"${zp ? ' checked' : ''}${dir ? '' : ' disabled'}> WhatsApp</label>
+        ${dir ? '<button class="btn sm" type="button" onclick="v2290SalvarCanais()">Salvar canais</button>' : '<span class="v2290-nota">(só o diretor altera)</span>'}</div></div>
+    <div class="v2290-sec"><h4>Conferência com o Questor Negócio</h4><div id="v2290Conf"><div class="sub">Lendo a última conferência…</div></div></div>
+    <div class="v2290-sec"><h4>O que o envio automático cobra</h4><div class="v2290-nota">
+      Só <b>boletos ligados a um título do Questor Negócio</b>; boleto que existe só no app fica de fora até o diretor decidir. Cliente com boletos repetidos (mesmo vencimento e valor) ou que não fecha com o Questor fica <b>retido</b>.
+      Se o saldo do dia ficar <b>mais de 25%</b> (e mais de R$ 15 mil) acima do último dia cobrado, ou a lista do Questor vier anormal, o sistema <b>pausa sozinho</b>, avisa por e-mail e só o diretor retoma.</div></div>`;
+}
+function v2290ConferiMudou() { const b = document.getElementById('v2290BtnRetomar'), k = document.getElementById('v2290Conferi'); if (b && k) b.disabled = !k.checked; }
+async function v2290Pausar() {
+  const motivo = String((document.getElementById('v2290Motivo') || {}).value || '').trim();
+  if (!confirm('Pausar o envio automático agora?\nNada será cobrado automaticamente até o diretor conferir e retomar.')) return;
+  const { error } = await supabaseClient.rpc('cob_envio_pausar', { p_tenant_id: tenantIdAtual, p_motivo: motivo || null });
+  if (error) { mostrarToast('Não foi possível pausar: ' + v2290Erro(error, 'cob_envio_pausar')); return; }
+  mostrarToast('⏸ Envio automático PAUSADO.');
+  await v2290Carregar(); v2290Conferencia();
+}
+async function v2290Retomar() {
+  if (!v259SoDiretor('Retomar o envio automático')) return;
+  const k = document.getElementById('v2290Conferi');
+  if (!k || !k.checked) { mostrarToast('Marque "Conferi" antes de retomar.'); return; }
+  const ok = prompt('RETOMAR O ENVIO AUTOMÁTICO: de segunda a sexta, a partir das 10:05, o sistema volta a ENVIAR cobranças de verdade aos clientes.\nConfirme que você simulou, conferiu os valores e os boletos fora da cobrança.\n\nPara confirmar, digite: RETOMAR');
+  if (String(ok || '').trim().toUpperCase() !== 'RETOMAR') { mostrarToast('Envio automático não alterado.'); return; }
+  const { error } = await supabaseClient.rpc('cob_envio_retomar', { p_tenant_id: tenantIdAtual, p_conferi: true });
+  if (error) { mostrarToast('Não foi possível retomar: ' + v2290Erro(error, 'cob_envio_retomar')); return; }
+  mostrarToast('▶ Envio automático LIGADO.');
+  await v2290Carregar(); v2290Conferencia();
+}
+async function v2290SalvarCanais() {
+  if (!v259SoDiretor('Escolher os canais do envio automático')) return;
+  const em = !!(document.getElementById('v2290ChkEmail') || {}).checked, zp = !!(document.getElementById('v2290ChkZap') || {}).checked;
+  const { error } = await supabaseClient.rpc('cob_envio_canais', { p_tenant_id: tenantIdAtual, p_email: em, p_whats: zp });
+  if (error) { mostrarToast('Não foi possível salvar os canais: ' + v2290Erro(error, 'cob_envio_canais')); return; }
+  mostrarToast('✅ Canais: e-mail ' + (em ? 'ligado' : 'pausado') + ' · WhatsApp ' + (zp ? 'ligado' : 'pausado') + '.');
+  await v2290Carregar();
+}
+function v2290Simular() { return v2240Simular('v2290Sim'); }
+async function v2290Conferencia() {
+  const el = document.getElementById('v2290Conf'); if (!el) return;
+  try {
+    const { data, error } = await supabaseClient.from('cob_automacao_execucoes').select('iniciado_em, concluido_em, status, resumo')
+      .eq('tenant_id', tenantIdAtual).eq('etapa', 'questor_api').order('iniciado_em', { ascending: false }).limit(1);
+    if (error) throw error;
+    const e = data && data[0];
+    if (!e) { el.innerHTML = '<div class="sub">Nenhuma conferência registrada ainda.</div>'; return; }
+    const rz = e.resumo || {}, conf = Array.isArray(rz.conferencia) ? rz.conferencia : (Array.isArray(rz.por_empresa) ? rz.por_empresa : []);
+    const fr = Array.isArray(rz.freio_criacao) ? rz.freio_criacao : [];
+    const n = v => Number(v) || 0, avisoN = v => n(v) ? ' style="color:var(--warn);font-weight:700;"' : '';
+    const linhas = conf.map(x => `<tr><td style="font-weight:600;">${autoEsc(x.empresa)}</td><td class="num">${x.api_titulos == null ? '—' : n(x.api_titulos)}</td>
+      <td class="num"${avisoN(x.duplicadas_app)}>${n(x.duplicadas_app)}</td><td class="num"${avisoN(x.divergencia_valor)}>${n(x.divergencia_valor)}</td>
+      <td class="num"${avisoN(x.api_liquidada_app_aberta)}>${n(x.api_liquidada_app_aberta)}</td><td class="num">${n(x.so_app)}</td>
+      <td class="num">${Array.isArray(x.bloquear_clientes) ? x.bloquear_clientes.length : '—'}</td><td>${x.api_anomalia ? '⚠️ lista anormal' : '✓'}</td></tr>`).join('');
+    const idade = Math.round((Date.now() - new Date(e.concluido_em || e.iniciado_em).getTime()) / 60000);
+    const frHtml = fr.length ? `<div class="alert warn" style="display:flex;margin-bottom:8px;">⏸ <div><b>Freio de segurança ativo:</b> ${fr.map(f => autoEsc(f.empresa) + ' — ' + n(f.titulos_novos) + ' títulos novos de uma vez').join(' · ')}. Nada foi criado.
+      Confira no Questor Negócio${v2290Dir() ? ' e, estando certo, <button class="btn sm" type="button" onclick="v2290LiberarCriacao()">Liberar este lote</button>' : ' (só o diretor libera)'}.</div></div>` : '';
+    el.innerHTML = frHtml + `<div class="v2290-nota" style="margin-bottom:6px;">Última conferência: ${autoEsc(v2290Fmt(e.concluido_em || e.iniciado_em))} (há ${idade} min) · ${autoEsc(e.status)}. A conferência roda de hora em hora (08–20h).</div>
+      <div style="overflow:auto;"><table><thead><tr><th>Empresa</th><th>Títulos na API</th><th>Boletos repetidos</th><th>Valor diferente</th><th>Liquidado × aberto</th><th>Só no app</th><th>Clientes retidos</th><th>Lista da API</th></tr></thead><tbody>${linhas}</tbody></table></div>`;
+  } catch (err) { el.innerHTML = `<div class="alert err" style="display:flex;">✗ <div>${autoEsc(err.message || String(err))}</div></div>`; }
+}
+async function v2290LiberarCriacao() {
+  if (!v259SoDiretor('Liberar o lote de títulos novos')) return;
+  if (!confirm('LIBERAR O LOTE: o sistema vai criar no app os títulos novos que o Questor devolveu e que o freio de segurança segurou.\n\nFaça isso só depois de conferir, no Questor Negócio, que esses títulos existem de verdade e não são cópias de boletos que o app já tem.\n\nLiberar agora?')) return;
+  mostrarToast('Sincronizando com a liberação do lote…');
+  try { await v2220Invocar('sincronizar', { liberar_criacao: true }); mostrarToast('✅ Lote liberado e sincronizado.'); }
+  catch (e) { mostrarToast('Não foi possível liberar: ' + (e.message || e)); }
+  v2290Conferencia(); v2290Carregar(); v2220UltimaExecucao();
 }
 async function v2230BaixarPdf() {
   const p = parcelasLista.find(x => x.id === v2150Sel);
@@ -12377,13 +12554,13 @@ function v22Iniciar() {
     av.title = em + (nomeTenant ? ' · ' + nomeTenant : '');
   }).catch(() => {});
   v22Sincronizar(); v22Varrer(document.body); v22Observar();
-  v22AtualizarRobo(); v22AtualizarFila();
-  setInterval(v22AtualizarRobo, 5 * 60 * 1000); setInterval(v22AtualizarFila, 10 * 60 * 1000);
+  v22AtualizarRobo(); v22AtualizarFila(); v2290Carregar();
+  setInterval(v22AtualizarRobo, 5 * 60 * 1000); setInterval(v22AtualizarFila, 10 * 60 * 1000); setInterval(v2290Carregar, 3 * 60 * 1000);
 }
 document.addEventListener('keydown', e => {
   const pal = document.getElementById('v22Pal');
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (v22Iniciado) v22AbrirPaleta(); return; }
-  if (e.key === 'Escape') { v22FecharFly(); v22FecharPaleta(); return; }
+  if (e.key === 'Escape') { v22FecharFly(); v22FecharPaleta(); if (v2290Aberto) v2290Fechar(); return; }
   if (pal && pal.classList.contains('on')) {
     if (e.key === 'ArrowDown') { e.preventDefault(); v22PalSel = Math.min(v22PalSel + 1, v22PalItens.length - 1); v22DesenharPaleta(); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); v22PalSel = Math.max(v22PalSel - 1, 0); v22DesenharPaleta(); }
